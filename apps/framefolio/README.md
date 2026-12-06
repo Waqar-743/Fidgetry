@@ -1,8 +1,8 @@
-# Framefolio — main portfolio website
+# Fidgetry — primary portfolio website
 
-The primary website uses the original Framefolio design from the `framefolio`
+The primary website evolved from the original Framefolio design on the `framefolio`
 branch at commit `a52748010cffeac6131e28fb914cc851cbfe06d5` of
-[Waqar-743/SlowPlay](https://github.com/Waqar-743/SlowPlay/tree/a52748010cffeac6131e28fb914cc851cbfe06d5).
+[Waqar-743/Fidgetry](https://github.com/Waqar-743/Fidgetry/tree/a52748010cffeac6131e28fb914cc851cbfe06d5).
 The original branch remains unchanged. Its authored `dist/` files live in `site/`,
 alongside the React wordmark source, assets, original documentation, and configuration.
 `README.original.md`, `package.original.json`, and `package-lock.original.json`
@@ -28,7 +28,7 @@ counts, and preview navigation. `site/collection.json` mirrors the same records.
 Working entries use `concept: false` and direct `destinationUrl` routes. Opening
 `project.html?project=aki` or another working-project slug redirects to that
 project rather than displaying a sample design. Relative assets and destinations
-work at both `/` and the GitHub Pages `/SlowPlay/` prefix.
+work at both `/` and the GitHub Pages `/Fidgetry/` prefix.
 
 Forma, Orbit, Folio, Fieldnotes, Archive, and Mono retain their browser concept
 previews. Morrow and Pebble remain AI-generated still character renders with
