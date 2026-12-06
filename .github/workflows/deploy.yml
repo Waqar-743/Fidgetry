@@ -1,4 +1,4 @@
-name: Verify Framefolio and deploy Pages
+name: Verify Fidgetry and deploy Pages
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: framefolio-${{ github.ref }}
+  group: fidgetry-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   verify:
@@ -24,7 +24,7 @@ jobs:
             suite: aki
           - base: /
             suite: grotto
-          - base: /SlowPlay/
+          - base: /Fidgetry/
             suite: routes
     env:
       SITE_BASE: ${{ matrix.base }}
