@@ -5,10 +5,10 @@
    ========================================================================== */
 
 /* ---------- scroll progress + cursor trail ---------- */
-.fx-progress{position:fixed;inset:0 0 auto;height:4px;z-index:60;pointer-events:none;background:repeating-linear-gradient(90deg,var(--lime) 0 12px,var(--pink) 12px 24px,var(--sky) 24px 36px,var(--sun) 36px 48px);transform-origin:left;transform:scaleX(var(--p,0))}
-.fx-trail{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
-.fx-trail i{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;animation:trail .7s ease-out forwards}
-@keyframes trail{to{transform:translate(var(--dx),20px) scale(.2) rotate(90deg);opacity:0}}
+.fx-progress{position:fixed;inset:0 0 auto;height:4px;z-index:60;pointer-events:none;background:repeating-linear-gradient(90deg,var(--lime) 0 12px,var(--pink) 12px 24px,var(--sky) 24px 36px,var(--sun) 36px 48px);transform-origin:left;transform:scaleX(var(--p,0));will-change:transform}
+.fx-trail{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden;contain:strict}
+.fx-trail i{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;will-change:transform,opacity;animation:trail .7s ease-out forwards}
+@keyframes trail{to{transform:translate3d(var(--dx),20px,0) scale(.2) rotate(90deg);opacity:0}}
 
 /* ---------- section heads (shared on home) ---------- */
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:32px 56px;flex-wrap:wrap}
@@ -21,9 +21,9 @@
 /* ================= HERO ================= */
 .pixel-hero{position:relative;isolation:isolate;padding:40px 0 72px;overflow:clip}
 .pixel-hero::before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(var(--line-2) 1px,transparent 1.3px) 0 0/24px 24px;mask-image:radial-gradient(ellipse 70% 75% at 70% 35%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 75% at 70% 35%,#000 10%,transparent 75%);opacity:.7;pointer-events:none}
-.hero-glow{position:absolute;z-index:-2;width:720px;height:720px;right:-160px;top:-260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--lime) 55%,transparent),transparent 65%);filter:blur(20px);pointer-events:none;animation:glow 14s ease-in-out infinite alternate}
+.hero-glow{position:absolute;z-index:-2;width:760px;height:760px;right:-180px;top:-280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--lime) 48%,transparent) 0%,color-mix(in srgb,var(--lime) 20%,transparent) 38%,transparent 70%);pointer-events:none;will-change:transform;animation:glow 14s ease-in-out infinite alternate}
 :root[data-theme=dark] .hero-glow{opacity:.28}
-@keyframes glow{to{transform:translate(-60px,40px) scale(1.1)}}
+@keyframes glow{to{transform:translate3d(-60px,40px,0) scale(1.1)}}
 
 .pixel-hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;align-items:center}
 .pixel-hero-copy{min-width:0}
@@ -115,13 +115,13 @@
 @keyframes particle-pop{0%{transform:translate(0,0) scale(.4);opacity:1}80%{opacity:1}100%{transform:translate(var(--travel-x),var(--travel-y)) rotate(var(--particle-turn)) scale(.3);opacity:0}}
 
 /* ================= TICKER ================= */
-.fx-tickers{position:relative;padding:18px 0;overflow:hidden}
-.pixel-ticker{border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) skewX(var(--skew,0deg));margin:0 -20px;transition:transform .25s ease-out}
-.pixel-ticker>div{display:flex;width:max-content;align-items:center;gap:32px;animation:ticker-travel 40s linear infinite;font:400 14px/1 var(--f-pix);letter-spacing:.04em}
+.fx-tickers{position:relative;padding:18px 0;overflow:hidden;contain:layout paint}
+.pixel-ticker{border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) skewX(var(--skew,0deg));margin:0 -20px;will-change:transform}
+.pixel-ticker>div{display:flex;width:max-content;align-items:center;gap:32px;animation:ticker-travel 40s linear infinite;font:400 14px/1 var(--f-pix);letter-spacing:.04em;will-change:transform}
 .pixel-ticker b{font-size:18px;font-weight:400;color:var(--lime)}
 :root[data-theme=dark] .pixel-ticker{background:var(--lime);color:var(--on-accent);border-color:var(--lime)}
 :root[data-theme=dark] .pixel-ticker b{color:var(--on-accent)}
-@keyframes ticker-travel{to{transform:translateX(-50%)}}
+@keyframes ticker-travel{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ================= COLLECTION ================= */
 .fx-collection{padding-block:96px 104px}
@@ -133,13 +133,13 @@
 .collection-filters button[aria-pressed=true] span{color:color-mix(in srgb,var(--paper) 70%,transparent)}
 
 .fx-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
-.fx-card{--accent:var(--lime);position:relative;display:flex;flex-direction:column;min-width:0;border:2px solid var(--ink);border-radius:var(--r-lg);background:var(--card);box-shadow:0 4px 0 var(--ink);overflow:hidden;transition:transform .45s var(--spring),box-shadow .35s var(--ease-out),opacity .35s}
+.fx-card{--accent:var(--lime);position:relative;display:flex;flex-direction:column;min-width:0;border:2px solid var(--ink);border-radius:var(--r-lg);background:var(--card);box-shadow:0 4px 0 var(--ink);overflow:hidden;contain:layout style;transition:transform .4s var(--spring),box-shadow .3s var(--ease-out),opacity .3s}
 .fx-card:nth-child(6n+2){--accent:var(--pink)}
 .fx-card:nth-child(6n+3){--accent:var(--sky)}
 .fx-card:nth-child(6n+4){--accent:var(--sun)}
 .fx-card:nth-child(6n+5){--accent:var(--lilac)}
 .fx-card:nth-child(6n){--accent:var(--coral)}
-.fx-card:hover,.fx-card:focus-visible{transform:translateY(-6px);box-shadow:8px 10px 0 var(--accent),8px 10px 0 2px var(--ink)}
+.fx-card:hover,.fx-card:focus-visible{transform:translate3d(0,-6px,0);box-shadow:8px 10px 0 var(--accent),8px 10px 0 2px var(--ink)}
 .fx-card:focus-visible{outline-offset:6px}
 .fx-card-media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--paper-3)}
 .fx-card-media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}

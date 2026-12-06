@@ -30,22 +30,35 @@
   const rects = [...wordmark.querySelectorAll('.pixel-cell')];
   let wordmarkFrame;
   let latestPointer;
+  let wordmarkBounds;
+  const activeCells = new Set();
+  wordmark.addEventListener('pointerenter', () => { wordmarkBounds = wordmark.getBoundingClientRect(); });
   wordmark.addEventListener('pointermove', event => {
     if (reducedMotion.matches || document.body.classList.contains('motion-paused')) return;
-    const bounds = wordmark.getBoundingClientRect();
+    const bounds = wordmarkBounds || (wordmarkBounds = wordmark.getBoundingClientRect());
     latestPointer = {x:(event.clientX-bounds.left)/bounds.width*(VIEW_W+6),y:(event.clientY-bounds.top)/bounds.height*112};
     if (wordmarkFrame) return;
     wordmarkFrame = requestAnimationFrame(() => {
       wordmarkFrame = null;
-      rects.forEach((rect,index) => {
-        const distance = Math.hypot(cells[index].x-latestPointer.x,cells[index].y-latestPointer.y);
-        rect.style.setProperty('--lift', `${distance<55 ? -Math.pow(1-distance/55,1.2)*20 : 0}px`);
-      });
+      if (!latestPointer) return;
+      for (let index = 0; index < rects.length; index++) {
+        const dx = cells[index].x - latestPointer.x;
+        const dy = cells[index].y - latestPointer.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < 3025) {
+          rects[index].style.setProperty('--lift', `${(-Math.pow(1 - Math.sqrt(distSq) / 55, 1.2) * 20).toFixed(1)}px`);
+          activeCells.add(index);
+        } else if (activeCells.has(index)) {
+          rects[index].style.removeProperty('--lift');
+          activeCells.delete(index);
+        }
+      }
     });
   });
   wordmark.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(wordmarkFrame); wordmarkFrame = null;
-    rects.forEach(rect => rect.style.removeProperty('--lift'));
+    cancelAnimationFrame(wordmarkFrame); wordmarkFrame = null; wordmarkBounds = null; latestPointer = null;
+    activeCells.forEach(index => rects[index].style.removeProperty('--lift'));
+    activeCells.clear();
   });
 
   const stage = document.querySelector('#motion-stage');

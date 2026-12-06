@@ -26,25 +26,31 @@
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { bigmark.classList.add('wave'); o.disconnect(); } }), { threshold: 0.4 }).observe(bigmark);
   }
 
-  /* Scroll progress + ticker skew */
+  /* Scroll progress + ticker skew (cached scroll height, zero forced layout per frame) */
   const progress = $('.fx-progress');
   const tickers = $('.fx-tickers');
-  let lastY = scrollY, skew = 0, ticking = false;
+  let lastY = scrollY, skew = 0, ticking = false, maxScroll = 1;
+  function measure() {
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  }
   function frame() {
     ticking = false;
     const y = scrollY;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    if (progress) progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+    if (progress) progress.style.setProperty('--p', maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)).toFixed(4) : 0);
     if (!reduced && !paused() && tickers) {
-      skew += (Math.max(-10, Math.min(10, (y - lastY) * 0.3)) - skew) * 0.25;
+      const target = Math.max(-10, Math.min(10, (y - lastY) * 0.28));
+      skew += (target - skew) * 0.22;
+      if (Math.abs(skew) <= 0.04 && target === 0) skew = 0;
       tickers.style.setProperty('--skew', `${skew.toFixed(2)}deg`);
     }
     lastY = y;
-    if (Math.abs(skew) > 0.05) request();
+    if (Math.abs(skew) > 0.04) request();
   }
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', request);
+  addEventListener('resize', () => { measure(); request(); }, { passive: true });
+  addEventListener('load', () => { measure(); request(); }, { once: true });
+  measure();
   request();
 
   /* Collection filter */
@@ -73,24 +79,46 @@
     if (!reduced) habitat.classList.add('is-waving');
   });
 
-  /* Magnetic buttons */
+  /* Magnetic buttons (cached bounds + rAF throttled GPU translate3d) */
   if (fine && !reduced) $$('[data-magnetic]').forEach(btn => {
+    let rect = null, raf = null, px = 0, py = 0;
+    btn.addEventListener('pointerenter', () => { rect = btn.getBoundingClientRect(); });
     btn.addEventListener('pointermove', e => {
-      const r = btn.getBoundingClientRect();
-      btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.3 - 2}px)`;
+      px = e.clientX; py = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        const r = rect || (rect = btn.getBoundingClientRect());
+        btn.style.transform = `translate3d(${((px - r.left - r.width / 2) * 0.2).toFixed(1)}px, ${((py - r.top - r.height / 2) * 0.3 - 2).toFixed(1)}px, 0)`;
+      });
     });
-    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    btn.addEventListener('pointerleave', () => {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      rect = null;
+      btn.style.transform = '';
+    });
   });
 
-  /* Tilt on hover */
+  /* Tilt on hover (cached bounds + rAF throttled) */
   if (fine && !reduced) $$('[data-tilt]').forEach(el => {
+    let rect = null, raf = null, px = 0, py = 0;
+    el.addEventListener('pointerenter', () => { rect = el.getBoundingClientRect(); });
     el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
-      const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
-      const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
-      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+      px = e.clientX; py = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        const r = rect || (rect = el.getBoundingClientRect());
+        const rx = (((py - r.top) / r.height - 0.5) * -6).toFixed(2);
+        const ry = (((px - r.left) / r.width - 0.5) * 8).toFixed(2);
+        el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(0, -6px, 0)`;
+      });
     });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    el.addEventListener('pointerleave', () => {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      rect = null;
+      el.style.transform = '';
+    });
   });
 
   /* Pixel cursor trail */
