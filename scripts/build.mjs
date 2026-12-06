@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const base = process.env.SITE_BASE || '/'
 const buildCache = process.env.FRAMEFOLIO_BUILD_CACHE ? path.resolve(process.env.FRAMEFOLIO_BUILD_CACHE) : null
-if (!/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(base)) throw new Error('SITE_BASE must be / or a path such as /SlowPlay/')
+if (!/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(base)) throw new Error('SITE_BASE must be / or a path such as /Fidgetry/')
 function build(workspace, extraEnv = {}, extraArgs = []) {
   const result = spawnSync(process.execPath, [process.env.npm_execpath, 'run', 'build', '--workspace', workspace, ...(extraArgs.length ? ['--', ...extraArgs] : [])], {
     cwd: root, stdio: 'inherit', env: { ...process.env, ...extraEnv },
@@ -33,7 +33,7 @@ for (const { slug, showHomeLink = true } of projects) {
   const embedCleanup = `<script>if(window.self!==window.top){document.querySelector('a[aria-label="Back to Fidgetry"]')?.remove()}</script>`
   writeFileSync(htmlPath, readFileSync(htmlPath, 'utf8').replace('</body>', `${showHomeLink ? homeLink : ''}${embedCleanup}</body>`))
 }
-// Preserve the former nested gallery URLs while making Framefolio the only homepage.
+// Preserve the former nested gallery URLs while making Fidgetry the only homepage.
 const formerHome = path.join(siteOutput, 'projects/framefolio-original')
 mkdirSync(formerHome, { recursive: true })
 for (const [file, destination] of [['index.html', base], ['project.html', `${base}project.html`]]) {

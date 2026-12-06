@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)))
 const output = path.join(root, 'dist')
 const base = process.env.SITE_BASE || '/'
-if (!/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(base)) throw new Error('SITE_BASE must be / or a path such as /SlowPlay/')
+if (!/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(base)) throw new Error('SITE_BASE must be / or a path such as /Fidgetry/')
 if (path.dirname(output) !== root || path.basename(output) !== 'dist') throw new Error('Unexpected build output path')
 rmSync(output, { recursive: true, force: true })
 cpSync(path.join(root, 'site'), output, { recursive: true })

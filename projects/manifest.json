@@ -1,10 +1,10 @@
 {
-  "repository": "Waqar-743/SlowPlay",
+  "repository": "Waqar-743/Fidgetry",
   "homepage": {
     "path": "apps/framefolio",
     "ref": "framefolio",
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
-    "note": "Original Framefolio is the primary website. The gallery includes the eleven authored projects below."
+    "note": "Fidgetry is the primary website (evolved from the original Framefolio homepage). The gallery includes the eleven authored projects below."
   },
   "projects": [
     {
