@@ -67,6 +67,102 @@
       "destinationUrl": "projects/arcade/"
     },
     {
+      "slug": "harvest-rail",
+      "title": "Harvest Rail",
+      "category": "Hero Sections",
+      "description": "A slow railway journey through golden rice fields beneath a snow-capped mountain, with a gliding train and wind-rippled grain.",
+      "thumbnail": "assets/previews/harvest-rail.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "Canvas",
+        "Railway landscape"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/harvest-rail/"
+    },
+    {
+      "slug": "cedar-gate",
+      "title": "Cedar Gate",
+      "category": "Hero Sections",
+      "description": "A contemplative forest walk up moss-covered steps to a weathered timber gate, with shifting sunbeams and tumbling leaves.",
+      "thumbnail": "assets/previews/cedar-gate.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "Canvas",
+        "Forest light"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/cedar-gate/"
+    },
+    {
+      "slug": "driftpass",
+      "title": "Driftpass",
+      "category": "Hero Sections",
+      "description": "An off-road adventure overlooking a mist-filled alpine valley, with windblown grass, drifting mist and passing birds.",
+      "thumbnail": "assets/previews/driftpass.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "Canvas",
+        "Alpine adventure"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/driftpass/"
+    },
+    {
+      "slug": "goldrift",
+      "title": "Goldrift",
+      "category": "Hero Sections",
+      "description": "A golden sunrise over a windswept ridge, with swaying grass, breathing light rays and luminous pollen.",
+      "thumbnail": "assets/previews/goldrift.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "Canvas",
+        "Sunrise atmosphere"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/goldrift/"
+    },
+    {
+      "slug": "windward",
+      "title": "Windward Hill",
+      "category": "Hero Sections",
+      "description": "A solitary tree catches the afternoon breeze above a sparkling sea, shedding leaves over rolling grass.",
+      "thumbnail": "assets/previews/windward.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "Canvas",
+        "Coastal breeze"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/windward/"
+    },
+    {
+      "slug": "cinnabar",
+      "title": "Cinnabar Basin",
+      "category": "Hero Sections",
+      "description": "A graphic volcanic amphitheatre filled with red mist, dark pines and rising embers, with layered parallax.",
+      "thumbnail": "assets/previews/cinnabar.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "Canvas",
+        "Procedural parallax"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/cinnabar/"
+    },
+    {
       "slug": "kharpocho",
       "title": "Kharpocho Explorer",
       "category": "3D Experiences",
