@@ -4,7 +4,7 @@
     "path": "apps/framefolio",
     "ref": "framefolio",
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
-    "note": "Fidgetry is the primary website (evolved from the original Framefolio homepage). The gallery includes the eleven authored projects below."
+    "note": "Fidgetry is the primary website (evolved from the original Framefolio homepage). The gallery includes the seventeen authored projects below."
   },
   "projects": [
     {
@@ -27,6 +27,36 @@
       "ref": "main (latest arcade before removal)",
       "sha": "51f4173c5d1816cb0ca36c5d06b4823ca9b753e9",
       "showHomeLink": false
+    },
+    {
+      "slug": "harvest-rail",
+      "ref": "feat/pinterest-heroes",
+      "note": "Original hero authored on this branch."
+    },
+    {
+      "slug": "cedar-gate",
+      "ref": "feat/pinterest-heroes",
+      "note": "Original hero authored on this branch."
+    },
+    {
+      "slug": "driftpass",
+      "ref": "feat/pinterest-heroes",
+      "note": "Original hero authored on this branch."
+    },
+    {
+      "slug": "goldrift",
+      "ref": "feat/pinterest-heroes",
+      "note": "Original hero authored on this branch."
+    },
+    {
+      "slug": "windward",
+      "ref": "feat/pinterest-heroes",
+      "note": "Original hero authored on this branch."
+    },
+    {
+      "slug": "cinnabar",
+      "ref": "feat/pinterest-heroes",
+      "note": "Original hero authored on this branch."
     },
     {
       "slug": "kharpocho",
