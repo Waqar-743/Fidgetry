@@ -4,7 +4,7 @@ const internalFailures = new WeakMap()
 const galleryCards = page => page.locator('#project-grid article.project-card')
 const previewFor = (page, slug) => page.locator(`#project-grid [data-project-slug="${slug}"] .live-preview`)
 const visibleCategory = (page, category) => page.locator(`button[data-category="${category}"]:visible`).first()
-const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
+const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -132,8 +132,8 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'raah', 'mehr', 'try-the-look', 'tarrow'])
   await expect(visibleCategory(page, 'Templates')).toHaveAttribute('aria-pressed', 'true')
   await visibleCategory(page, 'Hero Sections').click()
-  await expect(cards).toHaveCount(4)
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['grotto', 'skardu', 'arcade', 'offcut'])
+  await expect(cards).toHaveCount(10)
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'offcut'])
   await expect(page.locator('button[data-category="Websites"]')).toHaveCount(0)
   await expect(page).toHaveURL(/category=hero-sections/)
   await page.goBack()
@@ -142,8 +142,8 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   await page.locator('#reset-filters').click()
   await expect(cards).toHaveCount(authoredSlugs.length)
   await page.locator('#sort').selectOption('az')
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'butterly', 'grotto', 'kharpocho', 'mehr', 'offcut', 'raah', 'skardu', 'arcade', 'tarrow', 'try-the-look'])
-  await expect(page.locator('#result-count')).toContainText('11')
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'butterly', 'cedar-gate', 'cinnabar', 'driftpass', 'goldrift', 'grotto', 'harvest-rail', 'kharpocho', 'mehr', 'offcut', 'raah', 'skardu', 'arcade', 'tarrow', 'try-the-look', 'windward'])
+  await expect(page.locator('#result-count')).toContainText('17')
   await page.reload()
   await expect(page.locator('#sort')).toHaveValue('az')
 })
@@ -301,6 +301,12 @@ for (const project of [
   { slug: 'grotto', heading: /Sink into.*deep.*focus/ },
   { slug: 'skardu', heading: /Some places.*stay with you/ },
   { slug: 'arcade', heading: /A little play/ },
+  { slug: 'harvest-rail', heading: /The slow line/ },
+  { slug: 'cedar-gate', heading: /Into the.*stillness/ },
+  { slug: 'driftpass', heading: /OFF THE.*MAP/ },
+  { slug: 'goldrift', heading: /Where the.*horizon/ },
+  { slug: 'windward', heading: /Wide air,.*salt light/ },
+  { slug: 'cinnabar', heading: /Dusk settles/i },
   { slug: 'kharpocho' },
   { slug: 'raah', heading: /Rooted here\.\s*Made for everywhere\./ },
   { slug: 'mehr', heading: /Spring Summer 2027/ },
