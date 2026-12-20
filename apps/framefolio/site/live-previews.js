@@ -90,14 +90,13 @@
     state.detachFrameEvents?.();
     const childDocument = iframe.contentDocument;
     const keydown = event => {
-      if (event.key !== 'Escape' || !state.root.classList.contains('is-expanded')) return;
+      if (event.key !== 'Escape' || session?.preview !== state) return;
       // The first Escape belongs to a project's own modal, scenery, or fullscreen mode.
       const projectIsExpanded = [...childDocument.querySelectorAll('dialog[open], [aria-modal="true"], .is-immersive')].some(element => element.getClientRects().length > 0);
       if (event.defaultPrevented || childDocument.fullscreenElement || projectIsExpanded) return;
       setTimeout(() => {
         if (event.defaultPrevented || active !== state || state.iframe !== iframe) return;
-        state.setExpanded(false);
-        state.enlarge.focus({ preventScroll: true });
+        closeViewer();
       }, 0);
     };
     childDocument.addEventListener('keydown', keydown);
@@ -164,6 +163,10 @@
     clearTimeout(settleTimer);
     if (document.hidden) {
       if (active) stop(active, 'Preview resumes when you return');
+      return;
+    }
+    if (session) {
+      if (selected === session.preview && selected && !active) start(selected);
       return;
     }
     if (selected && (!selected.root.isConnected || selected.ratio <= 0)) selected = null;
@@ -320,26 +323,85 @@
     };
     desktop.addEventListener('click', () => switchViewport('desktop'));
     mobile.addEventListener('click', () => switchViewport('mobile'));
-    const setExpanded = expanded => {
-      root.classList.toggle('is-expanded', expanded);
-      enlarge.setAttribute('aria-pressed', String(expanded));
-      enlarge.setAttribute('aria-label', `${expanded ? 'Reduce' : 'Enlarge'} ${title} preview`);
-      enlarge.innerHTML = `${icon(expanded ? 'reduce' : 'enlarge')}<span>${expanded ? 'Reduce' : 'Enlarge'}</span>`;
-      sizePreview(state);
-    };
-    state.setExpanded = setExpanded;
-    enlarge.addEventListener('click', () => setExpanded(!root.classList.contains('is-expanded')));
-    root.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && root.classList.contains('is-expanded')) {
-        setExpanded(false);
-        enlarge.focus({ preventScroll: true });
-      }
-    });
+    if (viewer && !viewer.contains(root)) {
+      enlarge.setAttribute('aria-haspopup', 'dialog');
+      enlarge.setAttribute('aria-controls', viewer.id);
+      enlarge.removeAttribute('aria-pressed');
+      enlarge.addEventListener('click', () => openViewer(state));
+    } else enlarge.remove();
     setStatus(state, url ? 'stopped' : 'error', !url ? 'Preview unavailable' : motionPreference.matches ? 'Motion is off · Play to explore' : 'Live preview ready');
     sizePreview(state);
     root.dataset.previewViewport = 'desktop';
     visibilityObserver.observe(root);
     resizeObserver.observe(stage);
+  }
+
+  // The dialog owns a single temporary preview, separate from the gallery cards.
+  const viewer = document.querySelector('#gallery-viewer');
+  let session = null;
+
+  function showProject(index) {
+    const { items } = session;
+    const item = items[index];
+    if (!item) return;
+    const mode = session.preview?.mode || session.mode;
+    session.index = index;
+    viewer.querySelector('h2').textContent = item.title;
+    viewer.querySelector('output').textContent = (index + 1) + ' / ' + items.length;
+    viewer.querySelector('a').href = item.url;
+    const previous = viewer.querySelector('[data-prev]');
+    const next = viewer.querySelector('[data-next]');
+    previous.disabled = index === 0;
+    next.disabled = index === items.length - 1;
+    const root = item.root.cloneNode(false);
+    root.dataset.previewOpen = 'false';
+    root.dataset.manualOnly = 'true';
+    viewer.querySelector('.viewer-content').replaceChildren(root);
+    refresh();
+    const state = states.get(root);
+    session.preview = state;
+    state.mode = mode;
+    root.dataset.previewViewport = mode;
+    root.querySelectorAll('.lp-viewport').forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === (mode === 'mobile' ? 1 : 0)));
+    });
+    sizePreview(state);
+    start(state, true);
+  }
+
+  function openViewer(origin) {
+    const items = [...document.querySelectorAll('#project-grid .live-preview')].map(root => states.get(root));
+    const mode = matchMedia('(max-width: 700px)').matches ? 'mobile' : origin.mode;
+    session = { items, origin, mode, y: scrollY, resume: active, preview: null };
+    clearTimeout(settleTimer);
+    if (active) stop(active);
+    selected = null;
+    viewer.showModal();
+    showProject(items.indexOf(origin));
+  }
+
+  function closeViewer() {
+    if (!session) return;
+    const { origin, resume, y } = session;
+    session = null;
+    viewer.close();
+    viewer.querySelector('.viewer-content').replaceChildren();
+    refresh();
+    if (resume?.root.isConnected) start(resume, true);
+    origin.enlarge.focus({ preventScroll: true });
+    window.scrollTo({ top: y, behavior: 'instant' });
+  }
+
+  if (viewer) {
+    viewer.querySelector('[data-close]').addEventListener('click', closeViewer);
+    viewer.addEventListener('cancel', event => { event.preventDefault(); closeViewer(); });
+    viewer.querySelector('[data-prev]').addEventListener('click', () => showProject(session.index - 1));
+    viewer.querySelector('[data-next]').addEventListener('click', () => showProject(session.index + 1));
+    viewer.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === 'ArrowLeft') showProject(session.index - 1);
+      if (event.key === 'ArrowRight') showProject(session.index + 1);
+    });
   }
 
   function refresh() {
@@ -374,7 +436,7 @@
   window.addEventListener('pagehide', () => { if (active) stop(active); });
   window.addEventListener('pageshow', schedule);
   motionPreference.addEventListener('change', () => {
-    if (motionPreference.matches && active) {
+    if (motionPreference.matches && active && !session) {
       selected = null;
       stop(active, 'Motion is off · Play to explore');
     }

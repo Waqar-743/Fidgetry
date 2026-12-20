@@ -55,7 +55,6 @@
   let category = 'All work';
   let previewMode = 'still';
   let toastTimer;
-  let expandObserver;
   const cards = new Map();
 
   categories.forEach((name, index) => {
@@ -101,7 +100,6 @@
     document.querySelector('#result-count').textContent = `${String(results.length).padStart(2, '0')} ${results.length === 1 ? 'template' : 'templates'}${query ? ` matching “${search.value.trim()}”` : ''}`;
     document.querySelector('#reset-filters').hidden = category === 'All work' && !query && sort.value === 'curated';
     document.querySelector('#empty-state').hidden = results.length !== 0;
-    expandObserver?.disconnect();
     const ordered = results.map(project => {
       if (cards.has(project.slug)) return cards.get(project.slug);
       const article = document.createElement('article');
@@ -123,13 +121,6 @@
     });
     window.FramefolioPreviews?.refresh();
     if (!document.documentElement.dataset.previewMode) setPreviewMode(previewMode);
-    expandObserver = new MutationObserver(records => {
-      records.forEach(record => {
-        const preview = record.target;
-        preview.closest('.project-card')?.classList.toggle('is-expanded', preview.classList.contains('is-expanded'));
-      });
-    });
-    grid.querySelectorAll('.live-preview').forEach(preview => expandObserver.observe(preview, { attributes: true, attributeFilter: ['class'] }));
   }
 
   // Keep the first result in view when filtering from deep in the grid.
@@ -164,6 +155,7 @@
   document.querySelector('#reset-search').addEventListener('click', () => { reset(true); search.focus(); });
   window.addEventListener('popstate', () => { readURL(); render(); });
   document.addEventListener('keydown', event => {
+    if (document.querySelector("#gallery-viewer[open]")) return;
     const editing = document.activeElement.matches('input,textarea,select,[contenteditable="true"]');
     if (event.key === '/' && !editing && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); search.focus(); }
     if (event.key === 'Escape' && document.activeElement === search) { search.value = ''; writeURL(); showResults(); search.blur(); }

@@ -37,6 +37,19 @@
     <div id="project-grid" class="template-gallery"></div>
     <div id="empty-state" class="template-empty" hidden><img src="assets/pixel/dot-still.svg" width="96" height="72" alt=""><h2>Nothing here. Yet.</h2><p>Try a different word, or bring back the whole collection.</p><button id="reset-search" type="button" class="pixel-button pixel-button-lime">Show all templates <span aria-hidden="true">↗</span></button></div>
   </main>
+  <dialog id="gallery-viewer" aria-labelledby="viewer-title">
+    <header class="viewer-bar">
+      <h2 id="viewer-title" aria-live="polite"></h2>
+      <a target="_blank" rel="noopener noreferrer" aria-label="Open current project in a new tab">Open &#8599;</a>
+      <button type="button" data-close autofocus>Close &#215;</button>
+    </header>
+    <div class="viewer-content"></div>
+    <nav class="viewer-bar viewer-nav" aria-label="Browse filtered projects">
+      <button type="button" data-prev>&#8592; Previous</button>
+      <output aria-label="Project position"></output>
+      <button type="button" data-next>Next &#8594;</button>
+    </nav>
+  </dialog>
   <footer class="site-footer site-footer-compact">
     <div class="pixel-wrap footer-base"><a class="pixel-brand" href="./"><img src="assets/pixel/fidgetry-mark.svg" width="26" height="26" alt=""><span>fidgetry</span></a><span>Made by Waqar. Made to be fidgeted with.</span><a href="#main">Back to top ↑</a></div>
   </footer>
