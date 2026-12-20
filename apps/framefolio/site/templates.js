@@ -89,16 +89,28 @@
     if (url.href !== location.href) history[push ? 'pushState' : 'replaceState']({}, '', url);
   }
 
+  const normalize = value => value.normalize('NFKD').toLowerCase()
+    .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const index = new Map(projects.map(project => {
+    const names = [project.slug, project.title, ...(project.searchTerms || [])].map(normalize);
+    const caption = captions[project.slug];
+    const labels = categoryDefinitions.find(item => item.name === project.category);
+    const text = normalize([...names, project.category, labels?.label, project.description,
+      caption.tags, caption.text, ...project.tools].join(' '));
+    return [project, { names, text }];
+  }));
+
   function render() {
-    const query = search.value.trim().toLowerCase();
+    const query = normalize(search.value);
+    const terms = query.split(' ');
     const eligible = projects.filter(project => category === 'All work' || project.category === category);
-    const exact = query ? eligible.filter(project => [project.slug, project.title, ...(project.searchTerms || [])].some(value => value.toLowerCase() === query)) : [];
-    const results = exact.length ? exact : eligible.filter(project => [project.title, project.category, project.description, captions[project.slug].tags, captions[project.slug].text, ...project.tools, ...(project.searchTerms || [])].join(' ').toLowerCase().includes(query));
+    const exact = query ? eligible.filter(project => index.get(project).names.includes(query)) : [];
+    const results = exact.length ? exact : eligible.filter(project => terms.every(term => index.get(project).text.includes(term)));
     if (sort.value === 'az') results.sort((a, b) => a.title.localeCompare(b.title));
     if (sort.value === 'za') results.sort((a, b) => b.title.localeCompare(a.title));
     document.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     document.querySelector('#result-count').textContent = `${String(results.length).padStart(2, '0')} ${results.length === 1 ? 'template' : 'templates'}${query ? ` matching “${search.value.trim()}”` : ''}`;
-    document.querySelector('#reset-filters').hidden = category === 'All work' && !query && sort.value === 'curated';
+    document.querySelector('#reset-filters').hidden = category === 'All work' && !search.value && sort.value === 'curated';
     document.querySelector('#empty-state').hidden = results.length !== 0;
     const ordered = results.map(project => {
       if (cards.has(project.slug)) return cards.get(project.slug);
@@ -161,5 +173,9 @@
     if (event.key === 'Escape' && document.activeElement === search) { search.value = ''; writeURL(); showResults(); search.blur(); }
   });
   readURL(); render();
-  if (location.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+  if (location.hash) requestAnimationFrame(() => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    document.getElementById(id)?.scrollIntoView();
+  });
 })();
