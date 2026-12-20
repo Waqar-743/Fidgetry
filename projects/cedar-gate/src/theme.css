@@ -1,0 +1,43 @@
+/* Cedar Gate: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Cormorant';
+  src: url('/fonts/cormorant-italic-300-700.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('/fonts/cormorant-normal-300-700.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Cormorant', Georgia, serif;
+  --text: 'Inter', system-ui, sans-serif;
+  --ink: #f6f3e6;
+  --ink-soft: rgb(246 243 230 / .88);
+  --accent: #d9ef8b;
+  --accent-ink: #13210c;
+  --em-color: #e2f59c;
+  --sky: #12301f;
+  --halo: 5 22 12;
+  --halo-a: .62;
+  --halo-x: 20%;
+  --halo-y: 52%;
+  --title-size: clamp(66px, 9.6vw, 176px);
+  --title-weight: 500;
+  --title-track: -.015em;
+  --title-leading: .84;
+  --chrome: rgb(8 26 16 / .55);
+  --brand-track: .02em;
+}
