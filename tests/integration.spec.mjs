@@ -85,7 +85,16 @@ test('the illustrated homepage and templates gallery keep their own content', as
   for (const slug of authoredSlugs) await expect(previewFor(page, slug)).toHaveCount(1)
   await expect(page.locator('#project-grid')).not.toContainText(/Forma Studio|Meet Morrow|Quiet Folio|Pebble|Fieldnotes|Mono Portfolio/)
   await decodedImages(page, '#project-grid img')
-  expect(await page.locator('#project-grid img').evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === 'contain' && image.naturalWidth / image.naturalHeight === 1440 / 900))).toBe(true)
+  expect(await page.locator('#project-grid img').evaluateAll(async images => {
+    // srcset density correction rounds intrinsic CSS dimensions. Check the actual file.
+    const valid = await Promise.all(images.map(async image => {
+      const source = new Image()
+      source.src = image.currentSrc
+      await source.decode()
+      return getComputedStyle(image).objectFit === 'contain' && source.naturalWidth / source.naturalHeight === 1440 / 900
+    }))
+    return valid.every(Boolean)
+  })).toBe(true)
 })
 
 test('the original homepage playground responds without embedding collection projects', async ({ page }) => {
@@ -152,6 +161,7 @@ test('the complete live design fits its preview and actual controls work in plac
   await page.goto('./templates.html?category=templates')
   const preview = previewFor(page, 'aki')
   await preview.scrollIntoViewIfNeeded()
+  await preview.locator('.lp-play').click()
   const iframe = preview.locator('iframe')
   await expect(iframe).toHaveCount(1)
   const scene = iframe.contentFrame()
@@ -190,6 +200,7 @@ test('gallery selection and the still mode keep at most one live scene mounted',
   await page.goto('./templates.html')
   const aki = previewFor(page, 'aki')
   await aki.scrollIntoViewIfNeeded()
+  await aki.locator('.lp-play').click()
   await expect(aki.locator('iframe')).toHaveCount(1)
   const grotto = previewFor(page, 'grotto')
   await grotto.locator('.lp-play').click()
@@ -205,7 +216,7 @@ test('gallery selection and the still mode keep at most one live scene mounted',
   await expect(page.locator('.live-preview iframe')).toHaveCount(1)
   await page.locator('button[data-preview-mode="still"]').click()
   await aki.getByRole('button', { name: 'Show AKI mobile preview', exact: true }).click()
-  await expect(page.locator('button[data-preview-mode="live"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('button[data-preview-mode="still"]')).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(() => aki.locator('iframe').evaluate(element => element.contentWindow.innerWidth)).toBe(390)
 })
 
@@ -486,4 +497,43 @@ test('every template card includes a link button that opens the template in a ne
   await expect(newTab).toHaveURL(new URL('projects/aki/', baseURL).href)
   await expect(newTab.getByRole('heading', { level: 1 })).toHaveText(/Let the world.*fall quiet/)
   await newTab.close()
+})
+
+test('browsing posters and filtering reuses cards without requesting projects', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const projects = []
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.includes('/projects/')) projects.push(request.url())
+  })
+  await page.goto('./templates.html')
+  const original = await previewFor(page, 'aki').elementHandle()
+  await expect(page.locator('button[data-preview-mode="still"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => original.evaluate(el => el.querySelector('img').currentSrc)).toMatch(/aki-480\.webp$/)
+  for (const slug of authoredSlugs.slice(0, 13)) {
+    await previewFor(page, slug).evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
+  }
+  await page.locator('#search').fill('kharpocho')
+  await page.locator('button[data-preview-mode="live"]').click()
+  await previewFor(page, 'kharpocho').scrollIntoViewIfNeeded()
+  // Allow the optional autoplay delay to expire while only a 3D card is visible.
+  await page.waitForTimeout(600)
+  expect(projects).toEqual([])
+  await page.locator('button[data-preview-mode="still"]').click()
+  await page.locator('#search').fill('')
+  expect(await original.evaluate(el => el === document.querySelector('#aki .live-preview'))).toBe(true)
+})
+
+test('embedded heroes render at card scale without enabling autoplay', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./templates.html?q=pine-tide')
+  const preview = previewFor(page, 'pine-tide')
+  await preview.locator('.lp-play span').click()
+  const frame = preview.locator('iframe')
+  await expect(frame.contentFrame().locator('[data-ready=true]')).toBeVisible()
+  const size = await frame.evaluate(el => ({
+    width: el.contentDocument.querySelector('canvas.fx').width,
+    card: el.getBoundingClientRect().width,
+  }))
+  expect(size.width).toBeLessThan(size.card * 1.1)
+  await expect(page.locator('html')).toHaveAttribute('data-preview-mode', 'still')
 })

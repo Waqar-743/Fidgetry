@@ -6,6 +6,14 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const output = process.env.PREVIEW_OUTPUT || path.join(root, 'apps/framefolio/site/assets/previews')
+
+async function writeVariants(slug) {
+  for (const width of [480, 768]) {
+    await sharp(path.join(output, slug + '.webp'))
+      .resize(width).webp({ quality: 80 })
+      .toFile(path.join(output, slug + '-' + width + '.webp'))
+  }
+}
 const origin = process.env.PREVIEW_ORIGIN || process.env.QA_ORIGIN || 'http://127.0.0.1:4173'
 const captureWebGL = process.env.CAPTURE_WEBGL === '1'
 const captureSlugs = process.env.PREVIEW_SLUGS
@@ -44,6 +52,7 @@ try {
     await page.locator('a[aria-label="Back to Fidgetry"]').evaluateAll(links => links.forEach(link => link.remove()))
     const screenshot = await page.screenshot({ type: 'png', fullPage: false, animations: 'disabled', timeout: 60_000 })
     await sharp(screenshot).webp({ quality: 88, effort: 6 }).toFile(path.join(output, `${slug}.webp`))
+    await writeVariants(slug)
     console.log(`${slug}: ${1440}×${900}, ${errors.length} page errors${errors.length ? ` (${errors.join('; ')})` : ''}`)
     await page.close()
   }
@@ -57,5 +66,6 @@ if (!captureWebGL && !process.env.PREVIEW_SLUGS) {
     .resize(1440, 900, { fit: 'contain', background: '#eee9df' })
     .webp({ quality: 88, effort: 6 })
     .toFile(path.join(output, 'kharpocho.webp'))
+  await writeVariants('kharpocho')
   console.log('kharpocho: original project render, contained at 1440×900 (CAPTURE_WEBGL=1 for a live screenshot)')
 }

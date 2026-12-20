@@ -1,7 +1,7 @@
 // Runs one hero: lays the painting out, drives the living shader and the effects layer,
 // adds pointer parallax (scene one way, copy the other) and exposes window.__heroScene.
 
-import { coarsePointer, createLoop, createPointer, fitArt } from './kit.js'
+import { coarsePointer, createLoop, createPointer, fitArt, isPreview } from './kit.js'
 import { createPainting } from './painting.js'
 import { createEffects } from './effects.js'
 
@@ -19,7 +19,10 @@ export function createScene(root, parts, config) {
   const parallax = config.parallax ?? 1
 
   function layout() {
-    const ratio = Math.min(config.dpr ?? 1.5, devicePixelRatio || 1)
+    // CSS scales the desktop iframe down to its card. Match its visible pixel budget.
+    const displayWidth = isPreview && window.frameElement?.getBoundingClientRect().width
+    const scale = displayWidth && innerWidth ? Math.min(1, displayWidth / innerWidth) : 1
+    const ratio = Math.min(config.dpr ?? 1.5, (devicePixelRatio || 1) * scale)
     const width = canvas.clientWidth, height = canvas.clientHeight
     canvas.width = Math.max(1, Math.round(width * ratio)); canvas.height = Math.max(1, Math.round(height * ratio))
     view = { context: canvas.getContext('2d'), width, height, ratio }
@@ -27,7 +30,7 @@ export function createScene(root, parts, config) {
     devBox = { x: box.x * ratio, y: box.y * ratio, w: box.w * ratio, h: box.h * ratio }
     env.aspect = box.w / box.h
     artbox.style.cssText = `left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px`
-    living?.resize(box.w, box.h, Math.min(config.dpr ?? 1.5, devicePixelRatio || 1))
+    living?.resize(box.w, box.h, ratio)
     extra?.layout?.(box, view)
     loop.redraw()
   }

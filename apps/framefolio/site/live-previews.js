@@ -2,13 +2,15 @@
   'use strict';
 
   const states = new Map();
+  const detached = new WeakMap();
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileViewport = { width: 390, height: 844 };
   let active = null;
   let selected = null;
   let sequence = 0;
   let scheduled = false;
-  let autoplay = true;
+  let settleTimer;
+  let autoplay = false;
 
   const icons = {
     desktop: '<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/>',
@@ -50,9 +52,10 @@
 
   function sizePreview(state) {
     const viewport = state.mode === 'mobile' ? mobileViewport : state.desktop;
-    const availableWidth = state.stage.getBoundingClientRect().width;
     state.stage.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
-    if (state.iframe && availableWidth > 0) {
+    if (!state.iframe) return;
+    const availableWidth = state.stage.getBoundingClientRect().width;
+    if (availableWidth > 0) {
       state.iframe.style.width = `${viewport.width}px`;
       state.iframe.style.height = `${viewport.height}px`;
       state.iframe.style.transform = `scale(${availableWidth / viewport.width})`;
@@ -158,6 +161,7 @@
 
   function chooseActive() {
     scheduled = false;
+    clearTimeout(settleTimer);
     if (document.hidden) {
       if (active) stop(active, 'Preview resumes when you return');
       return;
@@ -169,11 +173,16 @@
       return;
     }
     if (motionPreference.matches || !autoplay) return;
-    const candidates = [...states.values()].filter(state => state.root.isConnected && state.ratio > 0 && !state.manuallyStopped && !state.failed && state.url);
+    const candidates = [...states.values()].filter(state => state.root.isConnected && state.ratio >= 0.4 && state.root.dataset.manualOnly !== 'true' && !state.manuallyStopped && !state.failed && state.url);
     candidates.sort((a, b) => b.ratio - a.ratio);
     const candidate = candidates[0];
     // A little hysteresis prevents a boundary between two cards from flickering.
-    if (candidate && (!active || candidate === active || candidate.ratio > active.ratio + 0.12)) start(candidate);
+    if (candidate && (!active || candidate === active || candidate.ratio > active.ratio + 0.12)) {
+      settleTimer = setTimeout(() => {
+        if (autoplay && !selected && !motionPreference.matches && candidate.root.isConnected &&
+            candidate.ratio >= 0.4 && !candidate.failed && !candidate.manuallyStopped) start(candidate);
+      }, 300);
+    }
   }
 
   function schedule() {
@@ -230,9 +239,15 @@
     if (root.dataset.previewImage) {
       const image = document.createElement('img');
       image.className = 'lp-poster-image';
-      image.src = root.dataset.previewImage;
-      image.alt = `${title} design preview`;
       image.loading = 'lazy';
+      const posterURL = root.dataset.previewImage;
+      if (posterURL.startsWith('assets/previews/')) {
+        const stem = posterURL.slice(0, -5);
+        image.sizes = 'auto, (max-width: 700px) 95vw, 50vw';
+        image.srcset = stem + '-480.webp 480w, ' + stem + '-768.webp 768w, ' + posterURL + ' 1440w';
+      }
+      image.src = posterURL;
+      image.alt = `${title} design preview`;
       image.decoding = 'async';
       image.addEventListener('error', () => image.remove());
       poster.append(image);
@@ -332,8 +347,18 @@
       visibilityObserver.unobserve(root);
       resizeObserver.unobserve(state.stage);
       states.delete(root);
+      state.ratio = 0;
+      detached.set(root, state);
     });
-    document.querySelectorAll('.live-preview[data-live-preview]').forEach(root => { if (!states.has(root)) initialize(root); });
+    document.querySelectorAll('.live-preview[data-live-preview]').forEach(root => {
+      if (states.has(root)) return;
+      const state = detached.get(root);
+      if (!state) return initialize(root);
+      detached.delete(root);
+      states.set(root, state);
+      visibilityObserver.observe(root);
+      resizeObserver.observe(state.stage);
+    });
     schedule();
   }
 
@@ -359,7 +384,7 @@
       if (active) stop(active, 'Still preview · Play to interact');
     } else schedule();
   }
-  window.FramefolioPreviews = { refresh, setAutoplay };
+  window.FramefolioPreviews = { refresh, setAutoplay, stopForSort() { if (active) stop(active); selected = null; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh, { once: true });
   else refresh();
 })();

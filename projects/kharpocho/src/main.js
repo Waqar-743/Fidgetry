@@ -14,7 +14,8 @@ import {FreeExplore} from './free-explore.js';
 const $=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width: 768px)').matches;
-const state={labels:false,golden:true,quality:mobile?'low':'high',tour:null,transition:null,ready:false,view:'mountain',navigation:'orbit',capture:false};
+const lightweight=mobile || window.self!==window.top;
+const state={labels:false,golden:true,quality:lightweight?'low':'high',tour:null,transition:null,ready:false,view:'mountain',navigation:'orbit',capture:false};
 let toastTimer;
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500);}
 function progress(f,message){$('load-progress').style.width=`${Math.round(f*100)}%`;$('load-status').textContent=message;}
@@ -39,7 +40,7 @@ try{
   progress(.02,'Preparing light and atmosphere…');
   const canvas=$('scene');
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,lightweight?1:1.75));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -73,7 +74,7 @@ try{
   for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',()=>canvas.focus());
   const hemi=new THREE.HemisphereLight(0xe2e8e4,0x908267,1.15);scene.add(hemi);
   const sun=new THREE.DirectionalLight(0xffe0ad,4.0);sun.position.set(-700,450,900);sun.castShadow=true;
-  sun.shadow.mapSize.set(mobile?2048:4096,mobile?2048:4096);
+  sun.shadow.mapSize.set(lightweight?2048:4096,lightweight?2048:4096);
   sun.shadow.camera.left=-1400;sun.shadow.camera.right=1400;sun.shadow.camera.top=1100;sun.shadow.camera.bottom=-1100;sun.shadow.camera.near=20;sun.shadow.camera.far=3500;
   sun.shadow.bias=-.00018;sun.shadow.normalBias=.6;sun.shadow.radius=2.5;sun.target.position.set(0,90,0);scene.add(sun,sun.target);
   const pmrem=new THREE.PMREMGenerator(renderer);

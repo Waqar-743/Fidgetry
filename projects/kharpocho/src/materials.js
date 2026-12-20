@@ -19,11 +19,15 @@ export function plainMaterials() {
 export async function createMaterials(progress=()=>{}, {quality='high'}={}) {
   const mats=plainMaterials(), loader=new THREE.TextureLoader();
   let complete=0;
+  const displaced=['rock','stone'];
+  const maps=['color','normal','roughness','ao'];
   const names=['rock','stone','sand','plaster','timber'];
+  const total=names.length*maps.length+displaced.length;
   await Promise.all(names.map(async name=>{
     const mat=mats[name];
     mat.userData.textureSet=name;
-    await Promise.all(['color','normal','roughness','ao','height'].map(async kind=>{
+    const kinds=displaced.includes(name)?[...maps,'height']:maps;
+    await Promise.all(kinds.map(async kind=>{
       const texture=await loader.loadAsync(`${import.meta.env.BASE_URL}textures/${quality==='low'?'low/':''}${name}-${kind}.${kind==='height'?'png':textureExtension(name,kind)}`);
       texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
       texture.anisotropy=8;
@@ -33,7 +37,7 @@ export async function createMaterials(progress=()=>{}, {quality='high'}={}) {
       if(kind==='roughness')mat.roughnessMap=texture;
       if(kind==='ao'){mat.aoMap=texture;mat.aoMapIntensity=.35;}
       if(kind==='height'&&(name==='rock'||name==='stone')){mat.displacementMap=texture;mat.displacementScale=name==='rock'?.22:.035;mat.displacementBias=-mat.displacementScale*.5;}
-      progress(++complete/25);
+      progress(++complete/total);
     }));
     mat.color.setHex(surfaceTint(name));
     mat.normalScale.setScalar(name==='rock'?1.15:.8);

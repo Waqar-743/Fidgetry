@@ -1,7 +1,7 @@
 // Small runtime helpers shared by every Fidgetry hero.
 
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-export const isPreview = new URLSearchParams(location.search).has('preview')
+export const isPreview = window.self !== window.top || new URLSearchParams(location.search).has('preview')
 export const coarsePointer = () => matchMedia('(pointer: coarse)').matches
 
 // Deterministic pseudo-random numbers so every load composes the same scene.
