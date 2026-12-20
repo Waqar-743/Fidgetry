@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (!Array.isArray(window.FRAMEFOLIO_PROJECTS) || !window.FramefolioPreviews) return;
   const projects = window.FRAMEFOLIO_PROJECTS.filter(project => !project.concept);
   const grid = document.querySelector('#project-grid');
   const search = document.querySelector('#search');
@@ -173,6 +174,7 @@
     if (event.key === 'Escape' && document.activeElement === search) { search.value = ''; writeURL(); showResults(); search.blur(); }
   });
   readURL(); render();
+  document.querySelector('.catalog-fallback')?.remove();
   if (location.hash) requestAnimationFrame(() => {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
