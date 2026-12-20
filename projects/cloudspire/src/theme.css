@@ -1,0 +1,45 @@
+/* Cloudspire: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/fonts/cinzel-normal-400-900.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Josefin Sans';
+  src: url('/fonts/josefin-italic-100-700.woff2') format('woff2');
+  font-weight: 100 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Josefin Sans';
+  src: url('/fonts/josefin-normal-100-700.woff2') format('woff2');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Cinzel', Georgia, serif;
+  --text: 'Josefin Sans', system-ui, sans-serif;
+  --ink: #f6f2ff;
+  --ink-soft: rgb(246 242 255 / .88);
+  --accent: #ffcf7e;
+  --accent-ink: #1b1430;
+  --em-style: normal;
+  --em-color: #ffd89a;
+  --em-weight: 400;
+  --sky: #26397a;
+  --halo: 10 16 58;
+  --halo-a: .5;
+  --halo-x: 20%;
+  --halo-y: 45%;
+  --title-size: clamp(48px, 6.6vw, 122px);
+  --title-weight: 600;
+  --title-track: .02em;
+  --title-leading: 1.02;
+  --chrome: rgb(14 18 60 / .5);
+  --eyebrow-track: .28em;
+}
