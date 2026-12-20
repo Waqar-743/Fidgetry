@@ -132,11 +132,20 @@
     grid.querySelectorAll('.live-preview').forEach(preview => expandObserver.observe(preview, { attributes: true, attributeFilter: ['class'] }));
   }
 
-  function reset(push = false) { category = 'All work'; search.value = ''; sort.value = 'curated'; writeURL(push); render(); }
+  // Keep the first result in view when filtering from deep in the grid.
+  const toolbar = document.querySelector('.template-toolbar');
+  function showResults() {
+    render();
+    if (toolbar.getBoundingClientRect().top <= 7) {
+      window.scrollTo({ top: document.querySelector('.template-intro').getBoundingClientRect().bottom + scrollY, behavior: 'instant' });
+    }
+  }
+
+  function reset(push = false) { category = 'All work'; search.value = ''; sort.value = 'curated'; writeURL(push); showResults(); }
 
   document.addEventListener('click', async event => {
     const filter = event.target.closest('[data-category]');
-    if (filter) { category = filter.dataset.category; writeURL(true); render(); }
+    if (filter) { category = filter.dataset.category; writeURL(true); showResults(); }
     const mode = event.target.closest('button[data-preview-mode]');
     if (mode) setPreviewMode(mode.dataset.previewMode);
     const copy = event.target.closest('[data-copy-project]');
@@ -149,15 +158,15 @@
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
     }
   });
-  search.addEventListener('input', () => { writeURL(); render(); });
-  sort.addEventListener('change', () => { writeURL(); render(); });
+  search.addEventListener('input', () => { writeURL(); showResults(); });
+  sort.addEventListener('change', () => { writeURL(); showResults(); });
   document.querySelector('#reset-filters').addEventListener('click', () => reset(true));
   document.querySelector('#reset-search').addEventListener('click', () => { reset(true); search.focus(); });
   window.addEventListener('popstate', () => { readURL(); render(); });
   document.addEventListener('keydown', event => {
     const editing = document.activeElement.matches('input,textarea,select,[contenteditable="true"]');
     if (event.key === '/' && !editing && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); search.focus(); }
-    if (event.key === 'Escape' && document.activeElement === search) { search.value = ''; writeURL(); render(); search.blur(); }
+    if (event.key === 'Escape' && document.activeElement === search) { search.value = ''; writeURL(); showResults(); search.blur(); }
   });
   readURL(); render();
   if (location.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
