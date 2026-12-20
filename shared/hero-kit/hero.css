@@ -183,3 +183,10 @@ h1 .word > span { display: inline-block; animation: rise 1.05s cubic-bezier(.16,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.scene-error { display: none; }
+.hero[data-ready="error"] .scene-error {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+  position: absolute; inset: 0; z-index: 10; color: white; background: #151820;
+}
+.scene-error button { padding: 12px 18px; border: 0; border-radius: 24px; cursor: pointer; background: var(--accent); color: var(--accent-ink); }

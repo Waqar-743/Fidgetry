@@ -73,14 +73,18 @@ export function createScene(root, parts, config) {
   }
   addEventListener('resize', layout)
   if (coarsePointer()) root.dataset.touch = 'true'
-  const begin = () => (image.complete && image.naturalWidth ? image.decode() : new Promise(r => image.addEventListener('load', r, { once: true }))).catch(() => {})
-  begin().then(start)
+  let disposed = false
+  image.decode().then(() => {
+    if (!disposed) start()
+  }).catch(() => {
+    if (!disposed) root.dataset.ready = 'error'
+  })
 
   return {
     getState: () => ({ ready, living: Boolean(living), paused: loop.isPaused(), frame: loop.frame(), quality: loop.quality, pointer: { x: pointer.x, y: pointer.y }, strength, flags: { ...flags } }),
     setPaused: value => loop.setPaused(value),
     setWind: value => { strength = value; if (ready) loop.redraw() },
     setFlag: (key, value) => { flags[key] = value; root.dataset[key] = String(value); extra?.flag?.(key, value); if (ready) loop.redraw() },
-    destroy() { loop.destroy(); pointer.destroy(); living?.destroy(); removeEventListener('resize', layout) },
+    destroy() { disposed = true; loop.destroy(); pointer.destroy(); living?.destroy(); removeEventListener('resize', layout) },
   }
 }

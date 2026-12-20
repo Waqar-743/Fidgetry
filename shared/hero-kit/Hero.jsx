@@ -64,6 +64,9 @@ export default function Hero({ config }) {
         </div>
         <canvas className="fx" ref={canvas} />
       </div>
+      <div className="scene-error" role="alert">
+        The scene could not load. <button type="button" onClick={() => window.location.reload()}>Try again</button>
+      </div>
       <div className="halo" aria-hidden="true" />
 
       <header className="bar">
