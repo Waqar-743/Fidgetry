@@ -56,6 +56,7 @@
   let previewMode = 'still';
   let toastTimer;
   let expandObserver;
+  const cards = new Map();
 
   categories.forEach((name, index) => {
     const button = document.createElement('button');
@@ -101,15 +102,27 @@
     document.querySelector('#reset-filters').hidden = category === 'All work' && !query && sort.value === 'curated';
     document.querySelector('#empty-state').hidden = results.length !== 0;
     expandObserver?.disconnect();
-    grid.replaceChildren(...results.map(project => {
+    const ordered = results.map(project => {
+      if (cards.has(project.slug)) return cards.get(project.slug);
       const article = document.createElement('article');
       const caption = captions[project.slug];
       article.className = 'project-card'; article.id = project.slug; article.dataset.projectSlug = project.slug; article.dataset.testid = 'project-card';
       article.innerHTML = `<div class="live-preview" data-live-preview="${escape(project.destinationUrl)}" data-preview-title="${escape(project.title)}" data-preview-image="assets/previews/${escape(project.slug)}.webp" data-manual-only="${project.type === 'experience'}" data-preview-width="1440" data-preview-height="900" data-preview-open="true"></div><div class="template-caption"><h2>${escape(project.title)}</h2><span class="template-kind" data-kind="${escape(kindOf(project.category))}">${escape(({hero:'Hero',template:'Template','3d':'3D',web:'Website'})[kindOf(project.category)] || project.category)}</span></div><p class="template-tags">${escape(caption.tags)}</p><div class="template-detail"><p>${escape(caption.text)}</p><div class="template-actions"><a class="template-open-link" href="${escape(project.destinationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">Open ↗</a><button type="button" data-copy-project="${escape(project.slug)}" aria-label="Copy ${escape(project.title)} project link">Copy link</button></div></div>`;
+      cards.set(project.slug, article);
       return article;
-    }));
+    });
+    const keep = new Set(ordered);
+    for (const card of [...grid.children]) if (!keep.has(card)) card.remove();
+    // Moving a mounted iframe would reset its document.
+    if (ordered.filter(card => card.isConnected).some((card, i) => grid.children[i] !== card)) {
+      window.FramefolioPreviews?.stopForSort();
+    }
+    ordered.forEach((card, index) => {
+      const current = grid.children[index];
+      if (card !== current) grid.insertBefore(card, current || null);
+    });
     window.FramefolioPreviews?.refresh();
-    setPreviewMode(previewMode);
+    if (!document.documentElement.dataset.previewMode) setPreviewMode(previewMode);
     expandObserver = new MutationObserver(records => {
       records.forEach(record => {
         const preview = record.target;

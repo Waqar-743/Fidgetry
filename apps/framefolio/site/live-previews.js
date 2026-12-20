@@ -2,6 +2,7 @@
   'use strict';
 
   const states = new Map();
+  const detached = new WeakMap();
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileViewport = { width: 390, height: 844 };
   let active = null;
@@ -51,9 +52,10 @@
 
   function sizePreview(state) {
     const viewport = state.mode === 'mobile' ? mobileViewport : state.desktop;
-    const availableWidth = state.stage.getBoundingClientRect().width;
     state.stage.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
-    if (state.iframe && availableWidth > 0) {
+    if (!state.iframe) return;
+    const availableWidth = state.stage.getBoundingClientRect().width;
+    if (availableWidth > 0) {
       state.iframe.style.width = `${viewport.width}px`;
       state.iframe.style.height = `${viewport.height}px`;
       state.iframe.style.transform = `scale(${availableWidth / viewport.width})`;
@@ -339,8 +341,18 @@
       visibilityObserver.unobserve(root);
       resizeObserver.unobserve(state.stage);
       states.delete(root);
+      state.ratio = 0;
+      detached.set(root, state);
     });
-    document.querySelectorAll('.live-preview[data-live-preview]').forEach(root => { if (!states.has(root)) initialize(root); });
+    document.querySelectorAll('.live-preview[data-live-preview]').forEach(root => {
+      if (states.has(root)) return;
+      const state = detached.get(root);
+      if (!state) return initialize(root);
+      detached.delete(root);
+      states.set(root, state);
+      visibilityObserver.observe(root);
+      resizeObserver.observe(state.stage);
+    });
     schedule();
   }
 
@@ -366,7 +378,7 @@
       if (active) stop(active, 'Still preview · Play to interact');
     } else schedule();
   }
-  window.FramefolioPreviews = { refresh, setAutoplay };
+  window.FramefolioPreviews = { refresh, setAutoplay, stopForSort() { if (active) stop(active); selected = null; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh, { once: true });
   else refresh();
 })();
