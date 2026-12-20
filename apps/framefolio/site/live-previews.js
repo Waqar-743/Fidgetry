@@ -359,6 +359,10 @@
     viewer.querySelector('.viewer-content').replaceChildren(root);
     refresh();
     const state = states.get(root);
+    const frameBox = document.createElement('div');
+    frameBox.className = 'viewer-frame';
+    state.stage.replaceWith(frameBox);
+    frameBox.append(state.stage);
     session.preview = state;
     state.mode = mode;
     root.dataset.previewViewport = mode;
