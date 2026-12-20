@@ -10,7 +10,7 @@ const origin = process.env.PREVIEW_ORIGIN || process.env.QA_ORIGIN || 'http://12
 const captureWebGL = process.env.CAPTURE_WEBGL === '1'
 const captureSlugs = process.env.PREVIEW_SLUGS
   ? process.env.PREVIEW_SLUGS.split(',').map(slug => slug.trim()).filter(Boolean)
-  : ['aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly', ...(captureWebGL ? ['kharpocho'] : [])]
+  : ['aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly', ...(captureWebGL ? ['kharpocho'] : [])]
 if (captureSlugs.some(slug => !/^[a-z0-9-]+$/.test(slug))) throw new Error('Invalid preview slug')
 await mkdir(output, { recursive: true })
 const browser = await chromium.launch({

@@ -1,0 +1,37 @@
+/* Snowline: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Italiana';
+  src: url('/fonts/italiana-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Italiana', Georgia, serif;
+  --text: 'Outfit', system-ui, sans-serif;
+  --ink: #f2f5ff;
+  --ink-soft: rgb(242 245 255 / .86);
+  --accent: #ffd08a;
+  --accent-ink: #1a1630;
+  --em-style: normal;
+  --em-color: #ffd9a6;
+  --sky: #0f1d5a;
+  --halo: 6 12 44;
+  --halo-a: .52;
+  --halo-x: 20%;
+  --halo-y: 34%;
+  --title-size: clamp(76px, 10.6vw, 196px);
+  --title-weight: 400;
+  --title-track: -.005em;
+  --title-leading: .9;
+  --chrome: rgb(8 14 50 / .55);
+  --eyebrow-track: .3em;
+}

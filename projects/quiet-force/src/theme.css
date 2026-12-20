@@ -1,0 +1,39 @@
+/* Quiet Force: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Gloock';
+  src: url('/fonts/gloock-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Gloock', Georgia, serif;
+  --text: 'Inter', system-ui, sans-serif;
+  --ink: #160c0b;
+  --ink-soft: rgb(22 12 11 / .84);
+  --accent: #160c0b;
+  --accent-ink: #fbe6dd;
+  --em-style: normal;
+  --em-color: #a80f0b;
+  --sky: #f48c7c;
+  --halo: 250 184 168;
+  --halo-a: .5;
+  --halo-x: 16%;
+  --halo-y: 45%;
+  --title-size: clamp(62px, 8.6vw, 158px);
+  --title-weight: 400;
+  --title-track: -.02em;
+  --title-leading: .92;
+  --title-shadow: none;
+  --chrome: rgb(255 225 215 / .62);
+  --cta-radius: 2px;
+  color-scheme: light;
+}

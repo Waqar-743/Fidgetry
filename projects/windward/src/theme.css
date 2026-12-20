@@ -1,0 +1,43 @@
+/* Windward: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrumentserif-italic-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrumentserif-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrumentsans-normal-400-700.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Instrument Serif', Georgia, serif;
+  --text: 'Instrument Sans', system-ui, sans-serif;
+  --ink: #ffffff;
+  --ink-soft: rgb(255 255 255 / .9);
+  --accent: #fff2b8;
+  --accent-ink: #0b2a5c;
+  --em-color: #fff2b8;
+  --sky: #1f6fe0;
+  --halo: 8 52 150;
+  --halo-a: .42;
+  --halo-x: 20%;
+  --halo-y: 40%;
+  --title-size: clamp(70px, 9.8vw, 184px);
+  --title-weight: 400;
+  --title-track: -.02em;
+  --title-leading: .86;
+  --chrome: rgb(8 40 110 / .42);
+}

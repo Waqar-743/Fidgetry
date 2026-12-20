@@ -1,0 +1,44 @@
+/* Goldrift: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-italic-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-normal-200-800.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Fraunces', Georgia, serif;
+  --text: 'Manrope', system-ui, sans-serif;
+  --ink: #fff6e6;
+  --ink-soft: rgb(255 246 230 / .88);
+  --accent: #ffb43c;
+  --accent-ink: #2a1503;
+  --em-color: #ffc566;
+  --em-weight: 400;
+  --sky: #10333a;
+  --halo: 3 22 26;
+  --halo-a: .55;
+  --halo-x: 20%;
+  --halo-y: 40%;
+  --title-size: clamp(58px, 7.8vw, 142px);
+  --title-weight: 560;
+  --title-track: -.025em;
+  --title-leading: .94;
+  --chrome: rgb(6 26 30 / .55);
+  --copy-width: min(780px, 58vw);
+}

@@ -1,0 +1,32 @@
+/* Harvest Rail: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Archivo', system-ui, sans-serif;
+  --text: 'Archivo', system-ui, sans-serif;
+  --ink: #fffdf4;
+  --ink-soft: rgb(255 253 244 / .9);
+  --accent: #ffd75e;
+  --accent-ink: #1b2a10;
+  --em-style: normal;
+  --em-color: #ffd75e;
+  --sky: #0260d9;
+  --halo: 1 44 120;
+  --halo-a: .5;
+  --halo-x: 16%;
+  --halo-y: 46%;
+  --title-size: clamp(58px, 8.2vw, 144px);
+  --title-weight: 820;
+  --title-stretch: 118%;
+  --title-track: -.035em;
+  --title-leading: .88;
+  --chrome: rgb(3 24 52 / .5);
+  --brand-weight: 760;
+}

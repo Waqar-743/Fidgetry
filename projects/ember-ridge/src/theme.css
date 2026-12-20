@@ -1,0 +1,54 @@
+/* Ember Ridge: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('/fonts/dmserif-italic-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('/fonts/dmserif-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/spacemono-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/spacemono-normal-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'DM Serif Display', Georgia, serif;
+  --text: 'Space Mono', ui-monospace, monospace;
+  --ink: #2b120c;
+  --ink-soft: rgb(43 18 12 / .82);
+  --accent: #c93a1c;
+  --accent-ink: #fff3e0;
+  --em-color: #c93a1c;
+  --sky: #f3d6a8;
+  --halo: 247 224 186;
+  --halo-a: .55;
+  --halo-x: 16%;
+  --halo-y: 42%;
+  --title-size: clamp(64px, 9vw, 168px);
+  --title-weight: 400;
+  --title-track: -.02em;
+  --title-leading: .9;
+  --title-shadow: none;
+  --chrome: rgb(250 232 200 / .72);
+  --eyebrow-track: .14em;
+  color-scheme: light;
+}
+
+.lede { font-size: clamp(14.5px, 1.05vw, 17px); line-height: 1.7; }

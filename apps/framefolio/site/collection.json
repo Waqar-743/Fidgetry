@@ -70,13 +70,13 @@
       "slug": "harvest-rail",
       "title": "Harvest Rail",
       "category": "Hero Sections",
-      "description": "A slow railway journey through golden rice fields beneath a snow-capped mountain, with a gliding train and wind-rippled grain.",
+      "description": "A slow local train crosses golden rice fields beneath a snow-capped mountain, with wind-rippled grain and drifting seeds.",
       "thumbnail": "assets/previews/harvest-rail.webp",
       "type": "hero",
       "tools": [
         "React",
-        "Canvas",
-        "Railway landscape"
+        "WebGL",
+        "Living painting"
       ],
       "featured": true,
       "concept": false,
@@ -86,13 +86,13 @@
       "slug": "cedar-gate",
       "title": "Cedar Gate",
       "category": "Hero Sections",
-      "description": "A contemplative forest walk up moss-covered steps to a weathered timber gate, with shifting sunbeams and tumbling leaves.",
+      "description": "A forest walk up moss-covered steps to a weathered timber gate, with sunbeams, rustling maples and lanterns.",
       "thumbnail": "assets/previews/cedar-gate.webp",
       "type": "hero",
       "tools": [
         "React",
-        "Canvas",
-        "Forest light"
+        "WebGL",
+        "Living painting"
       ],
       "featured": true,
       "concept": false,
@@ -102,13 +102,13 @@
       "slug": "driftpass",
       "title": "Driftpass",
       "category": "Hero Sections",
-      "description": "An off-road adventure overlooking a mist-filled alpine valley, with windblown grass, drifting mist and passing birds.",
+      "description": "An off-road adventure above a mist-filled alpine valley, with rolling cloud, a windblown scarf and wildflowers.",
       "thumbnail": "assets/previews/driftpass.webp",
       "type": "hero",
       "tools": [
         "React",
-        "Canvas",
-        "Alpine adventure"
+        "WebGL",
+        "Living painting"
       ],
       "featured": true,
       "concept": false,
@@ -118,13 +118,13 @@
       "slug": "goldrift",
       "title": "Goldrift",
       "category": "Hero Sections",
-      "description": "A golden sunrise over a windswept ridge, with swaying grass, breathing light rays and luminous pollen.",
+      "description": "A sunrise over a sea of clouds, with swaying grass, a breathing sun and drifting embers of light.",
       "thumbnail": "assets/previews/goldrift.webp",
       "type": "hero",
       "tools": [
         "React",
-        "Canvas",
-        "Sunrise atmosphere"
+        "WebGL",
+        "Living painting"
       ],
       "featured": true,
       "concept": false,
@@ -134,13 +134,13 @@
       "slug": "windward",
       "title": "Windward Hill",
       "category": "Hero Sections",
-      "description": "A solitary tree catches the afternoon breeze above a sparkling sea, shedding leaves over rolling grass.",
+      "description": "A lone tree catches the summer wind above a glittering sea, with swaying grass and drifting seeds.",
       "thumbnail": "assets/previews/windward.webp",
       "type": "hero",
       "tools": [
         "React",
-        "Canvas",
-        "Coastal breeze"
+        "WebGL",
+        "Living painting"
       ],
       "featured": true,
       "concept": false,
@@ -150,17 +150,257 @@
       "slug": "cinnabar",
       "title": "Cinnabar Basin",
       "category": "Hero Sections",
-      "description": "A graphic volcanic amphitheatre filled with red mist, dark pines and rising embers, with layered parallax.",
+      "description": "A crimson valley at dusk, with a shimmering silver river, rolling mist, a swaying cliff pine and rising embers.",
       "thumbnail": "assets/previews/cinnabar.webp",
       "type": "hero",
       "tools": [
         "React",
-        "Canvas",
-        "Procedural parallax"
+        "WebGL",
+        "Living painting"
       ],
       "featured": true,
       "concept": false,
       "destinationUrl": "projects/cinnabar/"
+    },
+    {
+      "slug": "pine-tide",
+      "title": "Pine Tide",
+      "category": "Hero Sections",
+      "description": "A vermilion teahouse on a pine cliff above a turquoise sea, with rippling water, swaying pines and a coral sun.",
+      "thumbnail": "assets/previews/pine-tide.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/pine-tide/"
+    },
+    {
+      "slug": "cloudspire",
+      "title": "Cloudspire",
+      "category": "Hero Sections",
+      "description": "Glowing spires ride a slow ocean of cloud at twilight, with flickering windows and shooting stars.",
+      "thumbnail": "assets/previews/cloudspire.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/cloudspire/"
+    },
+    {
+      "slug": "long-path",
+      "title": "Long Path",
+      "category": "Hero Sections",
+      "description": "An ink-wash traveller crosses a stone arch over a misty gorge, with drifting mist, ink motes and crows.",
+      "thumbnail": "assets/previews/long-path.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/long-path/"
+    },
+    {
+      "slug": "ember-ridge",
+      "title": "Ember Ridge",
+      "category": "Hero Sections",
+      "description": "A fire watchtower against a huge red sun over crimson hills, with silver grass and rising embers.",
+      "thumbnail": "assets/previews/ember-ridge.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/ember-ridge/"
+    },
+    {
+      "slug": "snowline",
+      "title": "Snowline",
+      "category": "Hero Sections",
+      "description": "A snowy rural station at night, with falling snow that parts around the cursor and flickering platform lamps.",
+      "thumbnail": "assets/previews/snowline.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/snowline/"
+    },
+    {
+      "slug": "cascade",
+      "title": "Cascade",
+      "category": "Hero Sections",
+      "description": "A red scooter beside a moonlit jungle waterfall, with streaming falls, a rippling pool and fireflies.",
+      "thumbnail": "assets/previews/cascade.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/cascade/"
+    },
+    {
+      "slug": "stillwater",
+      "title": "Stillwater",
+      "category": "Hero Sections",
+      "description": "A wooden bench under a great tree overlooking a violet valley at dusk, with fireflies and shooting stars.",
+      "thumbnail": "assets/previews/stillwater.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/stillwater/"
+    },
+    {
+      "slug": "crimson-heights",
+      "title": "Crimson Heights",
+      "category": "Hero Sections",
+      "description": "A sandstone hill fort glows above a rolling sea of red cloud, with a breathing sunset and passing birds.",
+      "thumbnail": "assets/previews/crimson-heights.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/crimson-heights/"
+    },
+    {
+      "slug": "last-departure",
+      "title": "Last Departure",
+      "category": "Hero Sections",
+      "description": "Gas lamps over a rainy canal and iron bridge, with drifting mill smoke, rain rings and flickering lamps.",
+      "thumbnail": "assets/previews/last-departure.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/last-departure/"
+    },
+    {
+      "slug": "between-strokes",
+      "title": "Between Strokes",
+      "category": "Hero Sections",
+      "description": "A rower rests on a dock against a red poster sky, the reflection rippling wherever the cursor touches.",
+      "thumbnail": "assets/previews/between-strokes.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/between-strokes/"
+    },
+    {
+      "slug": "quiet-force",
+      "title": "Quiet Force",
+      "category": "Hero Sections",
+      "description": "An ink-brush swordswoman mid-strike in a sweep of red ink, with moving hair, robes and ink splatter.",
+      "thumbnail": "assets/previews/quiet-force.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/quiet-force/"
+    },
+    {
+      "slug": "thermal",
+      "title": "Thermal",
+      "category": "Hero Sections",
+      "description": "An eagle banks on warm air across a sunburst high above snowy ridges, with wind lines and drifting light.",
+      "thumbnail": "assets/previews/thermal.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/thermal/"
+    },
+    {
+      "slug": "threadwood",
+      "title": "Threadwood",
+      "category": "Hero Sections",
+      "description": "Roots and branches of light arch over a glowing stream, with spores that follow the cursor.",
+      "thumbnail": "assets/previews/threadwood.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/threadwood/"
+    },
+    {
+      "slug": "cloud-pasture",
+      "title": "Cloud Pasture",
+      "category": "Hero Sections",
+      "description": "Poplars sway beside a stone viaduct on a golden summer hillside, with drifting clouds and butterflies.",
+      "thumbnail": "assets/previews/cloud-pasture.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/cloud-pasture/"
+    },
+    {
+      "slug": "lime-courtyard",
+      "title": "Casa del Fico",
+      "category": "Hero Sections",
+      "description": "A fig tree over whitewashed steps and a green door, with leaf shadows moving across the sunlit wall.",
+      "thumbnail": "assets/previews/lime-courtyard.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "featured": true,
+      "concept": false,
+      "destinationUrl": "projects/lime-courtyard/"
     },
     {
       "slug": "kharpocho",

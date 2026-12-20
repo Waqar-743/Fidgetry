@@ -1,0 +1,46 @@
+/* Long Path: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Zen Old Mincho';
+  src: url('/fonts/zenoldmincho-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zen Old Mincho';
+  src: url('/fonts/zenoldmincho-normal-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Zen Old Mincho', Georgia, serif;
+  --text: 'Inter', system-ui, sans-serif;
+  --ink: #17140f;
+  --ink-soft: rgb(23 20 15 / .8);
+  --accent: #1b1915;
+  --accent-ink: #f6efe0;
+  --em-style: normal;
+  --em-color: #a8731c;
+  --em-weight: 400;
+  --sky: #efe6d4;
+  --halo: 246 238 222;
+  --halo-a: .6;
+  --halo-x: 18%;
+  --halo-y: 45%;
+  --title-size: clamp(56px, 7.4vw, 134px);
+  --title-weight: 900;
+  --title-track: -.015em;
+  --title-leading: 1.04;
+  --title-shadow: none;
+  --chrome: rgb(246 238 222 / .72);
+  color-scheme: light;
+}

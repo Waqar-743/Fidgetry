@@ -1,0 +1,38 @@
+/* Cinnabar: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Syne';
+  src: url('/fonts/syne-normal-400-800.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/spacegrotesk-normal-300-700.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Syne', system-ui, sans-serif;
+  --text: 'Space Grotesk', system-ui, sans-serif;
+  --ink: #fff3ea;
+  --ink-soft: rgb(255 243 234 / .86);
+  --accent: #ff9a62;
+  --accent-ink: #2a0804;
+  --em-style: normal;
+  --em-color: #ffb48a;
+  --em-weight: 500;
+  --sky: #5a0b0d;
+  --halo: 36 3 5;
+  --halo-a: .55;
+  --halo-x: 18%;
+  --halo-y: 45%;
+  --title-size: clamp(58px, 7.8vw, 144px);
+  --title-weight: 800;
+  --title-track: -.04em;
+  --title-leading: .9;
+  --chrome: rgb(40 4 6 / .55);
+  --brand-weight: 700;
+}

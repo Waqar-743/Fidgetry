@@ -4,7 +4,7 @@ const internalFailures = new WeakMap()
 const galleryCards = page => page.locator('#project-grid article.project-card')
 const previewFor = (page, slug) => page.locator(`#project-grid [data-project-slug="${slug}"] .live-preview`)
 const visibleCategory = (page, category) => page.locator(`button[data-category="${category}"]:visible`).first()
-const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
+const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -132,8 +132,8 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'raah', 'mehr', 'try-the-look', 'tarrow'])
   await expect(visibleCategory(page, 'Templates')).toHaveAttribute('aria-pressed', 'true')
   await visibleCategory(page, 'Hero Sections').click()
-  await expect(cards).toHaveCount(10)
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'offcut'])
+  await expect(cards).toHaveCount(25)
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'offcut'])
   await expect(page.locator('button[data-category="Websites"]')).toHaveCount(0)
   await expect(page).toHaveURL(/category=hero-sections/)
   await page.goBack()
@@ -142,8 +142,8 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   await page.locator('#reset-filters').click()
   await expect(cards).toHaveCount(authoredSlugs.length)
   await page.locator('#sort').selectOption('az')
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'butterly', 'cedar-gate', 'cinnabar', 'driftpass', 'goldrift', 'grotto', 'harvest-rail', 'kharpocho', 'mehr', 'offcut', 'raah', 'skardu', 'arcade', 'tarrow', 'try-the-look', 'windward'])
-  await expect(page.locator('#result-count')).toContainText('17')
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'between-strokes', 'butterly', 'lime-courtyard', 'cascade', 'cedar-gate', 'cinnabar', 'cloud-pasture', 'cloudspire', 'crimson-heights', 'driftpass', 'ember-ridge', 'goldrift', 'grotto', 'harvest-rail', 'kharpocho', 'last-departure', 'long-path', 'mehr', 'offcut', 'pine-tide', 'quiet-force', 'raah', 'skardu', 'arcade', 'snowline', 'stillwater', 'tarrow', 'thermal', 'threadwood', 'try-the-look', 'windward'])
+  await expect(page.locator('#result-count')).toContainText('32')
   await page.reload()
   await expect(page.locator('#sort')).toHaveValue('az')
 })
@@ -307,6 +307,21 @@ for (const project of [
   { slug: 'goldrift', heading: /Where the.*horizon/ },
   { slug: 'windward', heading: /Wide air,.*salt light/ },
   { slug: 'cinnabar', heading: /Dusk settles/i },
+  { slug: 'pine-tide', heading: /Where the sea.*keeps time/ },
+  { slug: 'cloudspire', heading: /A city above.*the clouds/ },
+  { slug: 'long-path', heading: /Every bridge.*is a decision/ },
+  { slug: 'ember-ridge', heading: /Hold the.*last light/ },
+  { slug: 'snowline', heading: /Quiet.*after snow/ },
+  { slug: 'cascade', heading: /Ride until.*the water sings/ },
+  { slug: 'stillwater', heading: /Sit with.*the evening/ },
+  { slug: 'crimson-heights', heading: /Built for.*the last light/ },
+  { slug: 'last-departure', heading: /Gaslight on.*the water/ },
+  { slug: 'between-strokes', heading: /REST\..*THEN ROW\./ },
+  { slug: 'quiet-force', heading: /Still mind\..*Swift hand\./ },
+  { slug: 'thermal', heading: /RISE ON.*WARM AIR\./ },
+  { slug: 'threadwood', heading: /Follow the.*light inside/ },
+  { slug: 'cloud-pasture', heading: /Summer.*on the slope/ },
+  { slug: 'lime-courtyard', heading: /Slow mornings.*in the shade/ },
   { slug: 'kharpocho' },
   { slug: 'raah', heading: /Rooted here\.\s*Made for everywhere\./ },
   { slug: 'mehr', heading: /Spring Summer 2027/ },

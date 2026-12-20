@@ -1,0 +1,43 @@
+/* Stillwater: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/playfair-italic-400-900.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/playfair-normal-400-900.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Playfair Display', Georgia, serif;
+  --text: 'Outfit', system-ui, sans-serif;
+  --ink: #fbf7ff;
+  --ink-soft: rgb(251 247 255 / .88);
+  --accent: #f5c6ff;
+  --accent-ink: #1c1240;
+  --em-color: #f5c6ff;
+  --em-weight: 400;
+  --sky: #1d2b8c;
+  --halo: 12 14 64;
+  --halo-a: .45;
+  --halo-x: 20%;
+  --halo-y: 42%;
+  --title-size: clamp(60px, 8.4vw, 154px);
+  --title-weight: 500;
+  --title-track: -.02em;
+  --title-leading: .94;
+  --chrome: rgb(16 18 70 / .5);
+}

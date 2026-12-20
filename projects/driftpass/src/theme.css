@@ -1,0 +1,49 @@
+/* Driftpass: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/fonts/bigshoulders-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dmsans-italic-100-1000.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dmsans-normal-100-1000.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Big Shoulders Display', system-ui, sans-serif;
+  --text: 'DM Sans', system-ui, sans-serif;
+  --ink: #fffbf2;
+  --ink-soft: rgb(255 251 242 / .9);
+  --accent: #ff7a3d;
+  --accent-ink: #ffffff;
+  --em-style: normal;
+  --em-color: #ffd2a8;
+  --sky: #138a8f;
+  --halo: 0 58 70;
+  --halo-a: .36;
+  --halo-x: 22%;
+  --halo-y: 34%;
+  --title-size: clamp(84px, 12vw, 220px);
+  --title-weight: 800;
+  --title-track: .005em;
+  --title-leading: .8;
+  --chrome: rgb(2 44 52 / .5);
+  --eyebrow-track: .3em;
+  --brand-weight: 800;
+  --brand-track: .08em;
+  --copy-width: min(700px, 52vw);
+}
+
+.brand span { text-transform: uppercase; }

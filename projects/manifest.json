@@ -4,7 +4,7 @@
     "path": "apps/framefolio",
     "ref": "framefolio",
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
-    "note": "Fidgetry is the primary website (evolved from the original Framefolio homepage). The gallery includes the seventeen authored projects below."
+    "note": "Fidgetry is the primary website (evolved from the original Framefolio homepage). The gallery includes the thirty-two authored projects below."
   },
   "projects": [
     {
@@ -57,6 +57,81 @@
       "slug": "cinnabar",
       "ref": "feat/pinterest-heroes",
       "note": "Original hero authored on this branch."
+    },
+    {
+      "slug": "pine-tide",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "cloudspire",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "long-path",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "ember-ridge",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "snowline",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "cascade",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "stillwater",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "crimson-heights",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "last-departure",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "between-strokes",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "quiet-force",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "thermal",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "threadwood",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "cloud-pasture",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+    },
+    {
+      "slug": "lime-courtyard",
+      "ref": "feat/living-heroes",
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
     },
     {
       "slug": "kharpocho",

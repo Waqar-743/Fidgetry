@@ -1,0 +1,54 @@
+/* Last Departure: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/bodoni-italic-400-900.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/bodoni-normal-400-900.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plexmono-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plexmono-normal-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Bodoni Moda', Georgia, serif;
+  --text: 'IBM Plex Mono', ui-monospace, monospace;
+  --ink: #f3efe6;
+  --ink-soft: rgb(243 239 230 / .86);
+  --accent: #ffcf7a;
+  --accent-ink: #1b1a14;
+  --em-color: #ffcf7a;
+  --em-weight: 500;
+  --sky: #2b4466;
+  --halo: 8 18 32;
+  --halo-a: .52;
+  --halo-x: 18%;
+  --halo-y: 42%;
+  --title-size: clamp(58px, 8.2vw, 152px);
+  --title-weight: 600;
+  --title-track: -.025em;
+  --title-leading: .92;
+  --chrome: rgb(10 20 34 / .55);
+  --cta-radius: 2px;
+  --eyebrow-track: .18em;
+}
+
+.lede { font-size: clamp(14.5px, 1.05vw, 16.5px); line-height: 1.7; }
