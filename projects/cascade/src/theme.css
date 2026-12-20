@@ -1,0 +1,39 @@
+/* Cascade: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-normal-200-800.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --text: 'Inter', system-ui, sans-serif;
+  --ink: #f1fbff;
+  --ink-soft: rgb(241 251 255 / .88);
+  --accent: #ff4d5e;
+  --accent-ink: #ffffff;
+  --em-style: normal;
+  --em-color: #8ff3ff;
+  --em-weight: 380;
+  --sky: #0a2342;
+  --halo: 2 16 38;
+  --halo-a: .52;
+  --halo-x: 20%;
+  --halo-y: 45%;
+  --title-size: clamp(58px, 8.2vw, 150px);
+  --title-weight: 780;
+  --title-stretch: 80%;
+  --title-track: -.035em;
+  --title-leading: .9;
+  --chrome: rgb(4 22 44 / .55);
+}
