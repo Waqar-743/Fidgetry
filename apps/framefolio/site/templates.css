@@ -177,3 +177,16 @@
 @media(max-height:450px){
   .template-toolbar{position:static}
 }
+
+/* Keep the full poster visible and make its entire surface playable. */
+.template-gallery [data-preview-state=stopped] .lp-poster-controls .lp-start:not(.lp-retry){
+  display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:auto;cursor:pointer
+}
+.template-gallery [data-preview-state=stopped] :is(.lp-foot,.lp-restart),
+.template-gallery [data-preview-state=stopped] .lp-actions .lp-icon-button{display:none}
+.template-gallery .project-card:not(:has([data-preview-state=playing])) .template-detail p{display:none}
+.template-gallery .template-caption{padding-top:14px}
+.template-gallery .template-detail{margin-top:8px}
+@media(max-width:700px){
+  .template-gallery .lp-actions .lp-icon-button:not(.lp-restart){display:none}
+}
