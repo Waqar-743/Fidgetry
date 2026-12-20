@@ -161,7 +161,10 @@
       const link = new URL(`templates.html#${copy.dataset.copyProject}`, location.href).href;
       let message;
       try { await navigator.clipboard.writeText(link); message = 'Template link copied.'; }
-      catch { message = 'Copy this page’s address to share the gallery.'; }
+      catch {
+        window.prompt('Copy the link to this template', link);
+        return;
+      }
       const toast = document.querySelector('#toast'); toast.textContent = message; toast.classList.add('visible'); clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
     }
