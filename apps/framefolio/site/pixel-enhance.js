@@ -50,17 +50,9 @@
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', () => { measure(); request(); }, { passive: true });
   addEventListener('load', () => { measure(); request(); }, { once: true });
+  new ResizeObserver(() => { measure(); request(); }).observe(document.body);
   measure();
   request();
-
-  /* Collection filter */
-  const filters = $$('[data-collection-filter]');
-  const cards = $$('.fx-card[data-kind]');
-  filters.forEach(button => button.addEventListener('click', () => {
-    const kind = button.dataset.collectionFilter;
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    cards.forEach(card => card.classList.toggle('is-hidden', kind !== 'all' && card.dataset.kind !== kind));
-  }));
 
   /* Dot: stat bars + say hi */
   $$('.dot-stats b').forEach(bar => [...bar.children].forEach((cell, i) => cell.style.setProperty('--n', i)));

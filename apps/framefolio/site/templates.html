@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f5ef">
   <title>Templates that move — Fidgetry</title>
-  <meta name="description" content="Seventeen original interactive templates. See each complete design, play with its animation, and try desktop or mobile without leaving the gallery.">
+  <meta name="description" content="Browse interactive heroes, templates and 3D experiences. Play a preview in desktop or mobile view.">
   <meta property="og:title" content="Templates that move — Fidgetry"><meta property="og:description" content="Complete designs. Real interactions. One little gallery."><meta property="og:type" content="website">
   <link rel="icon" href="assets/pixel/fidgetry-mark.svg" type="image/svg+xml"><script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,36 +16,24 @@
   <header class="pixel-header">
     <div class="pixel-wrap pixel-header-inner">
       <a class="pixel-brand" href="./" aria-label="Fidgetry home"><img src="assets/pixel/fidgetry-mark.svg" width="34" height="34" alt=""><span>fidgetry<span class="logo-caret" aria-hidden="true"></span></span></a>
-      <nav class="pixel-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./#collection">Collection</a><a href="templates.html" aria-current="page">Templates <span class="pixel-count">32</span></a><a href="./#playground">Playground</a></nav>
+      <nav class="pixel-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./#collection">Featured</a><a href="templates.html" aria-current="page">Templates <span class="pixel-count">32</span></a><a href="./#playground">Playground</a></nav>
       <div class="pixel-header-actions"><button class="theme-switch" data-theme-toggle type="button" aria-label="Switch to dark mode"><svg class="icon-moon" aria-hidden="true"><use href="assets/pixel/icons.svg#moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="assets/pixel/icons.svg#sun"/></svg></button><a class="pixel-button pixel-button-ink pixel-button-small" href="https://github.com/Waqar-743/Fidgetry" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#github"/></svg> GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
     </div>
   </header>
   <main id="main" class="pixel-wrap templates-main">
     <div class="template-intro">
-      <div class="template-intro-head">
-        <div>
-          <p class="pixel-eyebrow"><i class="square-status"></i> Templates / 32 originals</p>
-          <h1 id="template-title"><span>Templates that</span> <span><em>actually move.</em></span></h1>
-          <p class="template-lead">Living landscapes, expressive heroes and places to get lost in. Every box shows the whole design. Play with the real thing, right here.</p>
-        </div>
-        <ul class="template-legend" aria-label="What you can do here">
-          <li><span class="legend-icon legend-lime"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#play"/></svg></span><div><b>Play it live</b><span>Real code runs in every frame.</span></div></li>
-          <li><span class="legend-icon legend-sky"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#mobile"/></svg></span><div><b>Desktop or mobile</b><span>Switch viewports in place.</span></div></li>
-          <li><span class="legend-icon legend-pink"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#expand"/></svg></span><div><b>The whole design</b><span>Scaled to fit. No cropping.</span></div></li>
-        </ul>
-      </div>
-      <div class="template-toolbar">
-        <div class="template-controls">
-          <div class="template-mode" role="group" aria-label="Preview mode"><button type="button" data-preview-mode="live" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v1h2v1h2v4H9v1H7v1H5v1H3z"/></svg>Live previews</button><button type="button" data-preview-mode="still" aria-pressed="true">Stills</button></div>
-          <label class="template-search" for="search"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h7v1h2v2h1v6h-2v1l4 4h-3l-3-3H3v-1H1V3h2zm1 2v1H3v5h1v1h5V9h1V4H9V3z"/></svg><input id="search" type="search" placeholder="Find a template…" autocomplete="off"><span class="sr-only">Search templates</span><kbd>/</kbd></label>
-          <label class="template-sort" for="sort"><span class="sr-only">Sort projects</span><select id="sort"><option value="curated">Handpicked</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label>
-        </div>
-        <div class="template-filter-row">
-          <div id="filters" class="template-filters" role="group" aria-label="Filter templates"></div>
-          <div class="template-results"><span id="result-count" role="status" aria-live="polite">32 templates</span><button id="reset-filters" type="button" hidden>Clear filters ↺</button></div>
-        </div>
+      <h1 id="template-title">Template <em>gallery</em></h1>
+      <div class="template-controls">
+        <div class="template-mode" role="group" aria-label="Preview mode"><button type="button" data-preview-mode="live" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v1h2v1h2v4H9v1H7v1H5v1H3z"/></svg>Live</button><button type="button" data-preview-mode="still" aria-pressed="true">Stills</button></div>
+        <label class="template-sort" for="sort"><span class="sr-only">Sort projects</span><select id="sort"><option value="curated">Handpicked</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label>
       </div>
     </div>
+    <div class="template-toolbar">
+      <a href="./" class="gallery-home" aria-label="Back to Fidgetry home"><img src="assets/pixel/fidgetry-mark.svg" width="28" height="28" alt=""></a>
+      <label class="template-search" for="search"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h7v1h2v2h1v6h-2v1l4 4h-3l-3-3H3v-1H1V3h2zm1 2v1H3v5h1v1h5V9h1V4H9V3z"/></svg><input id="search" type="search" placeholder="Find a template…" autocomplete="off"><span class="sr-only">Search templates</span><kbd>/</kbd></label>
+      <div id="filters" class="template-filters" role="group" aria-label="Filter templates"></div>
+    </div>
+    <div class="template-results"><span id="result-count" role="status" aria-live="polite">32 templates</span><button id="reset-filters" type="button" hidden>Clear filters ↺</button></div>
     <div id="project-grid" class="template-gallery"></div>
     <div id="empty-state" class="template-empty" hidden><img src="assets/pixel/dot-still.svg" width="96" height="72" alt=""><h2>Nothing here. Yet.</h2><p>Try a different word, or bring back the whole collection.</p><button id="reset-search" type="button" class="pixel-button pixel-button-lime">Show all templates <span aria-hidden="true">↗</span></button></div>
   </main>

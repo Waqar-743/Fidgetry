@@ -255,6 +255,9 @@
     const posterControls = document.createElement('div');
     posterControls.className = 'lp-poster-controls';
     const posterButton = makeButton('lp-start', `Play ${title} live preview`, 'play', 'Play live preview');
+    // The toolbar Play button is the keyboard equivalent of tapping the poster.
+    posterButton.tabIndex = -1;
+    posterButton.setAttribute('aria-hidden', 'true');
     const posterMessage = document.createElement('span');
     posterMessage.className = 'lp-poster-message';
     const retry = makeButton('lp-start lp-retry', `Retry ${title} live preview`, 'restart', 'Try again');
@@ -303,7 +306,7 @@
         stop(state, 'Preview stopped');
       } else playExplicitly();
     });
-    posterButton.addEventListener('click', playExplicitly);
+    posterButton.addEventListener('click', () => { play.focus({ preventScroll: true }); playExplicitly(); });
     retry.addEventListener('click', playExplicitly);
     restart.addEventListener('click', () => { if (active === state) stop(state); playExplicitly(); });
     const switchViewport = mode => {
