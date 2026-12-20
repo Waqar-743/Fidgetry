@@ -85,7 +85,16 @@ test('the illustrated homepage and templates gallery keep their own content', as
   for (const slug of authoredSlugs) await expect(previewFor(page, slug)).toHaveCount(1)
   await expect(page.locator('#project-grid')).not.toContainText(/Forma Studio|Meet Morrow|Quiet Folio|Pebble|Fieldnotes|Mono Portfolio/)
   await decodedImages(page, '#project-grid img')
-  expect(await page.locator('#project-grid img').evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === 'contain' && image.naturalWidth / image.naturalHeight === 1440 / 900))).toBe(true)
+  expect(await page.locator('#project-grid img').evaluateAll(async images => {
+    // srcset density correction rounds intrinsic CSS dimensions. Check the actual file.
+    const valid = await Promise.all(images.map(async image => {
+      const source = new Image()
+      source.src = image.currentSrc
+      await source.decode()
+      return getComputedStyle(image).objectFit === 'contain' && source.naturalWidth / source.naturalHeight === 1440 / 900
+    }))
+    return valid.every(Boolean)
+  })).toBe(true)
 })
 
 test('the original homepage playground responds without embedding collection projects', async ({ page }) => {
