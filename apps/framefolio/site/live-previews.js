@@ -8,7 +8,8 @@
   let selected = null;
   let sequence = 0;
   let scheduled = false;
-  let autoplay = true;
+  let settleTimer;
+  let autoplay = false;
 
   const icons = {
     desktop: '<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/>',
@@ -158,6 +159,7 @@
 
   function chooseActive() {
     scheduled = false;
+    clearTimeout(settleTimer);
     if (document.hidden) {
       if (active) stop(active, 'Preview resumes when you return');
       return;
@@ -169,11 +171,16 @@
       return;
     }
     if (motionPreference.matches || !autoplay) return;
-    const candidates = [...states.values()].filter(state => state.root.isConnected && state.ratio > 0 && !state.manuallyStopped && !state.failed && state.url);
+    const candidates = [...states.values()].filter(state => state.root.isConnected && state.ratio >= 0.4 && state.root.dataset.manualOnly !== 'true' && !state.manuallyStopped && !state.failed && state.url);
     candidates.sort((a, b) => b.ratio - a.ratio);
     const candidate = candidates[0];
     // A little hysteresis prevents a boundary between two cards from flickering.
-    if (candidate && (!active || candidate === active || candidate.ratio > active.ratio + 0.12)) start(candidate);
+    if (candidate && (!active || candidate === active || candidate.ratio > active.ratio + 0.12)) {
+      settleTimer = setTimeout(() => {
+        if (autoplay && !selected && !motionPreference.matches && candidate.root.isConnected &&
+            candidate.ratio >= 0.4 && !candidate.failed && !candidate.manuallyStopped) start(candidate);
+      }, 300);
+    }
   }
 
   function schedule() {
