@@ -10,6 +10,11 @@ export default {
     "Shrines",
     "Visit"
   ],
+  notes: [
+    "Follow the stone path through the first gate. At the fork, take the cedar steps for the upper shrine.",
+    "The lower shrine sits by the mossy lanterns. The upper one looks out over the cedar canopy.",
+    "Try the walk at dusk. Switch on Lanterns to light the path."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "A thousand moss-soft steps climb through old cedar to the gate. Morning light finds the path before you do.",
   cta: {
     label: "Begin the walk",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Trail map",
-    href: "#more"
+    topic: 0
   },
   slider: {
     label: "Breeze",

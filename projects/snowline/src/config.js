@@ -10,6 +10,11 @@ export default {
     "Stations",
     "Lost & found"
   ],
+  notes: [
+    "Evening local at 19:12. Mountain express at 20:40. Last train at 22:05.",
+    "The winter line runs from Timber Street through Pine Crossing to Snowline Station.",
+    "A blue mitten and a folded umbrella are waiting at the station counter in this winter story."
+  ],
   layout: "top",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "The platform lamp hums, the vending machine glows and the rails disappear under fresh snow. The last train is late, and that is fine.",
   cta: {
     label: "Wait for the train",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Night timetable",
-    href: "#more"
+    topic: 0
   },
   slider: {
     label: "Snowfall",

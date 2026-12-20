@@ -10,6 +10,11 @@ export default {
     "Weather",
     "Club"
   ],
+  notes: [
+    "Follow the eagle from the sunlit ridge into the rising air above the peaks.",
+    "The morning starts clear. At noon the first clouds form along the high ridge.",
+    "The ridge club meets at sunrise to sketch the birds as they leave the cliffs."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,7 +30,7 @@ export default {
   lede: "Find the column of warm air, open your wings and stop flapping. The mountains do the rest.",
   cta: {
     label: "Take flight",
-    href: "#begin"
+    topic: 0
   },
   meta: [
     [

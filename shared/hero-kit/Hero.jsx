@@ -27,6 +27,12 @@ function Title({ text }) {
 export default function Hero({ config }) {
   const root = useRef(null), stage = useRef(null), artbox = useRef(null), painting = useRef(null), image = useRef(null)
   const canvas = useRef(null), copy = useRef(null), scene = useRef(null)
+  const panel = useRef(null)
+  const [topic, setTopic] = useState(0)
+  const showTopic = index => {
+    setTopic(index)
+    panel.current.showModal()
+  }
   const [paused, setPaused] = useState(prefersReducedMotion)
   const [wind, setWind] = useState(Math.round((config.wind ?? 0.5) * 100))
   const [flags, setFlags] = useState(() => Object.fromEntries((config.toggles ?? []).map(t => [t.key, Boolean(t.on)])))
@@ -65,7 +71,9 @@ export default function Hero({ config }) {
           {brand.icon && <Icon name={brand.icon} size={24} />}<span>{brand.name}</span>
         </a>
         {nav.length > 0 && (
-          <nav aria-label="Main">{nav.map(item => <a key={item} href={`#${item.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{item}</a>)}</nav>
+          <nav aria-label="Main">{nav.map((item, index) => (
+            <button type="button" key={item} aria-haspopup="dialog" onClick={() => showTopic(index)}>{item}</button>
+          ))}</nav>
         )}
       </header>
 
@@ -74,8 +82,8 @@ export default function Hero({ config }) {
         <h1 id="title"><Title text={title} /></h1>
         <p className="lede">{lede}</p>
         <div className="actions">
-          <a className="cta" href={cta.href ?? '#begin'}>{cta.label}<Icon name="arrow" size={18} /></a>
-          {secondary && <a className="secondary" href={secondary.href ?? '#more'}>{secondary.label}</a>}
+          <button type="button" className="cta" aria-haspopup="dialog" onClick={() => showTopic(cta.topic)}>{cta.label}<Icon name="arrow" size={18} /></button>
+          {secondary && <button type="button" className="secondary" aria-haspopup="dialog" onClick={() => showTopic(secondary.topic)}>{secondary.label}</button>}
           {config.status && (
             <p className="status" aria-live="off"><span className="dot" aria-hidden="true" /><span data-status>{config.status}</span></p>
           )}
@@ -99,6 +107,15 @@ export default function Hero({ config }) {
           </button>
         ))}
       </aside>
+      <dialog className="scene-notes" ref={panel} aria-labelledby="topic-heading">
+        <small>{brand.name} &middot; Interactive demo</small>
+        <h2 id="topic-heading">{nav[topic]}</h2>
+        <p aria-live="polite">{config.notes[topic]}</p>
+        <div className="topics">{nav.map((item, index) => (
+          <button type="button" key={item} aria-pressed={topic === index} onClick={() => setTopic(index)}>{item}</button>
+        ))}</div>
+        <button className="cta" type="button" onClick={() => panel.current.close()}>Back to scene</button>
+      </dialog>
     </main>
   )
 }

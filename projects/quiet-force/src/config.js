@@ -10,6 +10,11 @@ export default {
     "Classes",
     "Join"
   ],
+  notes: [
+    "The practice hall opens onto a garden. Watch the petals to see which way the wind is moving.",
+    "Monday at 18:00 covers footwork. Wednesday at 18:00 is form practice. Saturday at 10:00 is a beginner session.",
+    "Your sample first visit includes an introduction to the hall and a beginner class. No membership is created."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Every strike begins in silence. Train the breath, the stance and the patience, and the speed follows.",
   cta: {
     label: "Join the dojo",
-    href: "#begin"
+    topic: 2
   },
   secondary: {
     label: "Class schedule",
-    href: "#more"
+    topic: 1
   },
   slider: {
     label: "Wind",

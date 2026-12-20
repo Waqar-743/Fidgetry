@@ -10,6 +10,11 @@ export default {
     "Gear",
     "Journal"
   ],
+  notes: [
+    "Leave the last roadside stop, skirt the valley and climb to the saddle above the clouds.",
+    "Pack a windbreaker, a map and a thermos for the pass.",
+    "At the summit the engine went quiet. The only thing moving was the end of a scarf."
+  ],
   layout: "top",
   art: {
     src: "art/view.webp",
@@ -25,7 +30,7 @@ export default {
   lede: "Four days of switchbacks, lakes and cloud-filled valleys. Park at the edge, pack light and let the road run out.",
   cta: {
     label: "Explore the route",
-    href: "#begin"
+    topic: 0
   },
   meta: [
     [

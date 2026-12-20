@@ -10,6 +10,11 @@ export default {
     "Falls",
     "Rentals"
   ],
+  notes: [
+    "Take the forest road past the bend in the river and park by the overlook.",
+    "Look just beyond the scooter. Three ribbons of water meet in the moonlit pool.",
+    "Sample rental includes a helmet and a two-hour ride along the forest road. No rental is created."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Park the scooter by the pool where moonlight pours over the falls. Fireflies keep time with the spray.",
   cta: {
     label: "Find the falls",
-    href: "#begin"
+    topic: 1
   },
   secondary: {
     label: "Scooter rental",
-    href: "#more"
+    topic: 2
   },
   slider: {
     label: "Flow",

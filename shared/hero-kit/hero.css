@@ -61,9 +61,23 @@ a { color: inherit; }
   animation: fade .9s .1s both;
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--brand-font, var(--display)); font-size: 20px; letter-spacing: var(--brand-track, .01em); font-weight: var(--brand-weight, 600); }
+.bar nav button, .actions button, .scene-notes button {
+  font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent;
+}
+.scene-notes {
+  width: min(440px, 92vw); max-height: 90svh; padding: clamp(20px, 5vw, 36px);
+  border: 1px solid #ffffff40; border-radius: 22px; background: #151820; color: white;
+}
+.scene-notes::backdrop { background: #06081299; backdrop-filter: blur(5px); }
+.scene-notes small { opacity: .8; letter-spacing: .06em; }
+.scene-notes h2 { margin: 18px 0 10px; font: 600 30px/1.15 var(--text); }
+.scene-notes p { line-height: 1.6; margin: 0; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+.topics button { padding: 8px 12px; border: 1px solid #ffffff55; border-radius: 22px; font-size: 14px; }
+.topics button[aria-pressed=true] { background: white; color: #151820; }
 .bar nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: var(--chrome); backdrop-filter: blur(12px); }
-.bar nav a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 999px; transition: background .2s; }
-.bar nav a:hover, .bar nav a:focus-visible { background: rgb(255 255 255 / .16); }
+.bar nav button { text-decoration: none; font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 999px; transition: background .2s; }
+.bar nav button:hover, .bar nav button:focus-visible { background: rgb(255 255 255 / .16); }
 
 .copy {
   grid-row: 2; align-self: center; position: relative; z-index: 1;
@@ -102,7 +116,7 @@ h1 .word > span { display: inline-block; animation: rise 1.05s cubic-bezier(.16,
   animation: up .9s .75s both;
 }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: clamp(22px, 3.6vh, 36px); animation: up .9s .9s both; }
-.cta {
+.actions .cta, .scene-notes .cta {
   display: inline-flex; align-items: center; gap: 12px; height: 54px; padding: 0 22px 0 28px; border-radius: var(--cta-radius, 999px);
   background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 650; font-size: 15.5px; letter-spacing: .01em;
   box-shadow: 0 12px 34px rgb(0 0 0 / .22); transition: transform .25s, box-shadow .25s, filter .25s;
@@ -110,7 +124,7 @@ h1 .word > span { display: inline-block; animation: rise 1.05s cubic-bezier(.16,
 .cta svg { transition: transform .25s; }
 .cta:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 16px 40px rgb(0 0 0 / .28); }
 .cta:hover svg { transform: translateX(3px); }
-.secondary { font-size: 15px; font-weight: 550; text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid currentColor; opacity: .92; text-shadow: 0 1px 14px rgb(var(--halo) / .7); }
+.actions .secondary { font-size: 15px; font-weight: 550; text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid currentColor; opacity: .92; text-shadow: 0 1px 14px rgb(var(--halo) / .7); }
 .secondary:hover { opacity: 1; }
 .status {
   margin: 0; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: .02em; font-variant-numeric: tabular-nums;
@@ -143,7 +157,7 @@ h1 .word > span { display: inline-block; animation: rise 1.05s cubic-bezier(.16,
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes blink { 50% { opacity: .35; } }
 
-@media (max-width: 900px) { .bar nav a:not(:first-child) { display: none; } }
+@media (max-width: 900px) { .bar nav button:not(:first-child) { display: none; } }
 @media (max-aspect-ratio: 1/1) {
   .artbox { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
   .hero { --halo-x: 50%; --halo-y: 22%; --halo-size: 120% 60%; --copy-width: auto; }
@@ -162,7 +176,7 @@ h1 .word > span { display: inline-block; animation: rise 1.05s cubic-bezier(.16,
   .lede { margin-top: 10px; font-size: 14px; line-height: 1.4; max-width: 46ch; }
   .actions { margin-top: 12px; }
   .meta, .status { display: none; }
-  .cta { height: 44px; }
+  .actions .cta, .scene-notes .cta { height: 44px; }
   .controls { bottom: 10px; }
 }
 @media (max-width: 420px) { .slider span { display: none; } .toggle { padding: 0 14px; } .meta { gap: 16px; } .meta dd { font-size: 20px; } }

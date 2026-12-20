@@ -10,6 +10,11 @@ export default {
     "Stays",
     "Tides"
   ],
+  notes: [
+    "Follow the headland to the lone tree. Turn up the wind and watch it cross the grass.",
+    "Choose the cliff cottage for sea views or the orchard cabin for shelter from the wind.",
+    "At low tide a strip of silver sand joins the headland to the rocks below."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "One old tree, a slope of seed grass and the whole blue sea. Stay until the wind tells you the time.",
   cta: {
     label: "Watch the breeze",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Coastal stays",
-    href: "#more"
+    topic: 1
   },
   toggles: [
     {

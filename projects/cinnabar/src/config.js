@@ -10,6 +10,11 @@ export default {
     "Field notes",
     "Prints"
   ],
+  notes: [
+    "Enter through the narrow red cliffs and follow the river to the open basin.",
+    "The lower slopes lose their colour first. Look for the last thread of light along the river.",
+    "The valley study pairs a vermilion wash with a thin silver river. View the scene without the lettering to see the full composition."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "A silver river threads the red basin as the sun sinks behind the ridge. Old pines keep watch from the cliff.",
   cta: {
     label: "Enter the basin",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "View the print",
-    href: "#more"
+    topic: 2
   },
   toggles: [
     {

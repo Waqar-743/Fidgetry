@@ -10,6 +10,11 @@ export default {
     "History",
     "Tickets"
   ],
+  notes: [
+    "Walk through the sandstone gate to the terrace above the clouds.",
+    "In this imagined citadel, the watchtowers once passed messages along the ridge using mirrors.",
+    "Sample visiting hours are 09:00 to 18:00, with last entry at 17:15. No tickets are sold."
+  ],
   layout: "top",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Sandstone walls glow against a burning sky while the clouds roll in below the battlements. Arrive by sunset.",
   cta: {
     label: "Visit the fort",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Opening hours",
-    href: "#more"
+    topic: 2
   },
   slider: {
     label: "Clouds",

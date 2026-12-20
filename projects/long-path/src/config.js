@@ -10,6 +10,11 @@ export default {
     "Ink",
     "Stories"
   ],
+  notes: [
+    "Cross the arch at first light and take the path that disappears into the mist.",
+    "The bridge is a single dark stroke. The empty paper below it becomes the gorge.",
+    "The traveller unrolled the map. Where the next village should have been, someone had drawn a crow."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "A lone traveller crosses the stone arch as mist fills the gorge below. The way forward is only ever one step wide.",
   cta: {
     label: "Begin the journey",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Read the scroll",
-    href: "#more"
+    topic: 2
   },
   slider: {
     label: "Mist",

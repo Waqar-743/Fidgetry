@@ -10,6 +10,11 @@ export default {
     "Benches",
     "Stories"
   ],
+  notes: [
+    "The western lookout faces the lake. The upper trail opens onto the whole valley.",
+    "The bench beneath the old tree has the best view of the first evening star.",
+    "Someone left a wish carved into the bench. Every night a new light appears across the lake."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Under the old tree, a bench looks out on the river valley. The light fades violet and nobody needs to say a thing.",
   cta: {
     label: "Take a seat",
-    href: "#begin"
+    topic: 1
   },
   secondary: {
     label: "Find a lookout",
-    href: "#more"
+    topic: 0
   },
   toggles: [
     {

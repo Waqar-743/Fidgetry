@@ -10,6 +10,11 @@ export default {
     "Tides",
     "Reserve"
   ],
+  notes: [
+    "Try roasted hojicha with a rice cracker or a bowl of matcha with a small plum sweet.",
+    "From the window seats you can see the white edge of the water curl around the pines.",
+    "Sample seating for two at 16:30 on the terrace. This preview cannot reserve a table."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Steep green tea above the turning tide. Pines lean into the salt wind, and the coral sun takes its time going down.",
   cta: {
     label: "Reserve a seat",
-    href: "#begin"
+    topic: 2
   },
   secondary: {
     label: "The tea menu",
-    href: "#more"
+    topic: 0
   },
   slider: {
     label: "Tide",
