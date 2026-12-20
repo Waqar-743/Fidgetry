@@ -1,0 +1,38 @@
+/* Crimson Heights: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Marcellus';
+  src: url('/fonts/marcellus-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-normal-200-800.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Marcellus', Georgia, serif;
+  --text: 'Manrope', system-ui, sans-serif;
+  --ink: #330705;
+  --ink-soft: rgb(51 7 5 / .84);
+  --accent: #3a0806;
+  --accent-ink: #ffe7c4;
+  --em-style: normal;
+  --em-color: #7a1408;
+  --sky: #f07a2c;
+  --halo: 255 176 100;
+  --halo-a: .4;
+  --halo-x: 18%;
+  --halo-y: 30%;
+  --title-size: clamp(60px, 8.4vw, 154px);
+  --title-weight: 400;
+  --title-track: .004em;
+  --title-leading: .95;
+  --title-shadow: none;
+  --chrome: rgb(255 214 160 / .55);
+  color-scheme: light;
+}
