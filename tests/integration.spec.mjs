@@ -498,3 +498,27 @@ test('every template card includes a link button that opens the template in a ne
   await expect(newTab.getByRole('heading', { level: 1 })).toHaveText(/Let the world.*fall quiet/)
   await newTab.close()
 })
+
+test('browsing posters and filtering reuses cards without requesting projects', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const projects = []
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.includes('/projects/')) projects.push(request.url())
+  })
+  await page.goto('./templates.html')
+  const original = await previewFor(page, 'aki').elementHandle()
+  await expect(page.locator('button[data-preview-mode="still"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => original.evaluate(el => el.querySelector('img').currentSrc)).toMatch(/aki-480\.webp$/)
+  for (const slug of authoredSlugs.slice(0, 13)) {
+    await previewFor(page, slug).evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
+  }
+  await page.locator('#search').fill('kharpocho')
+  await page.locator('button[data-preview-mode="live"]').click()
+  await previewFor(page, 'kharpocho').scrollIntoViewIfNeeded()
+  // Allow the optional autoplay delay to expire while only a 3D card is visible.
+  await page.waitForTimeout(600)
+  expect(projects).toEqual([])
+  await page.locator('button[data-preview-mode="still"]').click()
+  await page.locator('#search').fill('')
+  expect(await original.evaluate(el => el === document.querySelector('#aki .live-preview'))).toBe(true)
+})
