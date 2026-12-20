@@ -239,9 +239,15 @@
     if (root.dataset.previewImage) {
       const image = document.createElement('img');
       image.className = 'lp-poster-image';
-      image.src = root.dataset.previewImage;
-      image.alt = `${title} design preview`;
       image.loading = 'lazy';
+      const posterURL = root.dataset.previewImage;
+      if (posterURL.startsWith('assets/previews/')) {
+        const stem = posterURL.slice(0, -5);
+        image.sizes = 'auto, (max-width: 700px) 95vw, 50vw';
+        image.srcset = stem + '-480.webp 480w, ' + stem + '-768.webp 768w, ' + posterURL + ' 1440w';
+      }
+      image.src = posterURL;
+      image.alt = `${title} design preview`;
       image.decoding = 'async';
       image.addEventListener('error', () => image.remove());
       poster.append(image);
