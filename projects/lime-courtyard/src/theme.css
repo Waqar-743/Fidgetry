@@ -1,0 +1,39 @@
+/* Casa del Fico: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Gilda Display';
+  src: url('/fonts/gilda-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-normal-200-800.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Gilda Display', Georgia, serif;
+  --text: 'Manrope', system-ui, sans-serif;
+  --ink: #23302a;
+  --ink-soft: rgb(35 48 42 / .82);
+  --accent: #2f6b4f;
+  --accent-ink: #fff9ea;
+  --em-style: normal;
+  --em-color: #2f6b4f;
+  --sky: #f3ecd8;
+  --halo: 250 244 228;
+  --halo-a: .55;
+  --halo-x: 16%;
+  --halo-y: 50%;
+  --title-size: clamp(56px, 7.4vw, 136px);
+  --copy-width: min(820px, 60vw);
+  --title-weight: 400;
+  --title-track: -.02em;
+  --title-leading: .94;
+  --title-shadow: none;
+  --chrome: rgb(250 244 228 / .72);
+  color-scheme: light;
+}
