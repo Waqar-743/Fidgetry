@@ -47,3 +47,21 @@ for (const asset of ['assets/*.js', 'art/view.webp']) {
     expect(requests).toEqual(['GET', 'GET'])
   })
 }
+
+test('demo actions open local content and Escape closes the panel before the viewer', async ({ page }) => {
+  await page.goto('./templates.html?q=pine-tide')
+  await page.locator('#pine-tide [aria-haspopup=dialog]').click()
+  const viewer = page.getByRole('dialog')
+  const scene = viewer.locator('iframe').contentFrame()
+  await scene.locator('.cta').first().click()
+  const panel = scene.getByRole('dialog')
+  await expect(panel).toContainText('cannot reserve')
+  await panel.getByRole('button', { name: 'Tea', exact: true }).click()
+  await expect(panel).toContainText('matcha')
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await expect(viewer).toBeVisible()
+  await expect(scene.locator('.actions .cta')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(viewer).toBeHidden()
+})
