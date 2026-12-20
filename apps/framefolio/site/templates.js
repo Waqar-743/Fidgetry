@@ -98,7 +98,7 @@
     const labels = categoryDefinitions.find(item => item.name === project.category);
     const text = normalize([...names, project.category, labels?.label, project.description,
       caption.tags, caption.text, ...project.tools].join(' '));
-    return [project, { names, text }];
+    return [project, { names, words: text.split(' ') }];
   }));
 
   function render() {
@@ -106,7 +106,11 @@
     const terms = query.split(' ');
     const eligible = projects.filter(project => category === 'All work' || project.category === category);
     const exact = query ? eligible.filter(project => index.get(project).names.includes(query)) : [];
-    const results = exact.length ? exact : eligible.filter(project => terms.every(term => index.get(project).text.includes(term)));
+    const slugQuery = search.value.trim().toLowerCase();
+    const slugs = slugQuery.includes('-') ? eligible.filter(project => project.slug.includes(slugQuery)) : [];
+    const results = exact.length ? exact : slugs.length ? slugs : eligible.filter(project =>
+      terms.every(term => index.get(project).words.some(word => word.startsWith(term)))
+    );
     if (sort.value === 'az') results.sort((a, b) => a.title.localeCompare(b.title));
     if (sort.value === 'za') results.sort((a, b) => b.title.localeCompare(a.title));
     document.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
