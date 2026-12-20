@@ -522,3 +522,18 @@ test('browsing posters and filtering reuses cards without requesting projects', 
   await page.locator('#search').fill('')
   expect(await original.evaluate(el => el === document.querySelector('#aki .live-preview'))).toBe(true)
 })
+
+test('embedded heroes render at card scale without enabling autoplay', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./templates.html?q=pine-tide')
+  const preview = previewFor(page, 'pine-tide')
+  await preview.locator('.lp-play span').click()
+  const frame = preview.locator('iframe')
+  await expect(frame.contentFrame().locator('[data-ready=true]')).toBeVisible()
+  const size = await frame.evaluate(el => ({
+    width: el.contentDocument.querySelector('canvas.fx').width,
+    card: el.getBoundingClientRect().width,
+  }))
+  expect(size.width).toBeLessThan(size.card * 1.1)
+  await expect(page.locator('html')).toHaveAttribute('data-preview-mode', 'still')
+})
