@@ -1,0 +1,38 @@
+/* Threadwood: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Tenor Sans';
+  src: url('/fonts/tenor-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Tenor Sans', system-ui, sans-serif;
+  --text: 'Inter', system-ui, sans-serif;
+  --ink: #e9fbff;
+  --ink-soft: rgb(233 251 255 / .84);
+  --accent: #57f0ff;
+  --accent-ink: #021418;
+  --em-style: normal;
+  --em-color: #7ff6ff;
+  --sky: #030c1a;
+  --halo: 1 8 20;
+  --halo-a: .45;
+  --halo-x: 18%;
+  --halo-y: 45%;
+  --title-size: clamp(56px, 7.8vw, 144px);
+  --title-weight: 400;
+  --title-track: -.01em;
+  --title-leading: .98;
+  --title-shadow: 0 0 40px rgb(80 240 255 / .22);
+  --chrome: rgb(4 20 34 / .6);
+  --eyebrow-track: .3em;
+}
