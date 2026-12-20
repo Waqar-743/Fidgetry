@@ -50,6 +50,7 @@
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', () => { measure(); request(); }, { passive: true });
   addEventListener('load', () => { measure(); request(); }, { once: true });
+  new ResizeObserver(() => { measure(); request(); }).observe(document.body);
   measure();
   request();
 

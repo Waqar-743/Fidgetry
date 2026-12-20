@@ -163,3 +163,12 @@ svg use{pointer-events:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   [data-reveal]{opacity:1;transform:none}
 }
+
+/* Keep section links clear of the two-row phone header. */
+@media(max-width:900px){
+  html{scroll-padding-top:140px}
+}
+@media(max-width:400px){
+  .pixel-nav>a{padding-inline:4px;min-height:34px}
+  .pixel-nav .pixel-count{display:none}
+}
