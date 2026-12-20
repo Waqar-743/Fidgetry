@@ -232,3 +232,10 @@ html:has(#gallery-viewer[open]){overflow:hidden}
   .viewer-content .lp-actions{gap:2px}
   .viewer-content .lp-play svg{display:none}
 }
+
+.templates-main:has(.catalog-fallback) :is(.template-controls,.template-toolbar,.template-results){display:none}
+.catalog-fallback{margin-top:32px}
+.catalog-fallback p{margin:12px 0 20px}
+.catalog-fallback ul{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));list-style:none;padding:0}
+.catalog-fallback li a{display:block;padding:14px;border:1px solid var(--line-2);border-radius:12px;background:var(--card)}
+.catalog-fallback a:hover,.catalog-fallback a:focus-visible{text-decoration:underline}

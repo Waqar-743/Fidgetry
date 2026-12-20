@@ -10,6 +10,11 @@ export default {
     "Skyways",
     "Crossings"
   ],
+  notes: [
+    "Start at Lantern Market, cross the cloud gardens and finish at the upper observatory.",
+    "The blue line circles the towers. The amber line climbs above the clouds to the observatory.",
+    "Sample crossing from Lantern Market at 19:20 to the observatory at 19:45. No tickets are issued."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Spires of light ride a slow ocean of cloud. Airships leave on the hour for anyone who looks up.",
   cta: {
     label: "Book a crossing",
-    href: "#begin"
+    topic: 2
   },
   secondary: {
     label: "City guide",
-    href: "#more"
+    topic: 0
   },
   slider: {
     label: "Drift",

@@ -10,6 +10,11 @@ export default {
     "Courtyard",
     "Book"
   ],
+  notes: [
+    "The Fig Room opens onto the steps. The Lime Room overlooks the green courtyard door.",
+    "Morning sun reaches the white walls first. Turn on Leaves to see the fig tree stir.",
+    "Sample stay for two nights in the Fig Room with breakfast in the courtyard. No booking is made."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Breakfast under the old fig tree, a green door left open and the whitewashed steps warm by nine. Stay a while.",
   cta: {
     label: "Book a room",
-    href: "#begin"
+    topic: 2
   },
   secondary: {
     label: "See the rooms",
-    href: "#more"
+    topic: 0
   },
   slider: {
     label: "Breeze",

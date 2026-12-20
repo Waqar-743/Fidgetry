@@ -10,6 +10,11 @@ export default {
     "Night walks",
     "Visit"
   ],
+  notes: [
+    "Step between the luminous roots and follow their reflection downstream.",
+    "Start at the blue pool after sunset. Follow the glowing path to the clearing and switch on Spores.",
+    "The sample evening walk takes thirty minutes and starts at the grove entrance."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Roots of light knot over a glowing stream. Walk slowly: the grove brightens wherever you look.",
   cta: {
     label: "Enter the grove",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Night walks",
-    href: "#more"
+    topic: 1
   },
   slider: {
     label: "Current",

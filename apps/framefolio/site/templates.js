@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (!Array.isArray(window.FRAMEFOLIO_PROJECTS) || !window.FramefolioPreviews) return;
   const projects = window.FRAMEFOLIO_PROJECTS.filter(project => !project.concept);
   const grid = document.querySelector('#project-grid');
   const search = document.querySelector('#search');
@@ -89,23 +90,39 @@
     if (url.href !== location.href) history[push ? 'pushState' : 'replaceState']({}, '', url);
   }
 
+  const normalize = value => value.normalize('NFKD').toLowerCase()
+    .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const index = new Map(projects.map(project => {
+    const names = [project.slug, project.title, ...(project.searchTerms || [])].map(normalize);
+    const caption = captions[project.slug];
+    const labels = categoryDefinitions.find(item => item.name === project.category);
+    const text = normalize([...names, project.category, labels?.label, project.description,
+      caption.tags, caption.text, ...project.tools].join(' '));
+    return [project, { names, words: text.split(' ') }];
+  }));
+
   function render() {
-    const query = search.value.trim().toLowerCase();
+    const query = normalize(search.value);
+    const terms = query.split(' ');
     const eligible = projects.filter(project => category === 'All work' || project.category === category);
-    const exact = query ? eligible.filter(project => [project.slug, project.title, ...(project.searchTerms || [])].some(value => value.toLowerCase() === query)) : [];
-    const results = exact.length ? exact : eligible.filter(project => [project.title, project.category, project.description, captions[project.slug].tags, captions[project.slug].text, ...project.tools, ...(project.searchTerms || [])].join(' ').toLowerCase().includes(query));
+    const exact = query ? eligible.filter(project => index.get(project).names.includes(query)) : [];
+    const slugQuery = search.value.trim().toLowerCase();
+    const slugs = slugQuery.includes('-') ? eligible.filter(project => project.slug.includes(slugQuery)) : [];
+    const results = exact.length ? exact : slugs.length ? slugs : eligible.filter(project =>
+      terms.every(term => index.get(project).words.some(word => word.startsWith(term)))
+    );
     if (sort.value === 'az') results.sort((a, b) => a.title.localeCompare(b.title));
     if (sort.value === 'za') results.sort((a, b) => b.title.localeCompare(a.title));
     document.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     document.querySelector('#result-count').textContent = `${String(results.length).padStart(2, '0')} ${results.length === 1 ? 'template' : 'templates'}${query ? ` matching “${search.value.trim()}”` : ''}`;
-    document.querySelector('#reset-filters').hidden = category === 'All work' && !query && sort.value === 'curated';
+    document.querySelector('#reset-filters').hidden = category === 'All work' && !search.value && sort.value === 'curated';
     document.querySelector('#empty-state').hidden = results.length !== 0;
     const ordered = results.map(project => {
       if (cards.has(project.slug)) return cards.get(project.slug);
       const article = document.createElement('article');
       const caption = captions[project.slug];
       article.className = 'project-card'; article.id = project.slug; article.dataset.projectSlug = project.slug; article.dataset.testid = 'project-card';
-      article.innerHTML = `<div class="live-preview" data-live-preview="${escape(project.destinationUrl)}" data-preview-title="${escape(project.title)}" data-preview-image="assets/previews/${escape(project.slug)}.webp" data-manual-only="${project.type === 'experience'}" data-preview-width="1440" data-preview-height="900" data-preview-open="false"></div><div class="template-caption"><h2>${escape(project.title)}</h2><span class="template-kind" data-kind="${escape(kindOf(project.category))}">${escape(({hero:'Hero',template:'Template','3d':'3D',web:'Website'})[kindOf(project.category)] || project.category)}</span></div><p class="template-tags">${escape(caption.tags)}</p><div class="template-detail"><p>${escape(caption.text)}</p><div class="template-actions"><a class="template-open-link" href="${escape(project.destinationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">Open ↗</a><button type="button" data-copy-project="${escape(project.slug)}" aria-label="Copy ${escape(project.title)} project link">Copy link</button></div></div>`;
+      article.innerHTML = `<div class="live-preview" data-live-preview="${escape(project.destinationUrl)}" data-preview-title="${escape(project.title)}" data-preview-image="assets/previews/${escape(project.slug)}.webp" data-manual-only="${project.type === 'experience'}" data-scene="${project.tools.includes('Living painting')}" data-preview-width="1440" data-preview-height="900" data-preview-open="false"></div><div class="template-caption"><h2>${escape(project.title)}</h2><span class="template-kind" data-kind="${escape(kindOf(project.category))}">${escape(({hero:'Hero',template:'Template','3d':'3D',web:'Website'})[kindOf(project.category)] || project.category)}</span></div><p class="template-tags">${escape(caption.tags)}</p><div class="template-detail"><p>${escape(caption.text)}</p><div class="template-actions"><a class="template-open-link" href="${escape(project.destinationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">Open ↗</a><button type="button" data-copy-project="${escape(project.slug)}" aria-label="Copy ${escape(project.title)} project link">Copy link</button></div></div>`;
       cards.set(project.slug, article);
       return article;
     });
@@ -144,7 +161,10 @@
       const link = new URL(`templates.html#${copy.dataset.copyProject}`, location.href).href;
       let message;
       try { await navigator.clipboard.writeText(link); message = 'Template link copied.'; }
-      catch { message = 'Copy this page’s address to share the gallery.'; }
+      catch {
+        window.prompt('Copy the link to this template', link);
+        return;
+      }
       const toast = document.querySelector('#toast'); toast.textContent = message; toast.classList.add('visible'); clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
     }
@@ -161,5 +181,10 @@
     if (event.key === 'Escape' && document.activeElement === search) { search.value = ''; writeURL(); showResults(); search.blur(); }
   });
   readURL(); render();
-  if (location.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+  document.querySelector('.catalog-fallback')?.remove();
+  if (location.hash) requestAnimationFrame(() => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    document.getElementById(id)?.scrollIntoView();
+  });
 })();

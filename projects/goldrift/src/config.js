@@ -10,6 +10,11 @@ export default {
     "Ridges",
     "Stories"
   ],
+  notes: [
+    "First light at 05:42. The high ridge turns gold at 05:55 and the valley follows at 06:10.",
+    "The eastern spur catches the first light. The western rim stays blue until the cloud lifts.",
+    "We reached the ridge before dawn. By breakfast the clouds had swallowed the path behind us."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Climb above the cloud sea before first light and wait. For four quiet minutes, every ridge turns to gold.",
   cta: {
     label: "Take in the view",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Sunrise times",
-    href: "#more"
+    topic: 0
   },
   toggles: [
     {

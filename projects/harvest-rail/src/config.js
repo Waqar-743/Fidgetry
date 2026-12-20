@@ -12,6 +12,11 @@ const config = {
     "Stations",
     "Rail passes"
   ],
+  notes: [
+    "Watch the platform countdown for the next local. Switch on Express to change the pace.",
+    "Start at the rice fields, stop at the foothill village and ride on to the mountain terminus.",
+    "Choose a single ride for the morning or a day pass for the return at sunset."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -27,7 +32,7 @@ const config = {
   lede: "Through golden rice fields and foothill villages, two cars and forty minutes to the mountain. Take the long way home.",
   cta: {
     label: "Plan the journey",
-    href: "#begin"
+    topic: 0
   },
   status: "Next local in 0:08",
   toggles: [

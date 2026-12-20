@@ -10,6 +10,11 @@ export default {
     "Crew",
     "Join"
   ],
+  notes: [
+    "Try a short rhythm drill. Count one beat for the drive and two for the recovery, then repeat.",
+    "Meet Mira at stroke, Jules at bow and Noor calling the rhythm from the bank.",
+    "The sample beginners session meets at the boathouse on Saturday morning. No signup is required here."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Sit on the dock and let the water settle. Strength is built in the strokes and earned in the pauses between them.",
   cta: {
     label: "Start training",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Meet the crew",
-    href: "#more"
+    topic: 1
   },
   slider: {
     label: "Swell",

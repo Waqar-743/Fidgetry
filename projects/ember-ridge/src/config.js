@@ -10,6 +10,11 @@ export default {
     "Watch",
     "Logbook"
   ],
+  notes: [
+    "Climb the switchbacks from the grasslands to the lookout on the red skyline.",
+    "The evening watch starts as the sun reaches the tower roof. Look for sparks in the grass.",
+    "18:10 North wind. 18:35 A red sun behind the tower. 19:00 The valley fades from view."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Silver grass bends toward the red hills while the sun burns down behind the tower. One more hour of watch before night.",
   cta: {
     label: "Climb the ridge",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Watch log",
-    href: "#more"
+    topic: 2
   },
   toggles: [
     {

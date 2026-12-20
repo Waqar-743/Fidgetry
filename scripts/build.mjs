@@ -30,8 +30,20 @@ for (const { slug, showHomeLink = true } of projects) {
   cpSync(projectOutput, output, { recursive: true })
   const htmlPath = path.join(output, 'index.html')
   const homeLink = `<a href="${base}" aria-label="Back to Fidgetry" title="Back to Fidgetry" style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1px solid #777;background:#f7f6f3;color:#222;font:18px/1 system-ui,sans-serif;border-radius:4px;text-decoration:none">←</a>`
+  // Mark project documents and surface startup failures even before the app mounts.
+  const previewGuard = `<script>
+    if (window.self !== window.top) {
+      document.documentElement.dataset.project = '${slug}'
+      addEventListener('error', event => {
+        if (event.target instanceof HTMLScriptElement ||
+            (event.target instanceof HTMLLinkElement && event.target.rel === 'stylesheet' && new URL(event.target.href).origin === location.origin)) {
+          document.documentElement.dataset.ready = 'error'
+        }
+      }, true)
+    }
+  </script>`
   const embedCleanup = `<script>if(window.self!==window.top){document.querySelector('a[aria-label="Back to Fidgetry"]')?.remove()}</script>`
-  writeFileSync(htmlPath, readFileSync(htmlPath, 'utf8').replace('</body>', `${showHomeLink ? homeLink : ''}${embedCleanup}</body>`))
+  writeFileSync(htmlPath, readFileSync(htmlPath, 'utf8').replace(/<head\b[^>]*>/i, head => head + previewGuard).replace('</body>', `${showHomeLink ? homeLink : ''}${embedCleanup}</body>`))
 }
 // Preserve the former nested gallery URLs while making Fidgetry the only homepage.
 const formerHome = path.join(siteOutput, 'projects/framefolio-original')

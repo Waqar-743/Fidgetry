@@ -10,6 +10,11 @@ export default {
     "Viaduct",
     "Stays"
   ],
+  notes: [
+    "Walk from the poplar lane to the meadow beneath the stone arches.",
+    "The old viaduct carries the valley line above the pasture. Count the arches between the trees.",
+    "Choose the farmhouse by the poplars or a loft overlooking the meadow. These are sample stays."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Poplars sway beside the old stone viaduct, clouds pile high over the valley and the meadow hums in the heat.",
   cta: {
     label: "Walk the valley",
-    href: "#begin"
+    topic: 0
   },
   secondary: {
     label: "Farm stays",
-    href: "#more"
+    topic: 2
   },
   toggles: [
     {

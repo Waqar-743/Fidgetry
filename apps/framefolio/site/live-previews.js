@@ -64,8 +64,8 @@
 
   function stop(state, message) {
     state.generation += 1;
-    state.abort?.abort();
-    state.abort = null;
+    state.observer?.disconnect();
+    state.observer = null;
     clearTimeout(state.timeout);
     state.detachFrameEvents?.();
     state.detachFrameEvents = null;
@@ -103,7 +103,7 @@
     state.detachFrameEvents = () => childDocument.removeEventListener('keydown', keydown);
   }
 
-  async function start(state, explicit = false) {
+  function start(state, explicit = false) {
     if (explicit) {
       selected = state;
       state.manuallyStopped = false;
@@ -113,19 +113,10 @@
     if (active) stop(active);
     active = state;
     const generation = ++state.generation;
-    state.abort = new AbortController();
     setStatus(state, 'loading', 'Starting preview…');
-    state.timeout = setTimeout(() => fail(state, generation), 25000);
+    state.timeout = setTimeout(() => fail(state, generation), state.url.endsWith('/kharpocho/') ? 60000 : 25000);
 
     try {
-      let response = await fetch(state.url, { method: 'HEAD', credentials: 'same-origin', cache: 'no-store', signal: state.abort.signal });
-      if (response.status === 405 || response.status === 501) {
-        response = await fetch(state.url, { credentials: 'same-origin', cache: 'no-store', signal: state.abort.signal });
-      }
-      if (!response.ok || new URL(response.url).origin !== location.origin || !response.headers.get('content-type')?.includes('text/html')) {
-        throw new Error('The preview document is unavailable.');
-      }
-      if (active !== state || generation !== state.generation) return;
       const iframe = document.createElement('iframe');
       iframe.className = 'lp-frame';
       iframe.title = `${state.title} — interactive ${state.mode} preview`;
@@ -137,24 +128,44 @@
       iframe.addEventListener('load', () => {
         if (active !== state || generation !== state.generation) return;
         try {
-          if (!iframe.contentDocument?.body || iframe.contentWindow.location.href === 'about:blank') return;
-          attachFrameKeys(state, iframe);
+          const doc = iframe.contentDocument;
+          if (!doc || iframe.contentWindow.location.href === 'about:blank') return;
+          const html = doc.documentElement;
+          if (!html.dataset.project || !state.url.endsWith('/' + html.dataset.project + '/')) {
+            fail(state, generation);
+            return;
+          }
+          const check = () => {
+            if (active !== state || generation !== state.generation) return;
+            const hero = doc.querySelector('.hero[data-layout]');
+            if (html.dataset.ready === 'error' || hero?.dataset.ready === 'error') {
+              fail(state, generation);
+              return;
+            }
+            if (html.dataset.project === 'kharpocho' && html.dataset.ready !== 'true') return;
+            if (state.root.dataset.scene === 'true' && hero?.dataset.ready !== 'true') return;
+            state.observer?.disconnect();
+            state.observer = null;
+            clearTimeout(state.timeout);
+            attachFrameKeys(state, iframe);
+            iframe.removeAttribute('aria-hidden');
+            iframe.removeAttribute('tabindex');
+            setStatus(state, 'playing', 'Live \u00b7 Scroll and interact');
+          };
+          state.observer = new MutationObserver(check);
+          state.observer.observe(html, { subtree: true, childList: true, attributeFilter: ['data-ready'] });
+          check();
         } catch {
           fail(state, generation);
-          return;
         }
-        clearTimeout(state.timeout);
-        iframe.removeAttribute('aria-hidden');
-        iframe.removeAttribute('tabindex');
-        setStatus(state, 'playing', 'Live · Scroll and interact');
       });
       iframe.addEventListener('error', () => fail(state, generation));
       state.iframe = iframe;
       sizePreview(state);
       iframe.src = state.url;
       state.stage.append(iframe);
-    } catch (error) {
-      if (error.name !== 'AbortError') fail(state, generation);
+    } catch {
+      fail(state, generation);
     }
   }
 
@@ -296,7 +307,7 @@
     root.replaceChildren(toolbar, stage, foot);
     const width = Number(root.dataset.previewWidth);
     const height = Number(root.dataset.previewHeight);
-    const state = { root, title, url, desktop: { width: Number.isFinite(width) && width > 0 ? width : 1440, height: Number.isFinite(height) && height > 0 ? height : 900 }, mode: 'desktop', ratio: 0, generation: 0, iframe: null, abort: null, timeout: null, detachFrameEvents: null, manuallyStopped: false, failed: !url, stage, statusText, play, posterButton, posterMessage, retry, enlarge };
+    const state = { root, title, url, desktop: { width: Number.isFinite(width) && width > 0 ? width : 1440, height: Number.isFinite(height) && height > 0 ? height : 900 }, mode: 'desktop', ratio: 0, generation: 0, iframe: null, observer: null, timeout: null, detachFrameEvents: null, manuallyStopped: false, failed: !url, stage, statusText, play, posterButton, posterMessage, retry, enlarge };
     states.set(root, state);
     const playExplicitly = () => {
       if (!state.url) { setStatus(state, 'error', 'Preview unavailable'); return; }

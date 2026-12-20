@@ -10,6 +10,11 @@ export default {
     "Lamps",
     "Archive"
   ],
+  notes: [
+    "Follow the towpath under the iron bridge to the old mill.",
+    "Start at the nearest lamp and trace the reflections to the far bank. Turn on Rain to break the reflections.",
+    "Mill ledger, November. The last barge left at dusk with a cargo of coal and six brass lamps."
+  ],
   layout: "left",
   art: {
     src: "art/view.webp",
@@ -25,11 +30,11 @@ export default {
   lede: "Smoke curls from the mill chimneys as the lamplighter's work spills gold across the wet stones. One more crossing before the bridge goes dark.",
   cta: {
     label: "Follow the lamps",
-    href: "#begin"
+    topic: 1
   },
   secondary: {
     label: "The archive",
-    href: "#more"
+    topic: 2
   },
   slider: {
     label: "Current",

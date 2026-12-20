@@ -225,9 +225,10 @@ try{
   progress(.94,'Opening the mountain…');
   composer.render();
   state.ready=true;
+  document.documentElement.dataset.ready='true';
   $('loading').classList.add('is-complete');setTimeout(()=>$('loading').hidden=true,800);
   setTimeout(()=>$('interaction-hint').classList.add('is-dismissed'),6500);
   // Read-only diagnostics make delivered geometry and loading status inspectable.
   window.kharpocho={scene,camera,renderer,terrain,fort,state,flight,controls,version:'1.1.0',presets};
   requestAnimationFrame(animate);
-}catch(error){console.error(error);$('loading').hidden=true;$('error').hidden=false;$('error').querySelector('p').textContent=`The 3D landscape could not load. ${error.message}. Reload this page or download the reusable model below.`;}
+}catch(error){document.documentElement.dataset.ready='error';console.error(error);$('loading').hidden=true;$('error').hidden=false;$('error').querySelector('p').textContent=`The 3D landscape could not load. ${error.message}. Reload this page or download the reusable model below.`;}
