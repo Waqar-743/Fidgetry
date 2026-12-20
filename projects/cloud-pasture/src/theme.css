@@ -1,0 +1,36 @@
+/* Cloud Pasture: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Young Serif';
+  src: url('/fonts/youngserif-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Young Serif', Georgia, serif;
+  --text: 'Outfit', system-ui, sans-serif;
+  --ink: #ffffff;
+  --ink-soft: rgb(255 255 255 / .92);
+  --accent: #ffe066;
+  --accent-ink: #1f3a2a;
+  --em-style: normal;
+  --em-color: #fff2a0;
+  --sky: #3fb3c2;
+  --halo: 0 82 104;
+  --halo-a: .36;
+  --halo-x: 18%;
+  --halo-y: 42%;
+  --title-size: clamp(64px, 9.2vw, 170px);
+  --title-weight: 400;
+  --title-track: -.025em;
+  --title-leading: .9;
+  --chrome: rgb(0 70 90 / .45);
+}
