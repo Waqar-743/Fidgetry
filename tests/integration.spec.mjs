@@ -186,7 +186,11 @@ test('the complete live design fits its preview and actual controls work in plac
   await expect(scene.locator('.hero')).toHaveAttribute('data-mode', 'dusk')
   await page.screenshot({ path: 'test-results/pixel-v2/components-live-1440.png' })
   await preview.getByRole('button', { name: 'Enlarge AKI preview', exact: true }).click()
-  await expect(page.getByRole('dialog')).toBeVisible()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  if (await page.evaluate(() => Boolean(Element.prototype.moveBefore))) {
+    await expect(dialog.locator('iframe').contentFrame().locator('.hero')).toHaveAttribute('data-mode', 'dusk')
+  }
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(preview.getByRole('button', { name: 'Enlarge AKI preview', exact: true })).toBeFocused()

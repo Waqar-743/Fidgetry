@@ -340,6 +340,26 @@
   const viewer = document.querySelector('#gallery-viewer');
   let session = null;
 
+  // A normal append reloads an iframe. Use a state-preserving move when supported.
+  function transferFrame(from, to) {
+    if (from !== active || from?.status !== 'playing' || !to.stage.moveBefore) return false;
+    const iframe = from.iframe;
+    from.detachFrameEvents?.();
+    from.detachFrameEvents = null;
+    to.stage.moveBefore(iframe, null);
+    from.iframe = null;
+    active = selected = to;
+    to.iframe = iframe;
+    iframe.title = to.title + ' - interactive ' + to.mode + ' preview';
+    attachFrameKeys(to, iframe);
+    setStatus(from, 'stopped', 'Live preview ready');
+    setStatus(to, 'playing', 'Live preview');
+    sizePreview(to);
+    // CSS scaling can change without changing the inner viewport dimensions.
+    iframe.contentWindow.dispatchEvent(new iframe.contentWindow.Event('resize'));
+    return true;
+  }
+
   function showProject(index) {
     const { items } = session;
     const item = items[index];
@@ -370,7 +390,7 @@
       button.setAttribute('aria-pressed', String(i === (mode === 'mobile' ? 1 : 0)));
     });
     sizePreview(state);
-    start(state, true);
+    if (!transferFrame(item, state)) start(state, true);
   }
 
   function openViewer(origin) {
@@ -378,7 +398,6 @@
     const mode = matchMedia('(max-width: 700px)').matches ? 'mobile' : origin.mode;
     session = { items, origin, mode, y: scrollY, resume: active, preview: null };
     clearTimeout(settleTimer);
-    if (active) stop(active);
     selected = null;
     viewer.showModal();
     showProject(items.indexOf(origin));
@@ -386,12 +405,13 @@
 
   function closeViewer() {
     if (!session) return;
-    const { origin, resume, y } = session;
+    const { origin, resume, y, preview, items, index } = session;
+    if (resume && items[index] === resume) transferFrame(preview, resume);
     session = null;
     viewer.close();
     viewer.querySelector('.viewer-content').replaceChildren();
     refresh();
-    if (resume?.root.isConnected) start(resume, true);
+    if (resume?.root.isConnected && active !== resume) start(resume, true);
     origin.enlarge.focus({ preventScroll: true });
     window.scrollTo({ top: y, behavior: 'instant' });
   }
