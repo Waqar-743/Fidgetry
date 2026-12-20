@@ -213,6 +213,8 @@ html:has(#gallery-viewer[open]){overflow:hidden}
 .viewer-content .lp-toolbar{width:100%;background:var(--card);border-bottom:1px solid var(--line);justify-content:center;gap:20px}
 .viewer-content .lp-button{color:var(--ink);font:600 13px var(--f-sans)}
 .viewer-content .lp-button:hover,.viewer-content .lp-play{color:#16131d}
+.viewer-content .lp-viewport[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.viewer-content .lp-button:focus-visible{outline-color:var(--ink)}
 .viewer-content .lp-play[aria-pressed=true]{color:#16131d}
 .viewer-content .lp-foot{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .viewer-content .viewer-frame{container-type:size;width:100%;height:100%;display:grid;place-items:center}
@@ -226,4 +228,7 @@ html:has(#gallery-viewer[open]){overflow:hidden}
   .viewer-content .lp-button{padding-inline:7px;font-size:12px}
   .viewer-content .lp-restart span,.viewer-content .lp-viewport svg{display:none}
   .template-gallery .lp-viewport svg{display:none}
+  .viewer-content .lp-viewports{gap:2px}
+  .viewer-content .lp-actions{gap:2px}
+  .viewer-content .lp-play svg{display:none}
 }
