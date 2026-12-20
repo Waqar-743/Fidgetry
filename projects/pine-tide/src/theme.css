@@ -1,0 +1,44 @@
+/* Pine Tide: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Shippori Mincho';
+  src: url('/fonts/shippori-normal-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Shippori Mincho';
+  src: url('/fonts/shippori-normal-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-normal-200-800.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Shippori Mincho', Georgia, serif;
+  --text: 'Manrope', system-ui, sans-serif;
+  --ink: #fffaf0;
+  --ink-soft: rgb(255 250 240 / .9);
+  --accent: #ff8a63;
+  --accent-ink: #2a0e05;
+  --em-style: normal;
+  --em-color: #ffd6bf;
+  --em-weight: 500;
+  --sky: #5ea68e;
+  --halo: 16 64 54;
+  --halo-a: .42;
+  --halo-x: 20%;
+  --halo-y: 42%;
+  --title-size: clamp(56px, 7.6vw, 138px);
+  --title-weight: 800;
+  --title-track: -.01em;
+  --title-leading: 1.02;
+  --chrome: rgb(12 52 44 / .5);
+}
