@@ -1,0 +1,38 @@
+/* Thermal: fonts and palette for the shared living hero. */
+@font-face {
+  font-family: 'Unbounded';
+  src: url('/fonts/unbounded-normal-200-900.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-normal-100-900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Unbounded', system-ui, sans-serif;
+  --text: 'Inter', system-ui, sans-serif;
+  --ink: #ffffff;
+  --ink-soft: rgb(255 255 255 / .9);
+  --accent: #ffd24a;
+  --accent-ink: #0d2b33;
+  --em-style: normal;
+  --em-color: #ffe08a;
+  --sky: #1d7f94;
+  --halo: 4 52 70;
+  --halo-a: .42;
+  --halo-x: 20%;
+  --halo-y: 42%;
+  --title-size: clamp(52px, 7.2vw, 132px);
+  --title-weight: 800;
+  --title-track: -.035em;
+  --title-leading: .94;
+  --chrome: rgb(4 44 60 / .5);
+  --brand-weight: 700;
+  --copy-width: min(720px, 50vw);
+}
