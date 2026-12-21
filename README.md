@@ -1,7 +1,7 @@
 # Fidgetry
 
 > **Websites you can fidget with.**  
-> *Small pixels. Big personality. Eleven living web experiments built by [Waqar Ahmed](https://github.com/Waqar-743).*
+> *Small pixels. Big personality. Living web experiments built by [Waqar Ahmed](https://github.com/Waqar-743).*
 
 ---
 
@@ -19,12 +19,12 @@ No fake mockups. No static screenshots pretending to be apps. Every single piece
 
 | Surface | What lives there | Source | Route |
 | --- | --- | --- | --- |
-| **Fidgetry Home** | Illustrated pixel homepage, interactive **Dot** playground, filterable collection showcase, and original SVG/GIF artwork | `apps/framefolio` | `/` |
+| **Fidgetry Home** | Illustrated pixel homepage, interactive **Dot** playground, featured projects, and original SVG/GIF artwork | `apps/framefolio` | `/` |
 | **Live Template Gallery** | Complete desktop (`1440×900`) & mobile (`390×844`) live previews with zero cropping, search, sorting, and category filters | `apps/framefolio/site/templates.html` | `/templates.html` |
 
 *(Legacy `/components.html` links automatically redirect to `/templates.html` with search queries, category filters, and anchors preserved.)*
 
-### The Eleven Live Worlds
+### Selected Projects
 
 #### Living Landscapes & Atmospheric Heroes
 | # | Experience | Story & Craft | Source | Standalone URL |
@@ -72,11 +72,17 @@ npm run build
 npm run preview
 ```
 
-Open **`http://127.0.0.1:4173/`** for the Fidgetry homepage and **`http://127.0.0.1:4173/templates.html`** for the full 11-project live gallery.
+Open **`http://127.0.0.1:4173/`** for the Fidgetry homepage and **`http://127.0.0.1:4173/templates.html`** for the full live gallery.
 
-> **How the build works:** `npm run build` compiles the primary Fidgetry site into `dist/`, then builds all eleven projects into `dist/projects/<slug>/`. On machines with limited disk space, set `FRAMEFOLIO_BUILD_CACHE` to a temporary directory on another drive; final output still goes to `dist/`.
+> **How the build works:** `npm run build` compiles the primary Fidgetry site into `dist/`, then builds all registered projects into `dist/projects/<slug>/`. On machines with limited disk space, set `FRAMEFOLIO_BUILD_CACHE` to a temporary directory on another drive; final output still goes to `dist/`.
 
 ---
+
+## Maintaining the collection
+
+Edit `projects/manifest.json` to change gallery copy, search terms, captions and project order. Use `homepage.featured` for the homepage order and give each selected project a `home` entry. The build generates the cards, counts, fallback directory, public catalog files and sitemap.
+
+For a new project, create its workspace under `projects/<slug>`, use the package name `@framefolio/<slug>` and add its manifest entry. Update the lockfile, build and start the preview server. Set `PREVIEW_SLUGS` to the new slug and run `node scripts/capture-previews.mjs` in another terminal. Commit the three WebP sizes, rebuild and run `npm run check:output` with the same SITE_BASE used for the build.
 
 ## Verify & Test
 
@@ -91,7 +97,7 @@ npm run test:e2e
 Playwright end-to-end suites verify:
 - Homepage & gallery separation, original SVG/GIF assets, Dot playground interactions, and collection filtering.
 - Search (including the `"Mahr"` alias for MEHR), category filters, sorting, keyboard shortcuts (`/` and `Escape`), and browser history (`Back`/`Forward`).
-- Complete desktop (`1440×900`) and mobile (`390×844`) preview geometry, live in-frame controls, global Live/Stills mode, single-scene lifecycle, reduced motion, theme persistence, and direct standalone routes for all 11 projects.
+- Complete desktop (`1440×900`) and mobile (`390×844`) preview geometry, live in-frame controls, single-scene lifecycle, reduced motion, theme persistence, and direct standalone routes for registered projects.
 - Dedicated regression suites for **AKI** and **Grotto**, plus physics/game unit tests for the archived arcade source and viewer checks for **Kharpocho**.
 
 ### Regenerating Pixel Artwork & Preview Stills
@@ -107,7 +113,7 @@ Playwright end-to-end suites verify:
 Configured via repository-root `vercel.json` (`npm ci`, `npm run build`, output `dist/`). Leave `SITE_BASE` unset so the site serves cleanly at `/`.
 
 ### GitHub Pages (`/Fidgetry/`)
-GitHub Actions (`.github/workflows/deploy.yml`) builds and verifies both `/` and `SITE_BASE=/Fidgetry/`, publishing `main` to GitHub Pages.
+GitHub Actions (`.github/workflows/deploy.yml`) builds and verifies both `/` and `SITE_BASE=/Fidgetry/`, publishing `main` to GitHub Pages. Browser jobs share the checked build for their URL base. Run `npx playwright test -c playwright.heroes.config.mjs --grep "reduced motion"` to reproduce the living painting checks.
 
 To test the GitHub Pages base path locally in PowerShell:
 
@@ -124,7 +130,7 @@ Then open **`http://127.0.0.1:4173/Fidgetry/`**. Clear `$env:SITE_BASE` before b
 
 ## Provenance & Preserved Source
 
-- `projects/manifest.json` records the exact snapshot SHAs and branch lineage behind Fidgetry and all eleven projects.
+- `projects/manifest.json` records the exact snapshot SHAs and branch lineage behind Fidgetry and all registered projects.
 - **RAAH**, **MEHR**, **SlowPlay**, **Offcut**, **Try the Look**, **TARROW**, and **Butterly** omit the injected return arrow to preserve their authored single-screen compositions (`showHomeLink: false`).
 - **SlowPlay** publishes its original pixel-forest hero and atmosphere controls on the public route while keeping its historical *Island Drift* and *Rock Paper Scissors* game sources and unit tests preserved in the repository.
 - Individual project READMEs, research notes, artwork attributions, and licenses remain alongside their code in `projects/<slug>/`.
