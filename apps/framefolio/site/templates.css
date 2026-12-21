@@ -35,7 +35,7 @@
 .template-filter>span{font:500 11px/1 var(--f-mono);color:var(--muted)}
 .template-filter:hover{transform:translateY(-1px);border-color:var(--ink)}
 .template-filter[aria-pressed=true]{border-color:var(--on-accent);background:var(--lime);color:var(--on-accent);box-shadow:0 2px 0 var(--on-accent)}
-.template-filter[aria-pressed=true]>span{color:#16131d99}
+.template-filter[aria-pressed=true]>span{color:#16131db3}
 .template-results{display:flex;align-items:center;gap:16px;color:var(--muted);font:500 13px var(--f-mono)}
 .template-results>button{border:0;background:transparent;color:var(--ink);font:650 13px var(--f-sans);padding:5px 0}
 .template-results>button:hover{text-decoration:underline;text-underline-offset:3px}
