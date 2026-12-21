@@ -44,9 +44,15 @@ if (result.status !== 0) process.exit(result.status || 1)
 const originalHost = 'framefolio-atelier-1106.waqaruwaqar778.chatgpt.site'
 const indexPath = path.join(output, 'index.html')
 writeFileSync(indexPath, readFileSync(indexPath, 'utf8').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>|<meta\b[^>]*property=["']og:image["'][^>]*>/gi, tag => tag.includes(originalHost) ? '' : tag))
-const robotsPath = path.join(output, 'robots.txt')
-writeFileSync(robotsPath, readFileSync(robotsPath, 'utf8').split('\n').filter(line => !line.includes(originalHost)).join('\n'))
-const sitemapPath = path.join(output, 'sitemap.xml')
-writeFileSync(sitemapPath, readFileSync(sitemapPath, 'utf8').replace(/\s*<url>\s*<loc>https:\/\/framefolio-atelier-1106\.waqaruwaqar778\.chatgpt\.site[^<]*<\/loc>\s*<\/url>/g, ''))
+const origin = base === '/Fidgetry/' ? 'https://waqar-743.github.io' : 'https://slow-play-xi.vercel.app'
+const publicURL = new URL(base, origin)
+const routes = ['', 'templates.html', ...manifest.projects.map(({ slug }) => 'projects/' + slug + '/')]
+const entries = routes.map(route => '  <url><loc>' + new URL(route, publicURL).href + '</loc></url>')
+writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + publicURL + 'sitemap.xml\n')
+writeFileSync(path.join(output, 'sitemap.xml'), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...entries, '</urlset>', '',
+].join('\n'))
 
 console.log('Built the Fidgetry homepage, interactive project collection, footer, and sample previews.')
