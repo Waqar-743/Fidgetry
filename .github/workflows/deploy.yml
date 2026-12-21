@@ -60,6 +60,8 @@ jobs:
             suite: aki
           - base: /
             suite: grotto
+          - base: /
+            suite: heroes
           - base: /Fidgetry/
             suite: routes
     env:
@@ -92,8 +94,11 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify ${{ matrix.suite }} experience
         timeout-minutes: 20
-        if: matrix.suite != 'routes'
+        if: matrix.suite != 'routes' && matrix.suite != 'heroes'
         run: npm run test:e2e -- --project=${{ matrix.suite }}
+      - name: Verify reduced motion across all living paintings
+        if: matrix.suite == 'heroes'
+        run: npx playwright test -c playwright.heroes.config.mjs --grep "reduced motion"
       - name: Verify Pages routes and assets
         if: matrix.suite == 'routes'
         run: npm run test:e2e -- --project=framefolio
