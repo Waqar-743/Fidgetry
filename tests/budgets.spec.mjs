@@ -6,12 +6,14 @@ test('phone gallery and lightweight 3D preview stay within transfer budgets', as
   page.setDefaultTimeout(15000)
   const network = await page.context().newCDPSession(page)
   const local = new Set()
+  const largePosters = []
   const projects = []
   let bytes = 0
   await network.send('Network.enable')
   network.on('Network.requestWillBeSent', ({ request, requestId }) => {
     if (!request.url.startsWith(baseURL)) return
     local.add(requestId)
+    if (request.url.startsWith(baseURL + 'assets/previews/') && !/-(480|768)\.webp$/.test(request.url)) largePosters.push(request.url)
     if (request.url.startsWith(baseURL + 'projects/')) projects.push(request.url)
   })
   network.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
@@ -33,16 +35,16 @@ test('phone gallery and lightweight 3D preview stay within transfer budgets', as
     await card.locator('img').first().evaluate(image => image.decode())
   }
   expect(projects).toEqual([])
-  console.log('Browsed 12 posters')
+  await expect.poll(() => local.size).toBe(0)
+  // Count filtering too, so late requests for removed cards cannot escape the budget.
+  bytes = 0
   await page.locator('#search').fill('kharpocho')
   const fort = page.locator('[data-project-slug="kharpocho"]')
   const mobile = fort.getByRole('button', { name: /mobile preview/i })
   await expect(mobile).toBeVisible()
   await expect.poll(() => local.size).toBe(0)
   expect(projects).toEqual([])
-  bytes = 0
   await mobile.tap()
-  console.log('Started mobile preview')
   const frame = fort.locator('iframe')
   const state = () => frame.evaluate(el => el.contentWindow.kharpocho?.state)
   await expect.poll(async () => (await state())?.ready, { timeout: 60000 }).toBe(true)
@@ -51,7 +53,8 @@ test('phone gallery and lightweight 3D preview stay within transfer budgets', as
   await expect(frame).toBeVisible()
   await expect.poll(async () => (await state())?.quality).toBe('low')
   await expect.poll(() => local.size).toBe(0)
+  expect(largePosters).toEqual([])
   expect(projects.length).toBeGreaterThan(0)
-  console.log('Lightweight preview bytes', bytes)
+  console.log('Search and lightweight preview bytes', bytes)
   expect(bytes).toBeLessThan(3_000_000)
 })
