@@ -4,182 +4,641 @@
     "path": "apps/framefolio",
     "ref": "framefolio",
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
-    "note": "Fidgetry is the primary website (evolved from the original Framefolio homepage). The gallery includes the thirty-two authored projects below."
+    "note": "Fidgetry is the primary website, evolved from the original Framefolio homepage.",
+    "featured": [
+      "pine-tide",
+      "aki",
+      "butterly",
+      "grotto",
+      "mehr",
+      "snowline"
+    ]
   },
   "projects": [
     {
       "slug": "aki",
       "ref": "main",
-      "sha": "a4d659c57a63a5c200f28aec3e2ce5cc0a5e6d9a"
+      "sha": "a4d659c57a63a5c200f28aec3e2ce5cc0a5e6d9a",
+      "title": "AKI",
+      "description": "A living autumn landscape with daylight and dusk, adjustable wind, and a quiet scenery view.",
+      "thumbnail": "projects/aki/art/daylight.webp",
+      "type": "template",
+      "tools": [
+        "React",
+        "Canvas",
+        "Living landscape"
+      ],
+      "caption": {
+        "tags": "landscape · canvas",
+        "text": "Autumn light, drifting leaves, and a quiet moment."
+      },
+      "home": {
+        "alt": "AKI — living autumn landscape",
+        "title": "AKI",
+        "text": "A living autumn landscape with daylight, dusk and wind."
+      }
     },
     {
       "slug": "grotto",
       "ref": "codex/grotto-hero",
-      "sha": "8f2a0c400a2ce74602a8af2d66d980d8285df52b"
+      "sha": "8f2a0c400a2ce74602a8af2d66d980d8285df52b",
+      "title": "Grotto",
+      "description": "A secluded grotto with flowing water, ambient soundscapes, and room to focus.",
+      "thumbnail": "projects/grotto/art/grotto.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "Canvas",
+        "Interactive audio"
+      ],
+      "caption": {
+        "tags": "water · interactive",
+        "text": "A secluded cave with flowing water and ambient sound."
+      },
+      "home": {
+        "alt": "Grotto — flowing water hero",
+        "title": "Grotto",
+        "text": "A secluded cave with flowing water and ambient sound."
+      }
     },
     {
       "slug": "skardu",
       "ref": "codex/skardu-mountain-hero",
-      "sha": "159acbcd092497801ceb184389763e26ea261311"
+      "sha": "159acbcd092497801ceb184389763e26ea261311",
+      "title": "Skardu",
+      "description": "A rose-tinted mountain landscape with layered scenery and interactive atmosphere controls.",
+      "thumbnail": "projects/skardu/hero/rose-landscape.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "Canvas",
+        "Mountain landscape"
+      ],
+      "caption": {
+        "tags": "mountains · atmosphere",
+        "text": "Rose-tinted peaks, layered scenery, and changing light."
+      }
     },
     {
       "slug": "arcade",
       "ref": "main (latest arcade before removal)",
       "sha": "51f4173c5d1816cb0ca36c5d06b4823ca9b753e9",
-      "showHomeLink": false
+      "showHomeLink": false,
+      "title": "SlowPlay",
+      "description": "A forest-green pixel hero with an animated backdrop and atmosphere controls.",
+      "thumbnail": "assets/previews/arcade.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "CSS",
+        "Animated pixel art"
+      ],
+      "caption": {
+        "tags": "pixel · motion",
+        "text": "Forest-green pixels and a living, animated backdrop."
+      }
     },
     {
       "slug": "harvest-rail",
       "ref": "feat/pinterest-heroes",
-      "note": "Original hero authored on this branch."
+      "note": "Original hero authored on this branch.",
+      "title": "Harvest Rail",
+      "description": "A slow local train crosses golden rice fields beneath a snow-capped mountain, with wind-rippled grain and drifting seeds.",
+      "thumbnail": "assets/previews/harvest-rail.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "railway · countryside",
+        "text": "Watch the afternoon local cross a sea of gold."
+      }
     },
     {
       "slug": "cedar-gate",
       "ref": "feat/pinterest-heroes",
-      "note": "Original hero authored on this branch."
+      "note": "Original hero authored on this branch.",
+      "title": "Cedar Gate",
+      "description": "A forest walk up moss-covered steps to a weathered timber gate, with sunbeams, rustling maples and lanterns.",
+      "thumbnail": "assets/previews/cedar-gate.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "forest · stillness",
+        "text": "Follow the light through an ancient cedar grove."
+      }
     },
     {
       "slug": "driftpass",
       "ref": "feat/pinterest-heroes",
-      "note": "Original hero authored on this branch."
+      "note": "Original hero authored on this branch.",
+      "title": "Driftpass",
+      "description": "An off-road adventure above a mist-filled alpine valley, with rolling cloud, a windblown scarf and wildflowers.",
+      "thumbnail": "assets/previews/driftpass.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "adventure · alpine",
+        "text": "Find the ridge where the road runs out."
+      }
     },
     {
       "slug": "goldrift",
       "ref": "feat/pinterest-heroes",
-      "note": "Original hero authored on this branch."
+      "note": "Original hero authored on this branch.",
+      "title": "Goldrift",
+      "description": "A sunrise over a sea of clouds, with swaying grass, a breathing sun and drifting embers of light.",
+      "thumbnail": "assets/previews/goldrift.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "sunrise · wind",
+        "text": "Stand above the clouds as the horizon catches fire."
+      }
     },
     {
       "slug": "windward",
       "ref": "feat/pinterest-heroes",
-      "note": "Original hero authored on this branch."
+      "note": "Original hero authored on this branch.",
+      "title": "Windward Hill",
+      "description": "A lone tree catches the summer wind above a glittering sea, with swaying grass and drifting seeds.",
+      "thumbnail": "assets/previews/windward.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "coast · breeze",
+        "text": "Wide air, salt light, and nothing else on the schedule."
+      }
     },
     {
       "slug": "cinnabar",
       "ref": "feat/pinterest-heroes",
-      "note": "Original hero authored on this branch."
+      "note": "Original hero authored on this branch.",
+      "title": "Cinnabar Basin",
+      "description": "A crimson valley at dusk, with a shimmering silver river, rolling mist, a swaying cliff pine and rising embers.",
+      "thumbnail": "assets/previews/cinnabar.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "dusk · river",
+        "text": "A silver river threads the red basin as dusk settles."
+      }
     },
     {
       "slug": "pine-tide",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Pine Tide",
+      "description": "A vermilion teahouse on a pine cliff above a turquoise sea, with rippling water, swaying pines and a coral sun.",
+      "thumbnail": "assets/previews/pine-tide.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "coast · woodblock",
+        "text": "Green tea, salt wind and a coral sun that takes its time."
+      },
+      "home": {
+        "alt": "Pine Tide — teahouse on a sea cliff",
+        "title": "Pine Tide",
+        "text": "A cliffside teahouse over a rippling woodblock sea."
+      }
     },
     {
       "slug": "cloudspire",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Cloudspire",
+      "description": "Glowing spires ride a slow ocean of cloud at twilight, with flickering windows and shooting stars.",
+      "thumbnail": "assets/previews/cloudspire.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "sky city · twilight",
+        "text": "Spires of light above a rolling sea of cloud."
+      }
     },
     {
       "slug": "long-path",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Long Path",
+      "description": "An ink-wash traveller crosses a stone arch over a misty gorge, with drifting mist, ink motes and crows.",
+      "thumbnail": "assets/previews/long-path.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "ink · mist",
+        "text": "Every bridge is a decision, and the mist is in no hurry."
+      }
     },
     {
       "slug": "ember-ridge",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Ember Ridge",
+      "description": "A fire watchtower against a huge red sun over crimson hills, with silver grass and rising embers.",
+      "thumbnail": "assets/previews/ember-ridge.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "poster · autumn",
+        "text": "Hold the last light from the top of the watchtower."
+      }
     },
     {
       "slug": "snowline",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Snowline",
+      "description": "A snowy rural station at night, with falling snow that parts around the cursor and flickering platform lamps.",
+      "thumbnail": "assets/previews/snowline.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "winter · night",
+        "text": "Fresh snow, a humming lamp and the last train running late."
+      },
+      "home": {
+        "alt": "Snowline — snowy station at night",
+        "title": "Snowline",
+        "text": "Snow falls on a lamplit country platform at night."
+      }
     },
     {
       "slug": "cascade",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Cascade",
+      "description": "A red scooter beside a moonlit jungle waterfall, with streaming falls, a rippling pool and fireflies.",
+      "thumbnail": "assets/previews/cascade.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "waterfall · moonlight",
+        "text": "Ride until the water sings, then stay for the fireflies."
+      }
     },
     {
       "slug": "stillwater",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Stillwater",
+      "description": "A wooden bench under a great tree overlooking a violet valley at dusk, with fireflies and shooting stars.",
+      "thumbnail": "assets/previews/stillwater.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "dusk · stillness",
+        "text": "Sit with the evening while the valley turns violet."
+      }
     },
     {
       "slug": "crimson-heights",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Crimson Heights",
+      "description": "A sandstone hill fort glows above a rolling sea of red cloud, with a breathing sunset and passing birds.",
+      "thumbnail": "assets/previews/crimson-heights.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "fort · sunset",
+        "text": "Sandstone walls burning gold above a sea of cloud."
+      }
     },
     {
       "slug": "last-departure",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Last Departure",
+      "description": "Gas lamps over a rainy canal and iron bridge, with drifting mill smoke, rain rings and flickering lamps.",
+      "thumbnail": "assets/previews/last-departure.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "gaslight · rain",
+        "text": "Gaslight on the water and one more crossing before dark."
+      }
     },
     {
       "slug": "between-strokes",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Between Strokes",
+      "description": "A rower rests on a dock against a red poster sky, the reflection rippling wherever the cursor touches.",
+      "thumbnail": "assets/previews/between-strokes.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "poster · rowing",
+        "text": "Rest. Then row. A bold red poster that breathes."
+      }
     },
     {
       "slug": "quiet-force",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Quiet Force",
+      "description": "An ink-brush swordswoman mid-strike in a sweep of red ink, with moving hair, robes and ink splatter.",
+      "thumbnail": "assets/previews/quiet-force.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "ink · martial arts",
+        "text": "Still mind, swift hand, and ink flying from the stroke."
+      }
     },
     {
       "slug": "thermal",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Thermal",
+      "description": "An eagle banks on warm air across a sunburst high above snowy ridges, with wind lines and drifting light.",
+      "thumbnail": "assets/previews/thermal.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "sky · flight",
+        "text": "Open your wings, stop flapping and let the air lift you."
+      }
     },
     {
       "slug": "threadwood",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Threadwood",
+      "description": "Roots and branches of light arch over a glowing stream, with spores that follow the cursor.",
+      "thumbnail": "assets/previews/threadwood.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "glow · grove",
+        "text": "Follow the light inside a bioluminescent grove."
+      }
     },
     {
       "slug": "cloud-pasture",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Cloud Pasture",
+      "description": "Poplars sway beside a stone viaduct on a golden summer hillside, with drifting clouds and butterflies.",
+      "thumbnail": "assets/previews/cloud-pasture.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "summer · valley",
+        "text": "Poplars, an old viaduct and a meadow humming in the heat."
+      }
     },
     {
       "slug": "lime-courtyard",
       "ref": "feat/living-heroes",
-      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit)."
+      "note": "Original hero authored on this branch on the shared living-hero kit (shared/hero-kit).",
+      "title": "Casa del Fico",
+      "description": "A fig tree over whitewashed steps and a green door, with leaf shadows moving across the sunlit wall.",
+      "thumbnail": "assets/previews/lime-courtyard.webp",
+      "type": "hero",
+      "tools": [
+        "React",
+        "WebGL",
+        "Living painting"
+      ],
+      "caption": {
+        "tags": "courtyard · morning",
+        "text": "Slow mornings in the shade of an old fig tree."
+      }
     },
     {
       "slug": "kharpocho",
       "ref": "kharpocho/immersive-360",
       "sha": "598693e5969f2089d9b2fd5921883e52f6b5557f",
-      "sourceDirectory": "kharpocho-explorer"
+      "sourceDirectory": "kharpocho-explorer",
+      "title": "Kharpocho Explorer",
+      "description": "Explore Kharpocho Fort and its mountain ridge with an interactive 3D viewer and free flight.",
+      "thumbnail": "projects/kharpocho/presentation/01-complete-mountain.png",
+      "type": "experience",
+      "tools": [
+        "Three.js",
+        "3D environment",
+        "Free flight"
+      ],
+      "caption": {
+        "tags": "3D · exploration",
+        "text": "Orbit the fort, follow the ridge, or take a free flight."
+      }
     },
     {
       "slug": "raah",
       "ref": "main",
       "sha": "0a54bb3f676da37afbe5c2d92597a7badb069469",
       "sourceDirectory": "projects/raah",
-      "showHomeLink": false
+      "showHomeLink": false,
+      "title": "RAAH — Spatial Fitting Room",
+      "description": "A single-screen Pakistani menswear hero with a spatial garment arc, model scan transitions and a glass sidebar.",
+      "thumbnail": "projects/raah/assets/preview.jpg",
+      "type": "template",
+      "tools": [
+        "HTML",
+        "CSS",
+        "Vanilla JavaScript"
+      ],
+      "caption": {
+        "tags": "menswear · fitting room",
+        "text": "A floating garment arc, model transitions, and a glass sidebar."
+      }
     },
     {
       "slug": "mehr",
       "ref": "main",
       "sha": "0a54bb3f676da37afbe5c2d92597a7badb069469",
       "sourceDirectory": "projects/mehr",
-      "showHomeLink": false
+      "showHomeLink": false,
+      "title": "MEHR — Runway",
+      "description": "A Pakistani fashion runway hero with six receding looks and a synchronized shoppable product sidebar.",
+      "thumbnail": "projects/mehr/preview.jpg",
+      "type": "template",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Generated imagery"
+      ],
+      "searchTerms": [
+        "Mahr",
+        "MAhr"
+      ],
+      "caption": {
+        "tags": "fashion · runway",
+        "text": "Six receding looks with a synchronized product sidebar."
+      },
+      "home": {
+        "alt": "MEHR — fashion runway",
+        "title": "MEHR",
+        "text": "Six receding looks with a synchronized product sidebar."
+      }
     },
     {
       "slug": "offcut",
       "ref": "main",
       "sha": "0fb8608",
       "sourceDirectory": "projects/offcut",
-      "showHomeLink": false
+      "showHomeLink": false,
+      "title": "Offcut",
+      "description": "A dark streetwear clothing-rail hero with ten CSS 3D edge-on garments, hover spreading, and a lifted detail view.",
+      "thumbnail": "assets/previews/offcut.webp",
+      "type": "hero",
+      "tools": [
+        "HTML",
+        "CSS 3D",
+        "Vanilla JavaScript"
+      ],
+      "caption": {
+        "tags": "streetwear · 3D rail",
+        "text": "Ten garments on a chrome rail that swing forward in CSS 3D."
+      }
     },
     {
       "slug": "try-the-look",
       "ref": "main",
       "sha": "ad9eb1a",
       "sourceDirectory": "projects/try-the-look",
-      "showHomeLink": false
+      "showHomeLink": false,
+      "title": "Try the Look — Runway",
+      "description": "An editorial runway showcase with synchronized shoppable look panels, zoomable hotspots, and a styling bag shortlist.",
+      "thumbnail": "assets/previews/try-the-look.webp",
+      "type": "template",
+      "tools": [
+        "HTML",
+        "CSS",
+        "Vanilla JavaScript"
+      ],
+      "caption": {
+        "tags": "runway · shoppable",
+        "text": "Synchronized look panels, zoomable hotspots, and a styling bag."
+      }
     },
     {
       "slug": "tarrow",
       "ref": "main",
       "sha": "769521e",
       "sourceDirectory": "projects/tarrow",
-      "showHomeLink": false
+      "showHomeLink": false,
+      "title": "TARROW — Work ’26",
+      "description": "A menswear canvas workwear lookbook with six depth-layered looks, synchronized piece panels, and bag interactions.",
+      "thumbnail": "assets/previews/tarrow.webp",
+      "type": "template",
+      "tools": [
+        "React",
+        "CSS",
+        "Interactive lookbook"
+      ],
+      "caption": {
+        "tags": "workwear · lookbook",
+        "text": "Six canvas workwear looks with depth transitions and piece panels."
+      }
     },
     {
       "slug": "butterly",
       "ref": "main",
       "sha": "261b655",
       "sourceDirectory": "projects/butterly",
-      "showHomeLink": false
+      "showHomeLink": false,
+      "title": "Butterly — 3D Cookie Tin",
+      "description": "An interactive 3D spinning butter-cookie tin showcase with live tin customization, turntable controls, and express ordering.",
+      "thumbnail": "assets/previews/butterly.webp",
+      "type": "experience",
+      "tools": [
+        "Three.js",
+        "React",
+        "3D product showcase"
+      ],
+      "caption": {
+        "tags": "3D · product tin",
+        "text": "A spinning 3D butter-cookie tin with live customization and turntable controls."
+      },
+      "home": {
+        "alt": "Butterly — 3D butter cookie tin showcase",
+        "title": "Butterly",
+        "text": "A spinning 3D cookie tin you can customize live."
+      }
     }
   ],
   "incorporatedBranches": [

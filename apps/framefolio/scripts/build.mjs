@@ -1,3 +1,4 @@
+import { writeCatalog } from '../../../scripts/catalog.mjs'
 import { build } from 'esbuild'
 import { spawnSync } from 'node:child_process'
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -13,15 +14,8 @@ if (path.dirname(output) !== root || path.basename(output) !== 'dist') throw new
 rmSync(output, { recursive: true, force: true })
 cpSync(path.join(root, 'site'), output, { recursive: true })
 
-// Keep direct project links usable if gallery scripts are unavailable.
-const templatesPath = path.join(output, 'templates.html')
-const catalog = JSON.parse(readFileSync(path.join(output, 'collection.json'), 'utf8'))
-const links = catalog.projects.filter(item => !item.concept).map(({ slug, title }) => {
-  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid gallery slug')
-  const label = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-  return '<li><a href="projects/' + slug + '/">' + label + '</a></li>'
-})
-writeFileSync(templatesPath, readFileSync(templatesPath, 'utf8').replace('<!-- project links -->', links.join('\n')))
+const manifest = JSON.parse(readFileSync(path.join(root, '../../projects/manifest.json'), 'utf8'))
+writeCatalog(output, manifest)
 
 await build({
   absWorkingDir: root,
@@ -50,9 +44,15 @@ if (result.status !== 0) process.exit(result.status || 1)
 const originalHost = 'framefolio-atelier-1106.waqaruwaqar778.chatgpt.site'
 const indexPath = path.join(output, 'index.html')
 writeFileSync(indexPath, readFileSync(indexPath, 'utf8').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>|<meta\b[^>]*property=["']og:image["'][^>]*>/gi, tag => tag.includes(originalHost) ? '' : tag))
-const robotsPath = path.join(output, 'robots.txt')
-writeFileSync(robotsPath, readFileSync(robotsPath, 'utf8').split('\n').filter(line => !line.includes(originalHost)).join('\n'))
-const sitemapPath = path.join(output, 'sitemap.xml')
-writeFileSync(sitemapPath, readFileSync(sitemapPath, 'utf8').replace(/\s*<url>\s*<loc>https:\/\/framefolio-atelier-1106\.waqaruwaqar778\.chatgpt\.site[^<]*<\/loc>\s*<\/url>/g, ''))
+const origin = base === '/Fidgetry/' ? 'https://waqar-743.github.io' : 'https://slow-play-xi.vercel.app'
+const publicURL = new URL(base, origin)
+const routes = ['', 'templates.html', ...manifest.projects.map(({ slug }) => 'projects/' + slug + '/')]
+const entries = routes.map(route => '  <url><loc>' + new URL(route, publicURL).href + '</loc></url>')
+writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + publicURL + 'sitemap.xml\n')
+writeFileSync(path.join(output, 'sitemap.xml'), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...entries, '</urlset>', '',
+].join('\n'))
 
 console.log('Built the Fidgetry homepage, interactive project collection, footer, and sample previews.')

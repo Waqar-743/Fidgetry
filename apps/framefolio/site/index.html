@@ -18,7 +18,7 @@
 
   <header class="pixel-header"><div class="pixel-header-inner pixel-wrap">
     <a class="pixel-brand" href="./" aria-label="Fidgetry home"><img src="assets/pixel/fidgetry-mark.svg" alt="" width="34" height="34"><span>fidgetry<span class="logo-caret" aria-hidden="true"></span></span></a>
-    <nav class="pixel-nav" aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="#collection">Featured</a><a href="templates.html">Templates <span class="pixel-count">32</span></a><a href="#playground">Playground</a></nav>
+    <nav class="pixel-nav" aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="#collection">Featured</a><a href="templates.html">Templates <span class="pixel-count">{{total}}</span></a><a href="#playground">Playground</a></nav>
     <div class="pixel-header-actions"><button class="theme-switch" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="icon-moon" aria-hidden="true"><use href="assets/pixel/icons.svg#moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="assets/pixel/icons.svg#sun"/></svg></button><a class="pixel-button pixel-button-ink pixel-button-small" href="https://github.com/Waqar-743/Fidgetry" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#github"/></svg> GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
   </div></header>
 
@@ -33,12 +33,12 @@
           <h1 id="hero-title"><span class="fx-split"><span style="--i:0">Websites with a</span></span> <span class="fx-split"><span style="--i:1">little more <em>life.</em></span></span></h1>
           <p class="hero-lead">Colourful interfaces, small interactions and web experiments with a personality of their own. Every one of them is meant to be poked.</p>
           <div class="pixel-hero-actions">
-            <a class="pixel-button pixel-button-lime" href="templates.html" data-magnetic><svg aria-hidden="true"><use href="assets/pixel/icons.svg#grid"/></svg> Browse all 32 templates <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a>
+            <a class="pixel-button pixel-button-lime" href="templates.html" data-magnetic><svg aria-hidden="true"><use href="assets/pixel/icons.svg#grid"/></svg> Browse all {{total}} templates <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a>
             <a class="pixel-button pixel-button-ghost" href="#collection">See featured work</a>
           </div>
           <dl class="hero-stats">
-            <div><dt>Live templates</dt><dd data-count="32">32</dd></div>
-            <div><dt>Categories</dt><dd data-count="3">3</dd></div>
+            <div><dt>Live templates</dt><dd data-count="{{total}}">{{total}}</dd></div>
+            <div><dt>Categories</dt><dd data-count="{{categories}}">{{categories}}</dd></div>
             <div><dt>Boring pages</dt><dd>0</dd></div>
           </dl>
         </div>
@@ -73,22 +73,17 @@
     <section id="collection" class="fx-collection" aria-labelledby="collection-title">
       <div class="pixel-wrap">
         <div class="section-head">
-          <div><span class="pixel-eyebrow"><i class="square-status"></i> Featured / 06</span><h2 id="collection-title">Six worlds <em>to explore.</em></h2></div>
+          <div><span class="pixel-eyebrow"><i class="square-status"></i> Featured / {{featured}}</span><h2 id="collection-title">Worlds <em>to explore.</em></h2></div>
           <nav class="collection-filters" aria-label="Browse by category">
-            <a href="templates.html?category=hero-sections">Heroes <span>25</span></a>
-            <a href="templates.html?category=templates">Templates <span>05</span></a>
-            <a href="templates.html?category=3d-experiences">3D <span>02</span></a>
+            <a href="templates.html?category=hero-sections">Heroes <span>{{hero}}</span></a>
+            <a href="templates.html?category=templates">Templates <span>{{template}}</span></a>
+            <a href="templates.html?category=3d-experiences">3D <span>{{experience}}</span></a>
           </nav>
         </div>
         <div class="fx-track" data-stagger>
-          <a class="fx-card" data-kind="hero" href="projects/pine-tide/"><div class="fx-card-media"><img src="assets/previews/pine-tide.webp" sizes="auto, (max-width: 700px) 95vw, 33vw" srcset="assets/previews/pine-tide-480.webp 480w, assets/previews/pine-tide-768.webp 768w, assets/previews/pine-tide.webp 1440w" alt="Pine Tide — teahouse on a sea cliff" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Hero</span><span class="fx-card-num">01</span></div><div class="fx-card-body"><div><h3>Pine Tide</h3><p>A cliffside teahouse over a rippling woodblock sea.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
-          <a class="fx-card" data-kind="template" href="projects/aki/"><div class="fx-card-media"><img src="assets/previews/aki.webp" sizes="auto, (max-width: 700px) 95vw, 33vw" srcset="assets/previews/aki-480.webp 480w, assets/previews/aki-768.webp 768w, assets/previews/aki.webp 1440w" alt="AKI — living autumn landscape" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Template</span><span class="fx-card-num">02</span></div><div class="fx-card-body"><div><h3>AKI</h3><p>A living autumn landscape with daylight, dusk and wind.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
-          <a class="fx-card" data-kind="3d" href="projects/butterly/"><div class="fx-card-media"><img src="assets/previews/butterly.webp" sizes="auto, (max-width: 700px) 95vw, 33vw" srcset="assets/previews/butterly-480.webp 480w, assets/previews/butterly-768.webp 768w, assets/previews/butterly.webp 1440w" alt="Butterly — 3D butter cookie tin showcase" loading="lazy" width="1440" height="900"><span class="fx-card-tag">3D</span><span class="fx-card-num">03</span></div><div class="fx-card-body"><div><h3>Butterly</h3><p>A spinning 3D cookie tin you can customize live.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
-          <a class="fx-card" data-kind="hero" href="projects/grotto/"><div class="fx-card-media"><img src="assets/previews/grotto.webp" sizes="auto, (max-width: 700px) 95vw, 33vw" srcset="assets/previews/grotto-480.webp 480w, assets/previews/grotto-768.webp 768w, assets/previews/grotto.webp 1440w" alt="Grotto — flowing water hero" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Hero</span><span class="fx-card-num">04</span></div><div class="fx-card-body"><div><h3>Grotto</h3><p>A secluded cave with flowing water and ambient sound.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
-          <a class="fx-card" data-kind="template" href="projects/mehr/"><div class="fx-card-media"><img src="assets/previews/mehr.webp" sizes="auto, (max-width: 700px) 95vw, 33vw" srcset="assets/previews/mehr-480.webp 480w, assets/previews/mehr-768.webp 768w, assets/previews/mehr.webp 1440w" alt="MEHR — fashion runway" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Template</span><span class="fx-card-num">05</span></div><div class="fx-card-body"><div><h3>MEHR</h3><p>Six receding looks with a synchronized product sidebar.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
-          <a class="fx-card" data-kind="hero" href="projects/snowline/"><div class="fx-card-media"><img src="assets/previews/snowline.webp" sizes="auto, (max-width: 700px) 95vw, 33vw" srcset="assets/previews/snowline-480.webp 480w, assets/previews/snowline-768.webp 768w, assets/previews/snowline.webp 1440w" alt="Snowline — snowy station at night" loading="lazy" width="1440" height="900"><span class="fx-card-tag">Hero</span><span class="fx-card-num">06</span></div><div class="fx-card-body"><div><h3>Snowline</h3><p>Snow falls on a lamplit country platform at night.</p></div><span class="fx-card-go" aria-hidden="true"><svg><use href="assets/pixel/icons.svg#arrow"/></svg></span></div></a>
+          <!-- featured cards -->
         </div>
-        <div class="browse-all"><a class="pixel-button pixel-button-lime" href="templates.html">Browse all 32 templates <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a></div>
+        <div class="browse-all"><a class="pixel-button pixel-button-lime" href="templates.html">Browse all {{total}} templates <svg aria-hidden="true"><use href="assets/pixel/icons.svg#arrow"/></svg></a></div>
       </div>
     </section>
 

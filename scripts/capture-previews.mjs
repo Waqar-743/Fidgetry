@@ -1,6 +1,6 @@
 import { chromium } from '@playwright/test'
 import sharp from 'sharp'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -16,9 +16,10 @@ async function writeVariants(slug) {
 }
 const origin = process.env.PREVIEW_ORIGIN || process.env.QA_ORIGIN || 'http://127.0.0.1:4173'
 const captureWebGL = process.env.CAPTURE_WEBGL === '1'
+const { projects } = JSON.parse(await readFile(path.join(root, 'projects/manifest.json'), 'utf8'))
 const captureSlugs = process.env.PREVIEW_SLUGS
   ? process.env.PREVIEW_SLUGS.split(',').map(slug => slug.trim()).filter(Boolean)
-  : ['aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly', ...(captureWebGL ? ['kharpocho'] : [])]
+  : projects.map(project => project.slug).filter(slug => captureWebGL || slug !== 'kharpocho')
 if (captureSlugs.some(slug => !/^[a-z0-9-]+$/.test(slug))) throw new Error('Invalid preview slug')
 await mkdir(output, { recursive: true })
 const browser = await chromium.launch({
