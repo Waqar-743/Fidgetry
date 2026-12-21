@@ -1,3 +1,4 @@
+import { writeCatalog } from '../../../scripts/catalog.mjs'
 import { build } from 'esbuild'
 import { spawnSync } from 'node:child_process'
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -13,15 +14,8 @@ if (path.dirname(output) !== root || path.basename(output) !== 'dist') throw new
 rmSync(output, { recursive: true, force: true })
 cpSync(path.join(root, 'site'), output, { recursive: true })
 
-// Keep direct project links usable if gallery scripts are unavailable.
-const templatesPath = path.join(output, 'templates.html')
-const catalog = JSON.parse(readFileSync(path.join(output, 'collection.json'), 'utf8'))
-const links = catalog.projects.filter(item => !item.concept).map(({ slug, title }) => {
-  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid gallery slug')
-  const label = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-  return '<li><a href="projects/' + slug + '/">' + label + '</a></li>'
-})
-writeFileSync(templatesPath, readFileSync(templatesPath, 'utf8').replace('<!-- project links -->', links.join('\n')))
+const manifest = JSON.parse(readFileSync(path.join(root, '../../projects/manifest.json'), 'utf8'))
+writeCatalog(output, manifest)
 
 await build({
   absWorkingDir: root,

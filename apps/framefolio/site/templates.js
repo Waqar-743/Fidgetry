@@ -15,40 +15,6 @@
   const categories = categoryDefinitions.map(item => item.name);
   const categorySlugs = categoryDefinitions.map(item => item.slug);
   const labels = categoryDefinitions.map(item => item.label);
-  const captions = {
-    aki: { tags: 'landscape · canvas', text: 'Autumn light, drifting leaves, and a quiet moment.' },
-    grotto: { tags: 'water · interactive', text: 'A secluded cave with flowing water and ambient sound.' },
-    skardu: { tags: 'mountains · atmosphere', text: 'Rose-tinted peaks, layered scenery, and changing light.' },
-    arcade: { tags: 'pixel · motion', text: 'Forest-green pixels and a living, animated backdrop.' },
-    'harvest-rail': { tags: 'railway · countryside', text: 'Watch the afternoon local cross a sea of gold.' },
-    'cedar-gate': { tags: 'forest · stillness', text: 'Follow the light through an ancient cedar grove.' },
-    'driftpass': { tags: 'adventure · alpine', text: 'Find the ridge where the road runs out.' },
-    'goldrift': { tags: 'sunrise · wind', text: 'Stand above the clouds as the horizon catches fire.' },
-    'windward': { tags: 'coast · breeze', text: 'Wide air, salt light, and nothing else on the schedule.' },
-    'cinnabar': { tags: 'dusk · river', text: 'A silver river threads the red basin as dusk settles.' },
-    'pine-tide': { tags: 'coast · woodblock', text: 'Green tea, salt wind and a coral sun that takes its time.' },
-    'cloudspire': { tags: 'sky city · twilight', text: 'Spires of light above a rolling sea of cloud.' },
-    'long-path': { tags: 'ink · mist', text: 'Every bridge is a decision, and the mist is in no hurry.' },
-    'ember-ridge': { tags: 'poster · autumn', text: 'Hold the last light from the top of the watchtower.' },
-    'snowline': { tags: 'winter · night', text: 'Fresh snow, a humming lamp and the last train running late.' },
-    'cascade': { tags: 'waterfall · moonlight', text: 'Ride until the water sings, then stay for the fireflies.' },
-    'stillwater': { tags: 'dusk · stillness', text: 'Sit with the evening while the valley turns violet.' },
-    'crimson-heights': { tags: 'fort · sunset', text: 'Sandstone walls burning gold above a sea of cloud.' },
-    'last-departure': { tags: 'gaslight · rain', text: 'Gaslight on the water and one more crossing before dark.' },
-    'between-strokes': { tags: 'poster · rowing', text: 'Rest. Then row. A bold red poster that breathes.' },
-    'quiet-force': { tags: 'ink · martial arts', text: 'Still mind, swift hand, and ink flying from the stroke.' },
-    'thermal': { tags: 'sky · flight', text: 'Open your wings, stop flapping and let the air lift you.' },
-    'threadwood': { tags: 'glow · grove', text: 'Follow the light inside a bioluminescent grove.' },
-    'cloud-pasture': { tags: 'summer · valley', text: 'Poplars, an old viaduct and a meadow humming in the heat.' },
-    'lime-courtyard': { tags: 'courtyard · morning', text: 'Slow mornings in the shade of an old fig tree.' },
-    kharpocho: { tags: '3D · exploration', text: 'Orbit the fort, follow the ridge, or take a free flight.' },
-    raah: { tags: 'menswear · fitting room', text: 'A floating garment arc, model transitions, and a glass sidebar.' },
-    mehr: { tags: 'fashion · runway', text: 'Six receding looks with a synchronized product sidebar.' },
-    offcut: { tags: 'streetwear · 3D rail', text: 'Ten garments on a chrome rail that swing forward in CSS 3D.' },
-    'try-the-look': { tags: 'runway · shoppable', text: 'Synchronized look panels, zoomable hotspots, and a styling bag.' },
-    tarrow: { tags: 'workwear · lookbook', text: 'Six canvas workwear looks with depth transitions and piece panels.' },
-    butterly: { tags: '3D · product tin', text: 'A spinning 3D butter-cookie tin with live customization and turntable controls.' }
-  };
   const kindOf = name => ({'Hero Sections':'hero','Templates':'template','3D Experiences':'3d','Websites':'web'}[name] || 'other');
   const header = document.querySelector('.pixel-header');
   window.addEventListener('scroll', () => header?.classList.toggle('is-scrolled', scrollY > 15), { passive: true });
@@ -94,7 +60,7 @@
     .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const index = new Map(projects.map(project => {
     const names = [project.slug, project.title, ...(project.searchTerms || [])].map(normalize);
-    const caption = captions[project.slug];
+    const caption = project.caption;
     const labels = categoryDefinitions.find(item => item.name === project.category);
     const text = normalize([...names, project.category, labels?.label, project.description,
       caption.tags, caption.text, ...project.tools].join(' '));
@@ -120,7 +86,7 @@
     const ordered = results.map(project => {
       if (cards.has(project.slug)) return cards.get(project.slug);
       const article = document.createElement('article');
-      const caption = captions[project.slug];
+      const caption = project.caption;
       article.className = 'project-card'; article.id = project.slug; article.dataset.projectSlug = project.slug; article.dataset.testid = 'project-card';
       article.innerHTML = `<div class="live-preview" data-live-preview="${escape(project.destinationUrl)}" data-preview-title="${escape(project.title)}" data-preview-image="assets/previews/${escape(project.slug)}.webp" data-manual-only="${project.type === 'experience'}" data-scene="${project.tools.includes('Living painting')}" data-preview-width="1440" data-preview-height="900" data-preview-open="false"></div><div class="template-caption"><h2>${escape(project.title)}</h2><span class="template-kind" data-kind="${escape(kindOf(project.category))}">${escape(({hero:'Hero',template:'Template','3d':'3D',web:'Website'})[kindOf(project.category)] || project.category)}</span></div><p class="template-tags">${escape(caption.tags)}</p><div class="template-detail"><p>${escape(caption.text)}</p><div class="template-actions"><a class="template-open-link" href="${escape(project.destinationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">Open ↗</a><button type="button" data-copy-project="${escape(project.slug)}" aria-label="Copy ${escape(project.title)} project link">Copy link</button></div></div>`;
       cards.set(project.slug, article);
