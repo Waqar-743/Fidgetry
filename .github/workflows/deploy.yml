@@ -11,7 +11,43 @@ concurrency:
   group: fidgetry-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - base: /
+            target: root
+          - base: /Fidgetry/
+            target: pages
+    env:
+      SITE_BASE: ${{ matrix.base }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+        if: matrix.target == 'root'
+      - run: npm run typecheck --workspace @framefolio/home
+        if: matrix.target == 'root'
+      - run: npm test
+        if: matrix.target == 'root'
+      - run: npm run build
+      - run: npm run check:output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.target }}
+          path: dist
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
   verify:
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -34,14 +70,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run lint
-        if: matrix.suite == 'framefolio'
-      - run: npm run typecheck --workspace @framefolio/home
-        if: matrix.suite == 'framefolio'
-      - run: npm test
-        if: matrix.suite == 'framefolio'
-      - run: npm run build
+      - run: npm ci --workspaces=false --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-${{ matrix.suite == 'routes' && 'pages' || 'root' }}
+          path: dist
       - name: Cache Playwright browsers
         uses: actions/cache@v4
         with:
