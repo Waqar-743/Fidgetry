@@ -35,4 +35,32 @@ export function writeCatalog(output, manifest) {
     '<li><a href="' + destinationUrl + '">' + escape(title) + '</a></li>')
   const templates = path.join(output, 'templates.html')
   writeFileSync(templates, readFileSync(templates, 'utf8').replace('<!-- project links -->', () => links.join('\n')))
+  const counts = Object.fromEntries(Object.keys(categories).map(type =>
+    [type, catalog.projects.filter(project => project.type === type).length]))
+  const featured = manifest.homepage.featured
+  if (new Set(featured).size !== featured.length) throw new Error('Duplicate featured project')
+  const twoDigits = n => String(n).padStart(2, '0')
+  const template = readFileSync(new URL('../apps/framefolio/scripts/card.html', import.meta.url), 'utf8').trim()
+  const cards = featured.map((slug, i) => {
+    const project = manifest.projects.find(item => item.slug === slug)
+    if (!project?.home) throw new Error('Missing homepage data for ' + slug)
+    const values = {
+      ...project.home, slug, number: twoDigits(i + 1), kind: project.type === 'experience' ? '3d' : project.type,
+      label: { hero: 'Hero', template: 'Template', experience: '3D' }[project.type],
+    }
+    return template.replace(/{{(\w+)}}/g, (_, key) => escape(values[key]))
+  })
+  const values = {
+    total: catalog.projects.length, categories: Object.values(counts).filter(Boolean).length,
+    featured: twoDigits(featured.length), hero: twoDigits(counts.hero),
+    template: twoDigits(counts.template), experience: twoDigits(counts.experience),
+  }
+  for (const file of ['index.html', 'templates.html']) {
+    const target = path.join(output, file)
+    const html = readFileSync(target, 'utf8').replace(/{{(\w+)}}/g, (_, key) => {
+      if (!Object.hasOwn(values, key)) throw new Error('Unknown catalog token ' + key)
+      return values[key]
+    })
+    writeFileSync(target, html.replace('<!-- featured cards -->', () => cards.join('\n          ')))
+  }
 }

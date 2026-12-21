@@ -4,7 +4,15 @@
     "path": "apps/framefolio",
     "ref": "framefolio",
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
-    "note": "Fidgetry is the primary website, evolved from the original Framefolio homepage."
+    "note": "Fidgetry is the primary website, evolved from the original Framefolio homepage.",
+    "featured": [
+      "pine-tide",
+      "aki",
+      "butterly",
+      "grotto",
+      "mehr",
+      "snowline"
+    ]
   },
   "projects": [
     {
@@ -23,6 +31,11 @@
       "caption": {
         "tags": "landscape · canvas",
         "text": "Autumn light, drifting leaves, and a quiet moment."
+      },
+      "home": {
+        "alt": "AKI — living autumn landscape",
+        "title": "AKI",
+        "text": "A living autumn landscape with daylight, dusk and wind."
       }
     },
     {
@@ -40,6 +53,11 @@
       ],
       "caption": {
         "tags": "water · interactive",
+        "text": "A secluded cave with flowing water and ambient sound."
+      },
+      "home": {
+        "alt": "Grotto — flowing water hero",
+        "title": "Grotto",
         "text": "A secluded cave with flowing water and ambient sound."
       }
     },
@@ -204,6 +222,11 @@
       "caption": {
         "tags": "coast · woodblock",
         "text": "Green tea, salt wind and a coral sun that takes its time."
+      },
+      "home": {
+        "alt": "Pine Tide — teahouse on a sea cliff",
+        "title": "Pine Tide",
+        "text": "A cliffside teahouse over a rippling woodblock sea."
       }
     },
     {
@@ -276,6 +299,11 @@
       "caption": {
         "tags": "winter · night",
         "text": "Fresh snow, a humming lamp and the last train running late."
+      },
+      "home": {
+        "alt": "Snowline — snowy station at night",
+        "title": "Snowline",
+        "text": "Snow falls on a lamplit country platform at night."
       }
     },
     {
@@ -520,6 +548,11 @@
       "caption": {
         "tags": "fashion · runway",
         "text": "Six receding looks with a synchronized product sidebar."
+      },
+      "home": {
+        "alt": "MEHR — fashion runway",
+        "title": "MEHR",
+        "text": "Six receding looks with a synchronized product sidebar."
       }
     },
     {
@@ -600,6 +633,11 @@
       "caption": {
         "tags": "3D · product tin",
         "text": "A spinning 3D butter-cookie tin with live customization and turntable controls."
+      },
+      "home": {
+        "alt": "Butterly — 3D butter cookie tin showcase",
+        "title": "Butterly",
+        "text": "A spinning 3D cookie tin you can customize live."
       }
     }
   ],

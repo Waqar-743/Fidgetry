@@ -16,7 +16,7 @@
   <header class="pixel-header">
     <div class="pixel-wrap pixel-header-inner">
       <a class="pixel-brand" href="./" aria-label="Fidgetry home"><img src="assets/pixel/fidgetry-mark.svg" width="34" height="34" alt=""><span>fidgetry<span class="logo-caret" aria-hidden="true"></span></span></a>
-      <nav class="pixel-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./#collection">Featured</a><a href="templates.html" aria-current="page">Templates <span class="pixel-count">32</span></a><a href="./#playground">Playground</a></nav>
+      <nav class="pixel-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./#collection">Featured</a><a href="templates.html" aria-current="page">Templates <span class="pixel-count">{{total}}</span></a><a href="./#playground">Playground</a></nav>
       <div class="pixel-header-actions"><button class="theme-switch" data-theme-toggle type="button" aria-label="Switch to dark mode"><svg class="icon-moon" aria-hidden="true"><use href="assets/pixel/icons.svg#moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="assets/pixel/icons.svg#sun"/></svg></button><a class="pixel-button pixel-button-ink pixel-button-small" href="https://github.com/Waqar-743/Fidgetry" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/pixel/icons.svg#github"/></svg> GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
     </div>
   </header>
@@ -33,7 +33,7 @@
       <label class="template-search" for="search"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h7v1h2v2h1v6h-2v1l4 4h-3l-3-3H3v-1H1V3h2zm1 2v1H3v5h1v1h5V9h1V4H9V3z"/></svg><input id="search" type="search" placeholder="Find a template…" autocomplete="off"><span class="sr-only">Search templates</span><kbd>/</kbd></label>
       <div id="filters" class="template-filters" role="group" aria-label="Filter templates"></div>
     </div>
-    <div class="template-results"><span id="result-count" role="status" aria-live="polite">32 templates</span><button id="reset-filters" type="button" hidden>Clear filters ↺</button></div>
+    <div class="template-results"><span id="result-count" role="status" aria-live="polite">{{total}} templates</span><button id="reset-filters" type="button" hidden>Clear filters ↺</button></div>
     <section class="catalog-fallback" aria-label="Project directory">
       <h2>Project directory</h2>
       <p>Open a project directly or <a href="templates.html">reload the interactive gallery</a>.</p>
