@@ -26,7 +26,8 @@ assert.ok(read('dist/robots.txt').includes('Sitemap: ' + host + base + 'sitemap.
 for (const { slug, destinationUrl, thumbnail } of projects) {
   assert.equal(destinationUrl, 'projects/' + slug + '/')
   assert.ok(gallery.includes('href="' + destinationUrl + '"'), 'Missing fallback link for ' + slug)
-  for (const asset of [destinationUrl + 'index.html', thumbnail]) {
+  const posters = ['', '-480', '-768'].map(suffix => 'assets/previews/' + slug + suffix + '.webp')
+  for (const asset of [destinationUrl + 'index.html', thumbnail, ...posters]) {
     assert.ok(existsSync(path.join(root, 'dist', asset)), 'Missing output ' + asset)
   }
 }

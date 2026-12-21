@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -16,10 +16,6 @@ export function catalogFrom(manifest) {
         (searchTerms !== undefined && (!Array.isArray(searchTerms) || !searchTerms.every(term => typeof term === 'string')))) throw new Error('Incomplete gallery entry: ' + slug)
     const pkg = JSON.parse(readFileSync(path.join(root, 'projects', slug, 'package.json'), 'utf8'))
     if (pkg.name !== '@framefolio/' + slug || !pkg.scripts?.build) throw new Error('Invalid workspace: ' + slug)
-    for (const suffix of ['', '-480', '-768']) {
-      const poster = slug + suffix + '.webp'
-      if (!existsSync(path.join(root, 'apps/framefolio/site/assets/previews', poster))) throw new Error('Missing poster: ' + poster)
-    }
     return {
       slug, title, category: categories[type], description, thumbnail, type, tools,
       featured: true, concept: false, destinationUrl: 'projects/' + slug + '/', searchTerms, caption,
