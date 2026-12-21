@@ -27,7 +27,7 @@
   categories.forEach((name, index) => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'template-filter'; button.dataset.category = name;
-    button.setAttribute('aria-label', `Show ${name}`); button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', 'false');
     const count = name === 'All work' ? projects.length : projects.filter(project => project.category === name).length;
     button.innerHTML = `${labels[index]}<span>${String(count).padStart(2, '0')}</span>`;
     document.querySelector('#filters').append(button);
@@ -88,7 +88,7 @@
       const article = document.createElement('article');
       const caption = project.caption;
       article.className = 'project-card'; article.id = project.slug; article.dataset.projectSlug = project.slug; article.dataset.testid = 'project-card';
-      article.innerHTML = `<div class="live-preview" data-live-preview="${escape(project.destinationUrl)}" data-preview-title="${escape(project.title)}" data-preview-image="assets/previews/${escape(project.slug)}.webp" data-manual-only="${project.type === 'experience'}" data-scene="${project.tools.includes('Living painting')}" data-preview-width="1440" data-preview-height="900" data-preview-open="false"></div><div class="template-caption"><h2>${escape(project.title)}</h2><span class="template-kind" data-kind="${escape(kindOf(project.category))}">${escape(({hero:'Hero',template:'Template','3d':'3D',web:'Website'})[kindOf(project.category)] || project.category)}</span></div><p class="template-tags">${escape(caption.tags)}</p><div class="template-detail"><p>${escape(caption.text)}</p><div class="template-actions"><a class="template-open-link" href="${escape(project.destinationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">Open ↗</a><button type="button" data-copy-project="${escape(project.slug)}" aria-label="Copy ${escape(project.title)} project link">Copy link</button></div></div>`;
+      article.innerHTML = `<div class="live-preview" data-live-preview="${escape(project.destinationUrl)}" data-preview-title="${escape(project.title)}" data-preview-image="assets/previews/${escape(project.slug)}.webp" data-manual-only="${project.type === 'experience'}" data-scene="${project.tools.includes('Living painting')}" data-preview-width="1440" data-preview-height="900" data-preview-open="false"></div><div class="template-caption"><h2>${escape(project.title)}</h2><span class="template-kind" data-kind="${escape(kindOf(project.category))}">${escape(({hero:'Hero',template:'Template','3d':'3D',web:'Website'})[kindOf(project.category)] || project.category)}</span></div><p class="template-tags">${escape(caption.tags)}</p><div class="template-detail"><p>${escape(caption.text)}</p><div class="template-actions"><a class="template-open-link" href="${escape(project.destinationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.title)} in a new tab">Open ↗</a><button type="button" data-copy-project="${escape(project.slug)}" aria-label="Copy link to ${escape(project.title)}">Copy link</button></div></div>`;
       cards.set(project.slug, article);
       return article;
     });

@@ -14,5 +14,8 @@
     "test": "npm run test:physics --workspace @framefolio/arcade && node --test projects/arcade/tests/rps.test.mjs && npm run check:viewer --workspace @framefolio/kharpocho",
     "test:e2e": "playwright test"
   },
-  "devDependencies": { "@playwright/test": "^1.64.1" }
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "axe-core": "^4.14.1"
+  }
 }

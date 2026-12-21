@@ -257,7 +257,8 @@
       const posterURL = root.dataset.previewImage;
       if (posterURL.startsWith('assets/previews/')) {
         const stem = posterURL.slice(0, -5);
-        image.sizes = 'auto, (max-width: 700px) 95vw, 50vw';
+        // Detached search results have no layout width. Keep their poster selection stable.
+        image.sizes = '(max-width: 700px) 95vw, calc(50vw - 40px)';
         image.srcset = stem + '-480.webp 480w, ' + stem + '-768.webp 768w, ' + posterURL + ' 1440w';
       }
       image.src = posterURL;
