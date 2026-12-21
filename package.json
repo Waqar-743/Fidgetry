@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "npm run build && node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
+    "check:output": "node scripts/check-output.mjs",
     "preview": "node scripts/serve.mjs",
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test:physics --workspace @framefolio/arcade && node --test projects/arcade/tests/rps.test.mjs && npm run check:viewer --workspace @framefolio/kharpocho",

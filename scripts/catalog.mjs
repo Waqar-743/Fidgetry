@@ -9,10 +9,11 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').rep
 export function catalogFrom(manifest) {
   const seen = new Set()
   const projects = manifest.projects.map(({ slug, title, description, thumbnail, type, tools, searchTerms, caption }) => {
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || seen.has(slug)) throw new Error('Invalid or duplicate slug: ' + slug)
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || seen.has(slug)) throw new Error('Invalid or duplicate slug: ' + slug)
     seen.add(slug)
     if (!Object.hasOwn(categories, type) || ![title, description, thumbnail, caption?.text, caption?.tags].every(v => typeof v === 'string' && v.trim()) ||
-        !Array.isArray(tools) || !tools.length) throw new Error('Incomplete gallery entry: ' + slug)
+        !Array.isArray(tools) || !tools.length || !tools.every(value => typeof value === 'string') ||
+        (searchTerms !== undefined && (!Array.isArray(searchTerms) || !searchTerms.every(term => typeof term === 'string')))) throw new Error('Incomplete gallery entry: ' + slug)
     const pkg = JSON.parse(readFileSync(path.join(root, 'projects', slug, 'package.json'), 'utf8'))
     if (pkg.name !== '@framefolio/' + slug || !pkg.scripts?.build) throw new Error('Invalid workspace: ' + slug)
     for (const suffix of ['', '-480', '-768']) {
