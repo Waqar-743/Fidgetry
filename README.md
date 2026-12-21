@@ -1,140 +1,85 @@
 # Fidgetry
 
-> **Websites you can fidget with.**  
-> *Small pixels. Big personality. Living web experiments built by [Waqar Ahmed](https://github.com/Waqar-743).*
+**Websites you can fidget with** by [Waqar Ahmed](https://github.com/Waqar-743)
 
----
+[Meet Dot](https://slow-play-xi.vercel.app/) | [Browse the gallery](https://slow-play-xi.vercel.app/templates.html) | [Visit the GitHub Pages mirror](https://waqar-743.github.io/Fidgetry/)
 
-## The Story Behind Fidgetry
+[![A red train crosses golden fields below a snow-capped mountain](apps/framefolio/site/assets/previews/harvest-rail-768.webp)](https://slow-play-xi.vercel.app/projects/harvest-rail/)
 
-Too many corners of the web feel like glass display cases — pretty from a distance, lifeless the moment you try to touch them. **Fidgetry** started as a quiet rebellion against that.
+*Wait for the train in [Harvest Rail](https://slow-play-xi.vercel.app/projects/harvest-rail/). Watch the grain as it passes.*
 
-What began as a handful of late-night experiments — a pixel forest hero called *SlowPlay*, a breeze-swept autumn hillside, a turquoise focus cave, a 3D reconstruction of Kharpocho Fort above Skardu, and a portfolio shell originally called *Framefolio* — grew into something bigger than a portfolio. It became a workshop for **websites that answer back**: pages with wind you can dial up, garments you can swing on a chrome rail, a cookie tin you can spin and customize in 3D, and a tiny lime pixel robot named **Dot (`ID · FDG-001`)** who lives right on the homepage waiting to be poked, dragged, and launched into a burst of pixel confetti.
+## It started with a forest
 
-No fake mockups. No static screenshots pretending to be apps. Every single piece inside **Fidgetry** is real, running code — playable inline in the gallery or full-screen on its own standalone route.
+One of the first places in Fidgetry was a little pixel forest called [SlowPlay](https://slow-play-xi.vercel.app/projects/arcade/). You could change the atmosphere and watch the same trees take on a different mood. That small interaction became a question worth asking again. What would someone want to reach out and touch here?
 
----
+On the hillside in [AKI](https://slow-play-xi.vercel.app/projects/aki/), turn up the wind and follow the leaves. In [Grotto](https://slow-play-xi.vercel.app/projects/grotto/), put on headphones and mix the sounds of the cave. In [Butterly](https://slow-play-xi.vercel.app/projects/butterly/), give a butter-cookie tin a spin.
 
-## Inside the Playground & Gallery
+Those experiments grew into a collection of illustrated scenes, storefronts and 3D spaces. They share a front door. On the [homepage](https://slow-play-xi.vercel.app/), drag Dot across the playground, click to jump, then change the light.
 
-| Surface | What lives there | Source | Route |
-| --- | --- | --- | --- |
-| **Fidgetry Home** | Illustrated pixel homepage, interactive **Dot** playground, featured projects, and original SVG/GIF artwork | `apps/framefolio` | `/` |
-| **Live Template Gallery** | Complete desktop (`1440×900`) & mobile (`390×844`) live previews with zero cropping, search, sorting, and category filters | `apps/framefolio/site/templates.html` | `/templates.html` |
+## Take the long way around
 
-*(Legacy `/components.html` links automatically redirect to `/templates.html` with search queries, category filters, and anchors preserved.)*
+1. Open the [gallery](https://slow-play-xi.vercel.app/templates.html). Start with the posters. You can browse them without loading a series of interactive scenes.
+2. Press `/` and search for **Pine Tide**. Choose **Play** to watch the pines move above the sea. Switch between **Desktop** and **Mobile** to see how the composition changes.
+3. Clear the search, choose **Heroes**, then enlarge a scene. Use the arrow keys to move through the filtered collection. Press `Esc` to return to your card.
+4. For a different sense of scale, open [Kharpocho Fort](https://slow-play-xi.vercel.app/projects/kharpocho/) and fly along the ridge.
 
-### Selected Projects
+Only one gallery preview runs at a time. Embedded 3D previews start at low quality. The gallery respects reduced motion and lets you choose when to play.
 
-#### Living Landscapes & Atmospheric Heroes
-| # | Experience | Story & Craft | Source | Standalone URL |
-| --- | --- | --- | --- | --- |
-| `01` | **AKI** | A quiet Japanese autumn hillside with daylight/dusk lighting, drifting maple leaves, adjustable wind, and an immersive scenery view. | `projects/aki` | `/projects/aki/` |
-| `02` | **Grotto** | A secluded turquoise cenote with flowing WebGL water, ambient focus soundscapes, and a built-in Pomodoro timer. | `projects/grotto` | `/projects/grotto/` |
-| `03` | **Skardu** | Rose-tinted Karakoram peaks, swaying layered trees, falling petals, and interactive mountain atmosphere controls. | `projects/skardu` | `/projects/skardu/` |
-| `04` | **SlowPlay** | Where this repo began — a forest-green pixel hero with dappled light and quiet atmosphere controls. | `projects/arcade` | `/projects/arcade/` |
+## Run it locally
 
-#### Interactive Fashion, Editorial & Spatial Retail
-| # | Experience | Story & Craft | Source | Standalone URL |
-| --- | --- | --- | --- | --- |
-| `06` | **RAAH — Spatial Fitting Room** | Single-screen Pakistani menswear hero with a floating garment arc, model scan transitions, and a glass shopping dock. | `projects/raah` | `/projects/raah/` |
-| `07` | **MEHR — Runway** | Six receding Lahore summer runway looks paired with a synchronized, shoppable product rail. | `projects/mehr` | `/projects/mehr/` |
-| `08` | **Offcut** | Streetwear clothing-rail hero where ten garments swing forward in 3D space as you browse. | `projects/offcut` | `/projects/offcut/` |
-| `09` | **Try the Look — Runway** | Editorial runway featuring shoppable look panels, zoomable garment hotspots, and an interactive styling bag. | `projects/try-the-look` | `/projects/try-the-look/` |
-| `10` | **TARROW — Work ’26** | Canvas-driven menswear workwear lookbook with depth-layered editorial scenes. | `projects/tarrow` | `/projects/tarrow/` |
-
-#### 3D Interactive Worlds
-| # | Experience | Story & Craft | Source | Standalone URL |
-| --- | --- | --- | --- | --- |
-| `05` | **Kharpocho Explorer** | A 360° Three.js digital heritage reconstruction of Kharpocho Fort above Skardu with orbit mode, landmarks, and free flight. | `projects/kharpocho` | `/projects/kharpocho/` |
-| `11` | **Butterly — 3D Cookie Tin** | A playful, tactile 3D butter cookie tin you can spin, inspect, and customize live in the browser. | `projects/butterly` | `/projects/butterly/` |
-
----
-
-## Design & Engineering Principles
-
-- **The Whole Design, Uncropped:** Live previews in `/templates.html` scale the complete logical desktop (`1440×900`) or mobile (`390×844`) canvas proportionally inside each frame while remaining scrollable and genuinely interactive.
-- **Single-Scene Performance Budget:** At most one live iframe runs at a time; scrolling out of view or switching browser tabs unloads it cleanly, while **Stop** and **Restart** give instant manual control.
-- **Motion With Manners:** Every scroll reveal, parallax shift, ticker skew, and pixel particle runs on GPU-composited transforms — and respects `prefers-reduced-motion: reduce` by pausing motion and presenting authentic still previews with explicit Play controls.
-- **Original Pixel Craft:** Dot, the Fidgetry mark, icons, hero world, and looping GIF are all original assets generated from `scripts/create-pixel-assets.py`.
-
----
-
-## Run Locally
-
-Requires **Node.js 22.12+** (install dependencies once at the repository root):
+Use Node.js 22.12 or newer and npm from the repository root.
 
 ```sh
-git clone https://github.com/Waqar-743/Fidgetry.git
-cd Fidgetry
 npm ci
-npm run build
-npm run preview
+npm run dev
 ```
 
-Open **`http://127.0.0.1:4173/`** for the Fidgetry homepage and **`http://127.0.0.1:4173/templates.html`** for the full live gallery.
-
-> **How the build works:** `npm run build` compiles the primary Fidgetry site into `dist/`, then builds all registered projects into `dist/projects/<slug>/`. On machines with limited disk space, set `FRAMEFOLIO_BUILD_CACHE` to a temporary directory on another drive; final output still goes to `dist/`.
-
----
+Open [the homepage](http://127.0.0.1:4173/) or [the gallery](http://127.0.0.1:4173/templates.html). The dev command builds the static site and starts a preview server. Rebuild after editing. To serve an existing build, run `npm run preview`.
 
 ## Maintaining the collection
 
-Edit `projects/manifest.json` to change gallery copy, search terms, captions and project order. Use `homepage.featured` for the homepage order and give each selected project a `home` entry. The build generates the cards, counts, fallback directory, public catalog files and sitemap.
+The [project manifest](projects/manifest.json) sets the gallery order, search terms, captions and featured projects. The [homepage and gallery](apps/framefolio/site/) use that data at build time. Each [project](projects/) owns its source, assets and build command.
 
-For a new project, create its workspace under `projects/<slug>`, use the package name `@framefolio/<slug>` and add its manifest entry. Update the lockfile, build and start the preview server. Set `PREVIEW_SLUGS` to the new slug and run `node scripts/capture-previews.mjs` in another terminal. Commit the three WebP sizes, rebuild and run `npm run check:output` with the same SITE_BASE used for the build.
+1. Create `projects/<slug>` with package name `@framefolio/<slug>` and a build script. Register it in the manifest and update the lockfile with `npm install`.
+2. To feature it, add its slug to `homepage.featured` and supply the project's `home` fields. The [card template](apps/framefolio/scripts/card.html) controls the markup.
+3. Build and serve the site with `npm run dev`. In another terminal, install Chromium with `npx playwright install chromium`. Set `PREVIEW_SLUGS` to the slug and run `node scripts/capture-previews.mjs`.
+4. Commit the three WebP sizes under [previews](apps/framefolio/site/assets/previews/). Run `npm run build` and `npm run check:output` to validate the generated routes, posters and sitemap.
 
-## Verify & Test
+The build writes `collection.json`, `projects.js` and the static directory to the output. Make catalog edits in the manifest so they survive the next build. The [pixel artwork script](scripts/create-pixel-assets.py) is separate from preview capture.
+
+## Check a change
+
+Stop the preview server before testing a different build. Run these commands after installing dependencies.
 
 ```sh
 npm run lint
 npm run typecheck --workspace @framefolio/home
 npm test
+npm run build
+npm run check:output
 npx playwright install chromium
 npm run test:e2e
+npx playwright test -c playwright.heroes.config.mjs --grep "reduced motion"
 ```
 
-Playwright end-to-end suites verify:
-- Homepage & gallery separation, original SVG/GIF assets, Dot playground interactions, and collection filtering.
-- Search (including the `"Mahr"` alias for MEHR), category filters, sorting, keyboard shortcuts (`/` and `Escape`), and browser history (`Back`/`Forward`).
-- Complete desktop (`1440×900`) and mobile (`390×844`) preview geometry, live in-frame controls, single-scene lifecycle, reduced motion, theme persistence, and direct standalone routes for registered projects.
-- Dedicated regression suites for **AKI** and **Grotto**, plus physics/game unit tests for the archived arcade source and viewer checks for **Kharpocho**.
+The [accessibility checks](tests/accessibility.spec.mjs) scan the homepage and gallery at phone, tablet and desktop widths. The [transfer checks](tests/budgets.spec.mjs) use a fresh Chromium phone session. They measure completed first-party requests against budgets of 1 MB for the initial gallery and 3 MB for the lightweight fort preview. These lab checks complement hands-on testing with a keyboard, screen reader and physical devices.
 
-### Regenerating Pixel Artwork & Preview Stills
+## Publishing
 
-- **Pixel SVGs & Dot GIF:** `python scripts/create-pixel-assets.py` (requires Pillow).
-- **Project preview stills:** Build, run `npm run preview`, then run `node scripts/capture-previews.mjs` (supports `PREVIEW_ORIGIN`, `PREVIEW_OUTPUT`, and comma-separated `PREVIEW_SLUGS`).
+[Vercel](vercel.json) serves `dist/` at `/`. [GitHub Actions](.github/workflows/deploy.yml) builds both URL layouts, shares each build across browser jobs and publishes GitHub Pages from `main` after verification.
 
----
-
-## Hosting & Deployment
-
-### Vercel (Primary Root Deployment)
-Configured via repository-root `vercel.json` (`npm ci`, `npm run build`, output `dist/`). Leave `SITE_BASE` unset so the site serves cleanly at `/`.
-
-### GitHub Pages (`/Fidgetry/`)
-GitHub Actions (`.github/workflows/deploy.yml`) builds and verifies both `/` and `SITE_BASE=/Fidgetry/`, publishing `main` to GitHub Pages. Browser jobs share the checked build for their URL base. Run `npx playwright test -c playwright.heroes.config.mjs --grep "reduced motion"` to reproduce the living painting checks.
-
-To test the GitHub Pages base path locally in PowerShell:
+To reproduce the Pages layout locally in PowerShell, use the same base for the build and tests.
 
 ```powershell
-$env:SITE_BASE='/Fidgetry/'
+$env:SITE_BASE = '/Fidgetry/'
 npm run build
+npm run check:output
 npm run test:e2e -- --project=framefolio
-npm run preview
+Remove-Item Env:SITE_BASE
 ```
 
-Then open **`http://127.0.0.1:4173/Fidgetry/`**. Clear `$env:SITE_BASE` before building for Vercel.
+Run `npm run build` again to restore the root layout.
 
----
+## Where the work came from
 
-## Provenance & Preserved Source
-
-- `projects/manifest.json` records the exact snapshot SHAs and branch lineage behind Fidgetry and all registered projects.
-- **RAAH**, **MEHR**, **SlowPlay**, **Offcut**, **Try the Look**, **TARROW**, and **Butterly** omit the injected return arrow to preserve their authored single-screen compositions (`showHomeLink: false`).
-- **SlowPlay** publishes its original pixel-forest hero and atmosphere controls on the public route while keeping its historical *Island Drift* and *Rock Paper Scissors* game sources and unit tests preserved in the repository.
-- Individual project READMEs, research notes, artwork attributions, and licenses remain alongside their code in `projects/<slug>/`.
-
----
-
-*Built with curiosity, tiny squares, and way too much attention to how a button feels when you press it — by **Waqar Ahmed**.*
+The [original Framefolio notes](apps/framefolio/README.original.md) and [manifest](projects/manifest.json) preserve the collection's history. SlowPlay still lives under [arcade](projects/arcade/), alongside the earlier game sources and tests. Check individual project folders for artwork credits, research notes and licenses.
