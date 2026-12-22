@@ -1,12 +1,31 @@
-# Fidgetry
+<p align="center">
+  <a href="https://slow-play-xi.vercel.app/">
+    <img src="apps/framefolio/site/assets/pixel/fidgetry-mark.svg" width="112" height="112" alt="Fidgetry home">
+  </a>
+</p>
 
-**Websites you can fidget with** by [Waqar Ahmed](https://github.com/Waqar-743)
+<h1 align="center">Fidgetry</h1>
 
-[Meet Dot](https://slow-play-xi.vercel.app/) | [Browse the gallery](https://slow-play-xi.vercel.app/templates.html) | [Visit the GitHub Pages mirror](https://waqar-743.github.io/Fidgetry/)
+<p align="center">
+  <strong>Websites you can fidget with.</strong><br>
+  Explore animated hero sections, interactive website templates and 3D scenes.<br>
+  Change the wind, spin a cookie tin or fly over a mountain fort.
+</p>
 
-[![A red train crosses golden fields below a snow-capped mountain](apps/framefolio/site/assets/previews/harvest-rail-768.webp)](https://slow-play-xi.vercel.app/projects/harvest-rail/)
+<p align="center">
+  <a href="https://slow-play-xi.vercel.app/templates.html"><strong>Browse the gallery</strong></a>
+  &nbsp;&middot;&nbsp; <a href="https://slow-play-xi.vercel.app/">Meet Dot</a>
+  &nbsp;&middot;&nbsp; <a href="https://waqar-743.github.io/Fidgetry/">GitHub Pages</a>
+</p>
 
-*Wait for the train in [Harvest Rail](https://slow-play-xi.vercel.app/projects/harvest-rail/). Watch the grain as it passes.*
+<p align="center">
+  <a href="https://slow-play-xi.vercel.app/projects/harvest-rail/">
+    <img src="apps/framefolio/site/assets/previews/harvest-rail-768.webp" width="768" alt="Harvest Rail, a red train crossing golden fields below a snow-capped mountain">
+  </a><br>
+  <em>Wait for the train in Harvest Rail. Watch the grain as it passes.</em>
+</p>
+
+[Story](#it-started-with-a-forest) &middot; [Gallery tour](#explore-the-gallery) &middot; [Local setup](#run-it-locally) &middot; [Add a project](#maintaining-the-collection) &middot; [Testing](#check-a-change) &middot; [Deployment](#publishing) &middot; [Credits](#credits-and-origins)
 
 ## It started with a forest
 
@@ -16,7 +35,7 @@ On the hillside in [AKI](https://slow-play-xi.vercel.app/projects/aki/), turn up
 
 Those experiments grew into a collection of illustrated scenes, storefronts and 3D spaces. They share a front door. On the [homepage](https://slow-play-xi.vercel.app/), drag Dot across the playground, click to jump, then change the light.
 
-## Take the long way around
+## Explore the gallery
 
 1. Open the [gallery](https://slow-play-xi.vercel.app/templates.html). Start with the posters. You can browse them without loading a series of interactive scenes.
 2. Press `/` and search for **Pine Tide**. Choose **Play** to watch the pines move above the sea. Switch between **Desktop** and **Mobile** to see how the composition changes.
@@ -80,6 +99,8 @@ Remove-Item Env:SITE_BASE
 
 Run `npm run build` again to restore the root layout.
 
-## Where the work came from
+## Credits and origins
+
+Created by [Waqar Ahmed](https://github.com/Waqar-743).
 
 The [original Framefolio notes](apps/framefolio/README.original.md) and [manifest](projects/manifest.json) preserve the collection's history. SlowPlay still lives under [arcade](projects/arcade/), alongside the earlier game sources and tests. Check individual project folders for artwork credits, research notes and licenses.
