@@ -1,0 +1,20 @@
+@font-face { font-family: 'Unbounded'; src: url('/fonts/unbounded-normal-200-900.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/manrope-normal-200-800.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root { --sky: #000; --ink: #fff0e2; --leaf: #ff3b36; }
+body { font: 500 17px/1.5 'Manrope', sans-serif; }
+.hero { cursor: pointer; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font: 600 17px/1 'Unbounded', sans-serif; text-decoration: none; }
+.brand i { width: 34px; height: 34px; background: var(--leaf); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.quiet { position: absolute; right: var(--pad); top: clamp(14px, 3.2vh, 32px); min-height: 44px; font-weight: 650; text-decoration: underline; text-decoration-color: var(--leaf); text-underline-offset: 5px; }
+.copy { position: absolute; left: var(--pad); top: clamp(88px, 15vh, 160px); width: min(850px, 54vw); pointer-events: none; }
+h1 { font: 300 clamp(38px, 4.75vw, 92px)/1.02 'Unbounded', sans-serif; letter-spacing: -.055em; }
+.copy p { margin-top: 22px; max-width: 34ch; font-size: clamp(16px, 1.2vw, 19px); }
+.records { position: absolute; left: var(--pad); bottom: clamp(18px, 4.5vh, 42px); width: min(430px, 36vw); list-style: none; display: grid; cursor: auto; }
+.records button { display: flex; align-items: center; gap: 16px; width: 100%; padding: 9px 0; text-align: left; } .records span { display: grid; line-height: 1.35; text-shadow: 0 0 12px #000, 0 0 5px #000; } .records b { font: 500 16px/1.4 'Unbounded', sans-serif; letter-spacing: -.02em; transition: color .2s; }
+.records button:hover b, .records [aria-pressed='true'] b { color: #ff8580; }
+.records svg { flex: none; width: 50px; fill: #160506; stroke: #ff6a63; stroke-width: 1; transition: transform .6s var(--glide), fill .3s; } .records circle + circle { fill: var(--leaf); }
+.records button:hover svg { transform: rotate(120deg); } .records [aria-pressed='true'] svg { animation: spin 1.4s linear infinite; fill: #4a0a0c; }
+@keyframes spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .records [aria-pressed='true'] svg { animation: none; } }
+@media (max-aspect-ratio: 1/1) { .copy { top: 82px; right: var(--pad); width: auto; } h1 { font-size: clamp(33px, 9.6vw, 78px); } .copy p { margin-top: 12px; } .records { bottom: 12px; width: auto; right: calc(var(--pad) + 52px); } .records button { padding: 5px 0; } .records svg { width: 40px; } .records b { font-size: 14px; } .records span { font-size: 14.5px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 62px; } h1 { font-size: 29px; } .copy p { margin-top: 6px; font-size: 14.5px; line-height: 1.35; } .records { bottom: 8px; } .records button { padding: 2px 0; min-height: 44px; } .records svg { width: 34px; } .records b { font-size: 13px; } .records span { font-size: 13.5px; line-height: 1.25; } }
