@@ -607,7 +607,7 @@ test('viewer follows filtered order and restores the launching card', async ({ p
   await opener.click()
   const viewer = page.getByRole('dialog')
   await expect(viewer.locator('h2')).toHaveText(titles[6])
-  await expect(viewer.locator('output')).toHaveText('7 / 36')
+  await expect(viewer.locator('output')).toHaveText('7 / 42')
   await viewer.locator('[data-next]').click()
   await expect(viewer.locator('h2')).toHaveText(titles[7])
   await page.keyboard.press('ArrowLeft')
