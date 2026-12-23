@@ -363,10 +363,9 @@ export default function ButterlyShowcase() {
               type="button"
               onClick={() => setCustomizeOpen(true)}
               aria-label="Customize tin brand and finish"
-              className="md:hidden h-10 px-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="md:hidden h-11 w-11 justify-center rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Customize</span>
+              <SlidersHorizontal className="w-4 h-4" />
             </button>
 
             <button
@@ -401,7 +400,7 @@ export default function ButterlyShowcase() {
         </h1>
 
         {/* Mobile Compact Headline (Top-Left below Nav) */}
-        <h1 className="md:hidden absolute z-[7] left-4 top-[74px] max-w-[190px] font-[family-name:var(--font-display)] font-black text-[34px] leading-[0.95] tracking-[-0.01em] text-white text-balance pointer-events-none">
+        <h1 className="md:hidden absolute z-[7] left-4 top-[78px] max-w-[calc(100vw-32px)] font-[family-name:var(--font-display)] font-black text-[min(8.6vw,38px)] leading-[0.95] tracking-[-0.01em] text-white text-balance pointer-events-none">
           Not just butter cookies.
         </h1>
 
