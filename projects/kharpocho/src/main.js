@@ -153,7 +153,10 @@ async function start() {
   new ResizeObserver(resize).observe(canvas); resize()
   canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); fail(new Error('The graphics context was lost')) })
 
-  setView('fort', 0); shift = { ...wide }; frame(0.016)
+  setView('fort', 0); shift = { ...wide }
+  // Build every shader side by side, off the main thread, so the page never freezes on the first picture.
+  await renderer.compileAsync(scene, camera)
+  frame(0.016)
   if (!calm.matches && !embedded) { camera.position.set(1500, 900, 1700); applyHour(5.7); setView('fort', 5.2) }
   state.triangles = renderer.info.render.triangles
   progress(1); state.ready = true; root.dataset.ready = 'true'; $('loading').hidden = true; run()

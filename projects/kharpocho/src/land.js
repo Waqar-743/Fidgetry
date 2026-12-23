@@ -36,7 +36,14 @@ function field(image, { half, min, max }) {
   }
   return { n, half, at }
 }
-const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s) }
+// The same few lattice points are asked for millions of times, so each is worked out once.
+const lattice = new Float64Array(1024 * 1024).fill(-1)
+const hash = (x, y) => {
+  const k = (y & 1023) << 10 | (x & 1023), known = lattice[k]
+  if (known >= 0) return known
+  const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453
+  return (lattice[k] = s - Math.floor(s))
+}
 function noise(x, y) { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, a = f * f * (3 - 2 * f), b = g * g * (3 - 2 * g); return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b }
 const ridged = (x, y) => { let sum = 0, gain = 0.5; for (let o = 0; o < 5; o++) { sum += gain * (1 - Math.abs(noise(x, y) * 2 - 1)); [x, y] = [x * 1.7 - y * 1.1 + 5.3, x * 1.1 + y * 1.7 + 9.1]; gain *= 0.52 } return sum }
 const smooth = (from, to, x) => { const t = Math.min(1, Math.max(0, (x - from) / (to - from))); return t * t * (3 - 2 * t) }
@@ -163,8 +170,8 @@ export async function createLand(base, quality, progress) {
     const slope = Math.hypot(near.at(x + 9, z) - near.at(x - 9, z), near.at(x, z + 9) - near.at(x, z - 9)) / 18
     const rough = smooth(0.12, 0.5, slope) * smooth(CLOSE, CLOSE - 50, Math.max(Math.abs(x), Math.abs(z)))
     const d = fromWalls(x, z), built = 1 - smooth(1, 26, d)
-    y += rough * (1 - built * 0.85) * ((ridged(x * 0.021, z * 0.021) - 0.62) * 34 + (ridged(x * 0.085 + 4, z * 0.085) - 0.62) * 9)
-    return y * (1 - built) + (yard(x) + (ridged(x * 0.05, z * 0.05) - 0.6) * 2.4) * built
+    if (rough) y += rough * (1 - built * 0.85) * ((ridged(x * 0.021, z * 0.021) - 0.62) * 34 + (ridged(x * 0.085 + 4, z * 0.085) - 0.62) * 9)
+    return !built ? y : y * (1 - built) + (yard(x) + (ridged(x * 0.05, z * 0.05) - 0.6) * 2.4) * built
   }
   const n = high ? 385 : 193, extent = CLOSE + 4, step = 2 * extent / (n - 1), rows = new Float32Array(n * n)
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) rows[j * n + i] = crag(-extent + i * step, -extent + j * step)
