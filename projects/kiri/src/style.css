@@ -1,0 +1,17 @@
+@font-face { font-family: 'Anton'; src: url('/fonts/anton-normal-400.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Outfit'; src: url('/fonts/outfit-normal-100-900.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --sky: #2a2fb5; --ink: #fff; --yuzu: #ffd92e; }
+body { font: 420 18px/1.45 'Outfit', sans-serif; }
+.hero { cursor: crosshair; }
+.brand { position: absolute; left: var(--pad); top: clamp(18px, 3.5vh, 34px); display: flex; align-items: center; gap: 12px; font: 400 27px/1 'Anton', sans-serif; text-decoration: none; }
+.brand i { width: 32px; height: 32px; background: var(--yuzu); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+h1 { position: absolute; left: var(--pad); top: clamp(70px, 11vh, 120px); font: 400 clamp(92px, 15.5vw, 300px)/.94 'Anton', sans-serif; letter-spacing: -.025em; color: var(--yuzu); pointer-events: none; z-index: -1; }
+h1 span { display: block; } h1 span + span { margin-left: .28em; }
+.score { position: absolute; right: var(--pad); top: clamp(18px, 3.5vh, 34px); font-weight: 600; font-size: 17px; text-align: right; } .score b { font: 400 44px/1 'Anton', sans-serif; color: var(--yuzu); vertical-align: -6px; margin-right: 6px; }
+.product { position: absolute; left: var(--pad); bottom: clamp(18px, 4vh, 40px); display: flex; align-items: flex-end; gap: 26px; width: min(560px, 50vw); cursor: auto; }
+.product img { width: clamp(76px, 7.4vw, 124px); height: auto; flex: none; animation: pour .6s var(--snap); transition: rotate .4s var(--snap); } .product img:hover { rotate: -9deg; } @keyframes pour { from { transform: translateY(-60px) rotate(16deg); opacity: 0; } }
+.flavours { display: flex; gap: 6px; } .flavours button { min-height: 44px; padding: 0 18px; border-radius: 10px; background: rgb(255 255 255 / .16); font-weight: 600; transition: background .2s; } .flavours button:hover { background: rgb(255 255 255 / .3); } .flavours button[aria-pressed='true'] { background: #fff; color: #1e2191; }
+.product p { margin: 14px 0; max-width: 36ch; }
+.buy { display: flex; align-items: center; gap: 16px; font-weight: 600; } .add { min-height: 54px; padding: 0 24px; background: var(--yuzu); color: #1e1a00; border-radius: 12px; font-weight: 700; transition: transform .2s var(--snap); } .add:hover { transform: rotate(-2deg) scale(1.04); } .add:active { transform: scale(.94); }
+@media (max-aspect-ratio: 1/1) { h1 { font-size: clamp(100px, 31vw, 260px); top: 72px; } .score { top: 18px; max-width: 48vw; font-size: 15px; line-height: 1.25; } .product { right: calc(var(--pad) + 46px); width: auto; bottom: 18px; gap: 16px; } .product img { width: 66px; } .product p { font-size: 16px; margin: 10px 0; } .flavours button { padding: 0 13px; } .buy { flex-wrap: wrap; gap: 6px 12px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { h1 { font-size: 118px; top: 58px; } .product { bottom: 12px; } .product img { width: 58px; } .product p { margin: 8px 0; font-size: 15px; } .add { min-height: 46px; } }
