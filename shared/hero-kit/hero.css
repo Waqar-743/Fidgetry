@@ -172,6 +172,7 @@ h1 .word > span { display: inline-block; animation: rise 1.05s cubic-bezier(.16,
   .slider input { width: min(26vw, 140px); }
 }
 @media (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  .actions .secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--cta-radius, 999px); background: var(--chrome); backdrop-filter: blur(14px); opacity: 1; text-shadow: none; }
   .copy { padding-bottom: 56px; }
   h1 { font-size: clamp(34px, 11vh, 66px); }
   .eyebrow { margin-bottom: 8px; }
