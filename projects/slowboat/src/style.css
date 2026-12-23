@@ -1,0 +1,15 @@
+@font-face { font-family: 'Zen Old Mincho'; src: url('/fonts/zenoldmincho-normal-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Zen Old Mincho'; src: url('/fonts/zenoldmincho-normal-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --sky: #cf2a12; --ink: #fff0cf; --night: #3a0a06; }
+body { font: 400 19px/1.6 'Zen Old Mincho', serif; }
+.hero { cursor: pointer; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 24px; text-decoration: none; }
+.brand i { width: 34px; height: 34px; background: currentColor; -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.copy { position: absolute; left: var(--pad); top: clamp(80px, 13vh, 140px); width: min(720px, 46vw); pointer-events: none; }
+h1 { font-weight: 900; font-size: clamp(48px, 6.3vw, 118px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.copy p { margin-top: 20px; max-width: 36ch; font-size: clamp(18px, 1.45vw, 23px); line-height: 1.5; }
+.pace { position: absolute; left: var(--pad); bottom: clamp(20px, 5vh, 46px); width: min(440px, 88vw); padding: 20px 22px; background: var(--night); border-radius: 0 0 90px 0 / 0 0 60px 0; }
+.pace div { display: flex; gap: 4px; margin-bottom: 14px; } .pace button { flex: 1; min-height: 46px; font-weight: 900; border-bottom: 3px solid rgb(255 240 207 / .25); transition: border-color .3s, color .3s; } .pace button:hover { border-color: var(--ink); } .pace button[aria-pressed='true'] { color: #ffb84d; border-color: #ffb84d; }
+.pace p { font-size: 17px; line-height: 1.45; min-height: 2.9em; } .pace .status { min-height: 0; color: #ffb84d; margin-top: 4px; padding-right: 34px; }
+@media (max-aspect-ratio: 1/1) { .copy { top: 78px; right: var(--pad); width: auto; } h1 { font-size: clamp(44px, 12.8vw, 104px); } .copy p { margin-top: 12px; } .pace { left: 0; right: 0; bottom: 0; width: auto; padding: 14px var(--pad) 18px; border-radius: 0; } .pace p { padding-right: 60px; min-height: 0; } .pace div { margin-bottom: 8px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 64px; } h1 { font-size: 46px; } .copy p { margin-top: 10px; font-size: 16px; line-height: 1.35; } .pace { padding: 8px 18px 12px; bottom: 12px; } .pace div { margin-bottom: 6px; } .pace p { font-size: 15px; min-height: 0; } }
