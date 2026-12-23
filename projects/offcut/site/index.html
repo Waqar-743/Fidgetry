@@ -27,6 +27,13 @@
       background: var(--bg);
     }
 
+    /* Clips the oversized artwork here, so the page itself never scrolls sideways. */
+    body {
+      position: fixed;
+      inset: 0;
+      overflow: clip;
+    }
+
     body {
       color: var(--ink);
       font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -52,15 +59,15 @@
     }
 
     .ui {
-      font-size: 12px;
+      font-size: var(--fs);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
     .pill {
-      height: 34px;
-      padding: 0 20px;
+      height: 2.9em;
+      padding: 0 1.7em;
       border: 1px solid rgba(241, 239, 236, .6);
       border-radius: 40px;
       display: inline-grid;
@@ -79,7 +86,7 @@
 
     #about {
       position: absolute;
-      left: 46px;
+      left: calc(796px - var(--half));
       top: 46px;
     }
 
@@ -98,7 +105,7 @@
 
     #contact {
       position: absolute;
-      right: 46px;
+      right: calc(796px - var(--half));
       top: 46px;
     }
 
@@ -178,7 +185,7 @@
       top: 552px;
       transform: translateX(-50%);
       text-align: center;
-      font-size: 11px;
+      font-size: var(--fs);
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--mute);
@@ -209,10 +216,10 @@
 
     #band {
       position: absolute;
-      left: 0;
-      right: 0;
+      left: calc(750px - var(--half));
+      right: calc(750px - var(--half));
       bottom: 0;
-      height: 46px;
+      height: calc(var(--fs) * 3.6);
       background: var(--red);
       overflow: hidden;
       display: flex;
@@ -222,7 +229,7 @@
     #band > div {
       display: flex;
       white-space: nowrap;
-      font-size: 13px;
+      font-size: calc(var(--fs) * 1.08);
       font-weight: 600;
       letter-spacing: 0.14em;
       animation: marq 22s linear infinite;
@@ -289,11 +296,11 @@
     }
 
     #prev {
-      left: calc(50% - 300px);
+      left: calc(50% - min(300px, var(--half) - 14px));
     }
 
     #next {
-      left: calc(50% + 254px);
+      left: calc(50% + min(254px, var(--half) - 60px));
     }
 
     #info {
@@ -307,7 +314,7 @@
     }
 
     #num {
-      font-size: 11px;
+      font-size: var(--fs);
       letter-spacing: 0.16em;
       color: var(--mute);
     }
@@ -324,7 +331,7 @@
     }
 
     #price {
-      font-size: 13px;
+      font-size: calc(var(--fs) * 1.1);
       letter-spacing: 0.08em;
       color: var(--mute);
       margin-bottom: 18px;
@@ -332,7 +339,7 @@
 
     #close {
       position: absolute;
-      right: 46px;
+      right: calc(796px - var(--half));
       top: 46px;
       opacity: 0;
       transition: opacity .4s .25s;
@@ -359,6 +366,17 @@
     body.open #close {
       opacity: 1;
     }
+
+    /* Narrow screens: the rail runs off both edges and you drag it. */
+    .pan #rail { left: -900px; right: -900px; }
+    .pan #rack { transform-origin: 750px 236px; transform: scale(1.5) translateX(var(--pan, 0px)); touch-action: pan-y; }
+    .pan .g { transition: none; }
+    .pan #cap { top: 730px; }
+    .pan #big, .pan #big2 { width: 416px; height: 433px; margin-left: -208px; top: 262px; }
+    .pan .arr { top: 640px; z-index: 2; background: rgba(11, 11, 12, .7); }
+    .pan #logo { font-size: 58px; }
+    button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { #band > div { animation: none; } }
   </style>
 </head>
 <body>
@@ -388,7 +406,7 @@
   </div>
   <script>
     (() => {
-      const SHEET = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_130252_7b1b8485-d5c5-440c-8921-f5ae01054c6a.png&w=2048&q=90";
+      const SHEET = "assets/rail.webp";
       const SW = 2048;
       const SH = 1360;
       const CW = 409.6;
@@ -403,8 +421,8 @@
 
       const ITEMS = [
         { name: "Winged Skull Tee", price: "€48" },
-        { name: "Heavy Blank Tee — Black", price: "€38" },
-        { name: "Heavy Blank Tee — White", price: "€38" },
+        { name: "Heavy Blank Tee in black", price: "€38" },
+        { name: "Heavy Blank Tee in white", price: "€38" },
         { name: "Offcut Longsleeve", price: "€55" },
         { name: "Rose & Chain Tee", price: "€52" },
         { name: "Varsity Jacket", price: "€240" },
@@ -449,11 +467,34 @@
       let closing = false;
       const G = [];
 
+      let panning = false;
+      let pan = 0;
+      let grab = null;
+      let dragged = false;
+      const slotX = (k) => CX + (k - (N - 1) / 2) * SLOT;
+      // Where a hanging garment sits on screen, and how big it is next to the open one.
+      const seat = (k) => (panning ? (parseFloat(G[k].style.left) + pan - CX) * 1.5 : parseFloat(G[k].style.left) - CX);
+      const shrink = () => (289 * (panning ? 1.5 : 1)) / big.offsetWidth;
+      function setPan(value) {
+        const edge = ((N - 1) / 2) * SLOT;
+        pan = Math.max(-edge, Math.min(edge, value));
+        rack.style.setProperty("--pan", `${pan}px`);
+        hov = Math.max(0, Math.min(N - 1, Math.round((CX - pan - CX) / SLOT + (N - 1) / 2)));
+        if (G.length === N) layout();
+      }
+
       function fit() {
-        const k = Math.min(window.innerWidth / 1500, window.innerHeight / 1000);
+        const k = window.innerHeight / 1000;
+        const half = window.innerWidth / 2 / k;
+        panning = half < 640;
+        document.body.classList.toggle("pan", panning);
+        art.style.setProperty("--half", `${half}px`);
+        art.style.setProperty("--fs", `${Math.max(12, 11.5 / k)}px`);
+        for (let i = 0; i < N; i++) if (G[i]) paint(G[i].firstChild, i);
+        if (panning && open < 0) setPan(pan); else if (!panning && open < 0) { hov = -1; if (G.length === N) layout(); }
         art.style.transform = `scale(${k})`;
         art.style.left = `${(window.innerWidth - 1500 * k) / 2}px`;
-        art.style.top = `${(window.innerHeight - 1000 * k) / 2}px`;
+        art.style.top = `${0}px`;
       }
 
       function paint(el, k) {
@@ -474,14 +515,14 @@
       function layout() {
         for (let k = 0; k < N; k++) {
           let x = CX + (k - (N - 1) / 2) * SLOT;
-          if (hov >= 0 && k !== hov) {
+          if (hov >= 0 && k !== hov && !panning) {
             x += Math.sign(k - hov) * OPEN;
           }
           G[k].style.left = `${x}px`;
           G[k].classList.toggle("face", k === hov);
         }
         if (hov >= 0) {
-          cap.style.left = G[hov].style.left;
+          cap.style.left = panning ? "750px" : G[hov].style.left;
           capName.textContent = ITEMS[hov].name;
           capPrice.textContent = ITEMS[hov].price;
           cap.classList.add("on");
@@ -496,6 +537,7 @@
         numEl.textContent = `${idx} / ${total}`;
         nameEl.textContent = ITEMS[k].name;
         priceEl.textContent = ITEMS[k].price;
+        document.querySelector("#info .pill").textContent = "See availability";
       }
 
       function openG(k) {
@@ -503,7 +545,7 @@
         open = k;
         hov = k;
         layout();
-        const gx = parseFloat(G[k].style.left);
+        const gx = seat(k);
         big.getAnimations().forEach((a) => a.cancel());
         big.style.opacity = "";
         paint(big, k);
@@ -511,7 +553,7 @@
         document.body.classList.add("open");
         big.animate(
           [
-            { transform: `translate(${gx - 750}px, -8px) scale(.61)`, opacity: 1 },
+            { transform: `translate(${gx}px, -8px) scale(${shrink()})`, opacity: 1 },
             { transform: "none", opacity: 1 }
           ],
           { duration: 750, easing: EASE, fill: "forwards" }
@@ -527,7 +569,7 @@
         G[from].style.visibility = "";
         G[open].style.visibility = "hidden";
         hov = open;
-        layout();
+        if (panning) setPan(CX - slotX(open)); else layout();
 
         big2.getAnimations().forEach((a) => a.cancel());
         paint(big2, from);
@@ -555,12 +597,12 @@
         if (open < 0 || closing) return;
         closing = true;
         const k = open;
-        const gx = parseFloat(G[k].style.left);
+        const gx = seat(k);
         big.getAnimations().forEach((a) => a.cancel());
         big.animate(
           [
             { transform: "none", opacity: 1 },
-            { transform: `translate(${gx - 750}px, -8px) scale(.61)`, opacity: 1 }
+            { transform: `translate(${gx}px, -8px) scale(${shrink()})`, opacity: 1 }
           ],
           { duration: 650, easing: EASE, fill: "forwards" }
         );
@@ -572,7 +614,7 @@
           open = -1;
           hov = -1;
           closing = false;
-          layout();
+          if (panning) setPan(pan); else layout();
         }, 650);
       }
 
@@ -597,23 +639,44 @@
         rack.appendChild(g);
         paint(img, k);
         g.addEventListener("pointerenter", () => {
-          if (open < 0 && !closing) {
+          if (open < 0 && !closing && !panning) {
             hov = k;
             layout();
           }
         });
         g.addEventListener("click", () => {
+          if (dragged) return;
+          if (panning && k !== hov) return setPan(CX - slotX(k));
           openG(k);
         });
         G.push(g);
       }
 
       rack.addEventListener("pointerleave", () => {
-        if (open < 0 && !closing) {
+        if (open < 0 && !closing && !panning) {
           hov = -1;
           layout();
         }
       });
+
+      // Drag anywhere on a narrow screen to slide the rail.
+      window.addEventListener("pointerdown", (e) => {
+        dragged = false;
+        if (panning && open < 0 && !e.target.closest("button")) grab = { x: e.clientX, pan };
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!grab) return;
+        const d = e.clientX - grab.x;
+        if (Math.abs(d) > 6) dragged = true;
+        if (dragged) setPan(grab.pan + d / (window.innerHeight / 1000) / 1.5);
+      });
+      const release = () => { if (grab && dragged) setPan(CX - slotX(hov)); grab = null; };
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+      document.querySelectorAll("#avail, #info .pill").forEach((button) => button.addEventListener("click", () => {
+        if (open < 0) return openG(hov < 0 ? 5 : hov);
+        button.textContent = "One left. Yours?";
+      }));
 
       prevBtn.addEventListener("click", () => step(-1));
       nextBtn.addEventListener("click", () => step(1));
@@ -624,10 +687,10 @@
         if (open < 0) {
           if (e.key === "ArrowRight") {
             hov = Math.min(N - 1, hov + 1);
-            layout();
+            if (panning) setPan(CX - slotX(hov)); else layout();
           } else if (e.key === "ArrowLeft") {
             hov = hov < 0 ? N - 1 : Math.max(0, hov - 1);
-            layout();
+            if (panning) setPan(CX - slotX(hov)); else layout();
           } else if (e.key === "Enter" && hov >= 0) {
             openG(hov);
           }
