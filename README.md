@@ -39,7 +39,7 @@ Those experiments grew into a collection of illustrated scenes, storefronts and 
 
 1. Open the [gallery](https://slow-play-xi.vercel.app/templates.html). Start with the posters. You can browse them without loading a series of interactive scenes.
 2. Press `/` and search for **Pine Tide**. Choose **Play** to watch the pines move above the sea. Switch between **Desktop** and **Mobile** to see how the composition changes.
-3. Clear the search and pick a collection, such as **Shops & fashion**, **Software & games** or **3D & product design**. Add **Heroes** to narrow it further, then enlarge a scene. Use the arrow keys to move through the filtered collection. Press `Esc` to return to your card.
+3. Clear the search and pick a collection, such as **Shops & fashion**, **Software & games** or **3D design**. Add **Heroes** to narrow it further, then enlarge a scene. Use the arrow keys to move through the filtered collection. Press `Esc` to return to your card.
 4. For a different sense of scale, open [Kharpocho Fort](https://slow-play-xi.vercel.app/projects/kharpocho/) and fly along the ridge.
 
 Only one gallery preview runs at a time. Embedded 3D previews start at low quality. The gallery respects reduced motion and lets you choose when to play.
