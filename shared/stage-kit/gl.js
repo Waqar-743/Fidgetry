@@ -14,6 +14,9 @@ uniform vec4 glow;       // u v radius strength
 uniform vec3 glowColor;
 uniform vec4 beam;       // u v angle half-width
 uniform float beamOn;
+uniform vec4 lift;       // u v radius amount: brightens what is there instead of adding fog
+uniform vec4 dye;        // rgb and how much of the orange in the picture it replaces
+uniform vec4 dyeBox;     // x0 y0 x1 y1
 void main() {
   vec2 q = p;
   float w = smoothstep(water.y, water.y + .05, p.y) * step(p.y, water.w) * smoothstep(water.x - .02, water.x + .02, p.x) * (1. - smoothstep(water.z - .02, water.z + .02, p.x));
@@ -31,6 +34,15 @@ void main() {
     }
   }
   vec3 c = texture2D(art, q).rgb * dim;
+  if (dye.a > 0.) {
+    float high = max(c.r, max(c.g, c.b)), low = min(c.r, min(c.g, c.b)), chroma = high - low;
+    float hue = (c.g - c.b) / max(chroma, .001);
+    float orange = step(c.b, c.g + .02) * step(c.g, c.r) * smoothstep(.34, .56, chroma / max(high, .001)) * (1. - smoothstep(.5, .68, hue)) * smoothstep(.03, .1, chroma);
+    vec2 edge = smoothstep(dyeBox.xy - .03, dyeBox.xy, p) * (1. - smoothstep(dyeBox.zw, dyeBox.zw + .03, p));
+    float light = dot(c, vec3(.5, .4, .1));
+    vec3 cloth = mix(dye.rgb * light * 2.1, vec3(light), smoothstep(.55, 1., light) * .6);
+    c = mix(c, cloth, orange * dye.a * edge.x * edge.y);
+  }
   if (hasLit > .5) {
     vec2 d = (p - beam.xy) * vec2(aspect, 1.);
     float along = length(d), off = atan(d.y, d.x) - beam.z;
@@ -41,6 +53,8 @@ void main() {
   }
   vec2 g = (p - glow.xy) * vec2(aspect, 1.);
   c += glowColor * glow.w * exp(-dot(g, g) / max(.0001, glow.z * glow.z));
+  vec2 k = (p - lift.xy) * vec2(aspect, 1.);
+  c *= 1. + lift.w * exp(-dot(k, k) / max(.0001, lift.z * lift.z));
   gl_FragColor = vec4(c, 1.);
 }`
 
@@ -114,6 +128,12 @@ export function createPainter(canvas, images) {
   const triangles = () => gl.drawElements(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0)
 
   return {
+    // Replace the plate with the current picture of a clip.
+    film(video) {
+      gl.bindTexture(gl.TEXTURE_2D, textures.plate)
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video)
+    },
     resize(width, height, limit) {
       const k = Math.min(1, limit / width)
       canvas.width = Math.max(1, Math.round(width * k)); canvas.height = Math.max(1, Math.round(height * k))
@@ -130,6 +150,7 @@ export function createPainter(canvas, images) {
       gl.uniform4fv(plate.at('rings[0]'), look.rings)
       gl.uniform4fv(plate.at('glow'), look.glow); gl.uniform3fv(plate.at('glowColor'), look.glowColor)
       gl.uniform4fv(plate.at('beam'), look.beam); gl.uniform1f(plate.at('beamOn'), look.beamOn)
+      gl.uniform4fv(plate.at('lift'), look.lift); gl.uniform4fv(plate.at('dye'), look.dye); gl.uniform4fv(plate.at('dyeBox'), look.dyeBox)
       triangles()
       gl.enable(gl.BLEND); sheet.use(); gl.uniform1f(sheet.at('time'), time); gl.uniform1f(sheet.at('aspect'), aspect); gl.uniform1i(sheet.at('art'), 0)
     },

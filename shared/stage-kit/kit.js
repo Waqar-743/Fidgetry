@@ -19,7 +19,7 @@ export function random(seed = 1) {
 // Where the painting sits on the stage. Landscape screens cover around a focal point;
 // portrait screens anchor the painting to the bottom and let CSS continue the sky above.
 export function fitArt(viewWidth, viewHeight, art) {
-  const { width, height, focusX = 0.5, focusY = 0.5, portraitFocusX = focusX, portraitHeight = 0.66, portraitLift = 0 } = art
+  const { width, height, focusX = 0.5, focusY = 0.5, portraitFocusX = focusX, portraitHeight = 0.66, portraitLift = 0, portraitFocusY = 1 } = art
   const ratio = width / height
   if (viewWidth / viewHeight >= 1.05) {
     const scale = Math.max(viewWidth / width, viewHeight / height)
@@ -28,7 +28,7 @@ export function fitArt(viewWidth, viewHeight, art) {
   }
   const h = Math.max(viewHeight * portraitHeight, viewWidth / ratio)
   const w = h * ratio
-  return { x: (viewWidth - w) * portraitFocusX, y: viewHeight * (1 - portraitLift) - h, w, h }
+  return { x: (viewWidth - w) * portraitFocusX, y: viewHeight * (1 - portraitLift) - h + Math.max(0, h - viewHeight) * (1 - portraitFocusY), w, h }
 }
 
 // Smoothed pointer: x/y in -1..1 for parallax, px/py in root pixels for local effects.
@@ -70,7 +70,7 @@ export function createPointer(element) {
 }
 
 // Frame loop that sleeps while paused, hidden or scrolled away, and sheds detail when slow.
-export function createLoop({ root, update, render }) {
+export function createLoop({ root, update, render, onRun }) {
   let paused = prefersReducedMotion(), hidden = document.hidden, visible = true, started = false
   let frame = 0, id = 0, last = 0, time = 0, slow = 0, fast = 0
   const ceiling = isPreview ? 0.6 : 1
@@ -91,7 +91,9 @@ export function createLoop({ root, update, render }) {
   }
   function sync() {
     cancelAnimationFrame(id); id = 0; last = 0
-    if (started && !paused && !hidden && visible) id = requestAnimationFrame(tick)
+    const running = started && !paused && !hidden && visible
+    if (running) id = requestAnimationFrame(tick)
+    onRun?.(running)
     root.dataset.paused = String(paused)
   }
   const onVisibility = () => { hidden = document.hidden; sync() }
@@ -106,7 +108,7 @@ export function createLoop({ root, update, render }) {
     frame: () => frame,
     time: () => time,
     redraw: () => render(time, quality),
-    destroy() { cancelAnimationFrame(id); observer.disconnect(); document.removeEventListener('visibilitychange', onVisibility) },
+    destroy() { started = false; cancelAnimationFrame(id); observer.disconnect(); document.removeEventListener('visibilitychange', onVisibility) },
   }
 }
 

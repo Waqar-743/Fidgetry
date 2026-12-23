@@ -5,6 +5,7 @@
 
 import { clamp, coarsePointer, createLoop, createPointer, fitArt, isPreview, prefersReducedMotion } from './kit.js'
 import { createEffects } from './effects.js'
+import { createFilm } from './film.js'
 import { createPainter } from './gl.js'
 
 const load = src => new Promise((resolve, reject) => {
@@ -40,13 +41,14 @@ export function createStage(root, parts, config, emit) {
       tint: look.tint ?? [1, 1, 1], add: [0, 0, 0], alpha: look.alpha ?? 1, depth: look.depth ?? 0, hidden: Boolean(look.hidden),
     }
   }
-  const plate = { water: [0, 0, 0, 0], waterAmp: 0, rings: new Float32Array(32), glow: [0, 0, 0.1, 0], glowColor: [1, 0.8, 0.5], beam: [0, 0, 0, 0.1], beamOn: 0, dim: 1, ...scenery }
+  const plate = { water: [0, 0, 0, 0], waterAmp: 0, rings: new Float32Array(32), glow: [0, 0, 0.1, 0], glowColor: [1, 0.8, 0.5], beam: [0, 0, 0, 0.1], beamOn: 0, dim: 1, lift: [0, 0, 0.1, 0], dye: [1, 1, 1, 0], dyeBox: [-1, -1, 2, 2], ...scenery }
   const order = Object.values(layers)
   let painter = null, view = { width: 1, height: 1, ratio: 1 }, area = { x: 0, y: 0, w: 1, h: 1 }, ready = false, paused = prefersReducedMotion(), awake = 0, taps = 0
   let ringAt = 0
 
+  const film = config.film ? createFilm(base + config.film, { rate: config.filmRate, onReady: () => { root.dataset.film = 'true' } }) : null
   const stage = {
-    root, layers, plate, points: rig.points, emit, spring, clamp, rig, config,
+    root, film, layers, plate, points: rig.points, emit, spring, clamp, rig, config,
     pointer: env.pointer, preview: isPreview, touch: coarsePointer(),
     get aspect() { return env.aspect }, get wind() { return env.wind }, set wind(value) { env.wind = value },
     // painting coordinates -> pixels on the effects canvas
@@ -95,6 +97,7 @@ export function createStage(root, parts, config, emit) {
     effects.update(dt, time, env)
   }
   function render(time, quality) {
+    if (painter && film?.fresh()) painter.film(film.video)
     painter?.plate(time, plate)
     if (painter) for (const layer of order) if (!layer.hidden && layer.alpha > 0.003) painter.layer(layer.name, layer)
     const c = fx.getContext('2d')
@@ -103,7 +106,7 @@ export function createStage(root, parts, config, emit) {
     effects.render(c, time, { x: area.x * view.ratio, y: area.y * view.ratio, w: area.w * view.ratio, h: area.h * view.ratio }, quality, env)
     scene.draw?.(c, time)
   }
-  const loop = createLoop({ root, update, render })
+  const loop = createLoop({ root, update, render, onRun: running => { if (running) film?.play(); else film?.pause() } })
 
   // Paused scenes (and visitors who prefer less motion) still get an answer when they touch something.
   function wake(seconds = 2.4) {
@@ -130,7 +133,7 @@ export function createStage(root, parts, config, emit) {
   addEventListener('resize', layout)
 
   let gone = false
-  const files = { plate: 'plate.webp', ...(config.lit ? { lit: config.lit } : {}), ...Object.fromEntries(order.map(layer => [layer.name, layer.file])) }
+  const files = { plate: config.still ?? 'plate.webp', ...(config.lit ? { lit: config.lit } : {}), ...Object.fromEntries(order.map(layer => [layer.name, layer.file])) }
   Promise.all(Object.entries(files).map(async ([name, file]) => [name, await load(base + file)])).then(entries => {
     if (gone) return
     try { painter = createPainter(paint, Object.fromEntries(entries)) } catch { root.dataset.flat = 'true' }
@@ -141,10 +144,10 @@ export function createStage(root, parts, config, emit) {
   return {
     stage,
     act(...args) { if (!ready) return; taps++; wake(); scene.act?.(...args) },
-    getState: () => ({ ready, living: Boolean(painter), paused, frame: loop.frame(), taps, ...scene.state?.() }),
+    getState: () => ({ ready, living: Boolean(painter), paused, film: film ? film.live : null, frame: loop.frame(), taps, ...scene.state?.() }),
     setPaused(value) { paused = value; clearTimeout(awake); loop.setPaused(value) },
     destroy() {
-      gone = true; clearTimeout(awake); loop.destroy(); pointer.destroy(); painter?.destroy()
+      gone = true; clearTimeout(awake); loop.destroy(); pointer.destroy(); painter?.destroy(); film?.destroy()
       root.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('resize', layout)
     },
   }
