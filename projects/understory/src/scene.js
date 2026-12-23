@@ -61,7 +61,7 @@ function play(stage) {
 
 const hidden = Object.fromEntries([1, 2, 3, 4, 5, 6].map(i => [`leaf-${i}`, { hidden: true }]))
 export default {
-  base: import.meta.env.BASE_URL, rig, play,
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play,
   art: { focusX: 0.78, focusY: 0.35, portraitFocusX: 0.74, portraitHeight: 0.6 },
   plate: { glow: [0.655, 0.58, 0.24, 0.12], glowColor: [0.7, 1, 0.45] },
   layers: {
