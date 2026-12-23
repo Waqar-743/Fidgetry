@@ -69,7 +69,7 @@ function play(stage) {
 }
 
 export default {
-  base: import.meta.env.BASE_URL, rig, play,
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play,
   art: { focusX: 0.86, focusY: 0.6, portraitFocusX: 0.72, portraitHeight: 0.62 },
   plate: { glowColor: [1, 0.12, 0.1] },
   layers: { bough: { depth: 0.5 }, figure: { depth: 0.5, sway: [0.014, 8, 2.8, 0], anchor: [0.36, 0.2, 1.1, 0] }, ...Object.fromEntries([1, 2, 3, 4, 5, 6].map(i => [`leaf-${i}`, { depth: 1.4 }])) },
