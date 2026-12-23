@@ -21,3 +21,5 @@ h1 { font: 500 clamp(64px, 9vw, 168px)/.84 'Bodoni Moda', serif; letter-spacing:
 }
 @media (max-width: 520px) { .copy > p { font-size: 16px; line-height: 1.45; } .row { gap: 14px; } .blade { padding: 0 24px 0 18px; } .tally { font-size: 14.5px; gap: 10px; } .vault li:nth-child(n + 2) { display: none; } }
 @media (max-height: 620px) and (min-aspect-ratio: 1/1) { .copy { top: 72px; translate: none; } h1 { font-size: 72px; } .copy > p { margin-top: 14px; font-size: 15px; line-height: 1.4; } .row { margin-top: 16px; } .vault { bottom: 18px; } .vault li:nth-child(3) { display: none; } }
+/* Sideways phones: one line of headline leaves room for the button and the vault. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .copy { top: 62px; } h1 { font-size: 46px; } .copy > p { margin-top: 10px; font-size: 14.5px; } .copy > p br { display: none; } .row { margin-top: 12px; } .blade { min-height: 44px; } .vault { bottom: 10px; } }
