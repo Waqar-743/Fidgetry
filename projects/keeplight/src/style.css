@@ -1,0 +1,17 @@
+@font-face { font-family: 'Big Shoulders'; src: url('/fonts/bigshoulders-normal-100-900.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Outfit'; src: url('/fonts/outfit-normal-100-900.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --sky: #131c28; --ink: #e9f0f7; --lamp: #ff8a3d; }
+body { font: 380 18px/1.5 'Outfit', sans-serif; }
+.hero { cursor: crosshair; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 21px; text-decoration: none; }
+.brand i { width: 30px; height: 30px; background: var(--lamp); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.copy { position: absolute; left: var(--pad); top: clamp(82px, 13vh, 140px); width: min(860px, 56vw); pointer-events: none; }
+h1 { font: 850 clamp(60px, 7.9vw, 146px)/.82 'Big Shoulders', sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+.copy p { margin-top: 20px; max-width: 46ch; font-size: clamp(16px, 1.3vw, 20px); text-shadow: 0 0 16px #101722; }
+.log { position: absolute; left: var(--pad); bottom: clamp(20px, 5vh, 44px); display: flex; align-items: stretch; gap: 3px; }
+.log ul { display: flex; gap: 3px; } .log li { width: clamp(120px, 11.5vw, 170px); padding: 12px 16px 13px; background: rgb(12 19 29 / .82); color: #93a5b8; transition: background .5s, color .3s; }
+.log li span, .log li b { display: block; } .log b { font: 750 clamp(21px, 1.9vw, 29px)/1.05 'Big Shoulders', sans-serif; white-space: nowrap; }
+.log li[data-seen='true'] { background: var(--lamp); color: #1d0d03; animation: hail .5s var(--snap); } @keyframes hail { from { transform: translateY(-16px); } }
+.log button { padding: 0 24px; background: var(--ink); color: #131c28; font-weight: 550; min-height: 52px; transition: background .2s; } .log button:hover { background: var(--lamp); }
+@media (max-aspect-ratio: 1/1) { .copy { top: 74px; right: var(--pad); width: auto; } h1 { font-size: clamp(60px, 17.4vw, 140px); } .copy p { margin-top: 14px; } .log { right: calc(var(--pad) + 50px); flex-direction: column; bottom: 20px; } .log ul { width: 100%; } .log li { flex: 1; width: auto; min-width: 0; padding: 10px 10px 11px; font-size: 15px; } .log b { font-size: clamp(17px, 4.6vw, 26px); } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 62px; } h1 { font-size: 58px; } .copy p { margin-top: 10px; font-size: 15px; } .log { bottom: 16px; } .log li { padding: 8px 12px; font-size: 14px; } .log button { padding: 0 14px; font-size: 15px; } }
