@@ -58,7 +58,7 @@ function play(stage) {
 }
 
 export default {
-  base: import.meta.env.BASE_URL, rig, play,
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play,
   art: { focusX: 0.85, focusY: 0.6, portraitFocusX: 0.76, portraitHeight: 0.56 },
   layers: {
     moon: { depth: 0.2 }, ridge: { depth: 0.6 }, crag: { depth: 1.3 },
