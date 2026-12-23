@@ -5,7 +5,7 @@
   const spotlight = [
     {slug:'arcade', note:'Take Island Drift for a spin, or play a best-of-five Rock Paper Scissors match.'},
     {slug:'grotto', note:'Flowing water and layered soundscapes turn a first screen into a place to spend time.'},
-    {slug:'kharpocho', note:'Follow the mountain ridge, orbit the fort, and discover the landscape from a new angle.'}
+    {slug:'kharpocho', note:'Fly down the Indus, circle the walls and drag the sun from dawn to dark.'}
   ];
   const tabs = [...document.querySelectorAll('[data-spotlight]')];
   function showSpotlight(index) {
