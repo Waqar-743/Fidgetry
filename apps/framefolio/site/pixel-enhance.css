@@ -125,7 +125,7 @@
 
 /* ================= COLLECTION ================= */
 .fx-collection{padding-block:96px 104px}
-.collection-filters{display:flex;flex-wrap:wrap;gap:8px}
+.collection-filters{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
 .collection-filters a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1.5px solid var(--line-2);border-radius:999px;background:var(--card);font-size:14px;font-weight:650;color:var(--ink-2);transition:transform .2s var(--spring),border-color .2s,background .2s,color .2s}
 .collection-filters a span{font:500 11px/1 var(--f-mono);color:var(--muted)}
 .collection-filters a:hover{border-color:var(--ink);transform:translateY(-1px)}
