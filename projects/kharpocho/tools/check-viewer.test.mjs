@@ -7,14 +7,14 @@ import {FreeExplore} from '../src/free-explore.js';
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const main=fs.readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
 
-test('viewer has every referenced control without a website header or footer',()=>{
+test('the page has every control the script asks for',()=>{
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(ids.length,new Set(ids).size,'Control IDs must be unique');
   for(const [,id] of main.matchAll(/\$\('([^']+)'\)/g))assert(ids.includes(id),`Missing control: ${id}`);
-  assert(!/<(?:header|footer)\b/i.test(html));
-  assert(!/hero-copy|scene-vignette|exploration-dock/.test(html));
-  assert(/id="controls-panel"[^>]+hidden/.test(html),'Control panel starts collapsed');
-  assert(!main.includes('setViewOffset('),'Canvas framing must be centered');
+  for(const name of ['fort','gate','river','ridge'])assert(html.includes(`data-view="${name}"`),`Missing viewpoint: ${name}`);
+  assert(/id="flight-pad"[^>]+hidden/.test(html),'Flight buttons start hidden');
+  assert(/id="error"[^>]+hidden/.test(html),'The error message starts hidden');
+  assert(main.includes('prefers-reduced-motion'),'Reduced motion is respected');
 });
 
 test('free flight moves relative to the camera, rotates 360 degrees, and releases input',()=>{
