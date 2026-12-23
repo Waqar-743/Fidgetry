@@ -29,7 +29,7 @@ for (const { slug, showHomeLink = true } of projects) {
   const output = path.join(root, 'dist/projects', slug)
   cpSync(projectOutput, output, { recursive: true })
   const htmlPath = path.join(output, 'index.html')
-  const homeLink = `<a href="${base}" aria-label="Back to Fidgetry" title="Back to Fidgetry" style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1px solid #777;background:#f7f6f3;color:#222;font:18px/1 system-ui,sans-serif;border-radius:4px;text-decoration:none">←</a>`
+  const homeLink = `<style>a[aria-label="Back to Fidgetry"]{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1px solid #777;background:#f7f6f3;color:#222;font:18px/1 system-ui,sans-serif;border-radius:4px;text-decoration:none}@media(max-aspect-ratio:1/1){a[aria-label="Back to Fidgetry"]{top:62%;left:0;transform:none;height:44px;border-left:0;border-radius:0 10px 10px 0;opacity:.85}}</style><a href="${base}" aria-label="Back to Fidgetry" title="Back to Fidgetry">←</a>`
   // Mark project documents and surface startup failures even before the app mounts.
   const previewGuard = `<script>
     if (window.self !== window.top) {
