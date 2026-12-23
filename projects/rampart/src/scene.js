@@ -81,7 +81,7 @@ function play(stage) {
 }
 
 export default {
-  base: import.meta.env.BASE_URL, rig, play,
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play,
   art: { focusX: 0.9, focusY: 0.6, portraitFocusX: 0.7, portraitHeight: 0.6 },
   plate: { water: [0, 0.825, 1, 1], waterAmp: 0.0022 },
   layers: { 'cloud-a': { depth: 0.2 }, 'cloud-b': { depth: 0.25 }, fortress: { depth: 0.5 }, 'ship-a': { depth: 0.8 }, 'ship-b': { depth: 1.1 } },
