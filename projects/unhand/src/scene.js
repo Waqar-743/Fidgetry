@@ -58,7 +58,7 @@ function play(stage) {
 }
 
 export default {
-  base: import.meta.env.BASE_URL, rig, play, wind: 0.5,
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play, wind: 0.5,
   art: { focusX: 0.72, focusY: 0.6, portraitFocusX: 0.71, portraitHeight: 0.62 },
   plate: { glow: [0.738, 0.25, 0.17, 0.1], glowColor: [1, 0.72, 0.36] },
   layers: {
