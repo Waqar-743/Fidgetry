@@ -15,11 +15,10 @@ async function writeVariants(slug) {
   }
 }
 const origin = process.env.PREVIEW_ORIGIN || process.env.QA_ORIGIN || 'http://127.0.0.1:4173'
-const captureWebGL = process.env.CAPTURE_WEBGL === '1'
 const { projects } = JSON.parse(await readFile(path.join(root, 'projects/manifest.json'), 'utf8'))
 const captureSlugs = process.env.PREVIEW_SLUGS
   ? process.env.PREVIEW_SLUGS.split(',').map(slug => slug.trim()).filter(Boolean)
-  : projects.map(project => project.slug).filter(slug => captureWebGL || slug !== 'kharpocho')
+  : projects.map(project => project.slug)
 if (captureSlugs.some(slug => !/^[a-z0-9-]+$/.test(slug))) throw new Error('Invalid preview slug')
 await mkdir(output, { recursive: true })
 const browser = await chromium.launch({
@@ -60,13 +59,4 @@ try {
   await context.close()
 } finally {
   await browser.close()
-}
-if (!captureWebGL && !process.env.PREVIEW_SLUGS) {
-  // The existing project render remains complete on hosts with limited WebGL memory.
-  await sharp(path.join(root, 'projects/kharpocho/public/presentation/01-complete-mountain.png'))
-    .resize(1440, 900, { fit: 'contain', background: '#eee9df' })
-    .webp({ quality: 88, effort: 6 })
-    .toFile(path.join(output, 'kharpocho.webp'))
-  await writeVariants('kharpocho')
-  console.log('kharpocho: original project render, contained at 1440×900 (CAPTURE_WEBGL=1 for a live screenshot)')
 }
