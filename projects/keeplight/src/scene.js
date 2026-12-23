@@ -62,7 +62,7 @@ function play(stage) {
 }
 
 export default {
-  base: import.meta.env.BASE_URL, rig, play, lit: 'plate-lit.webp',
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play, lit: 'plate-lit.webp',
   art: { focusX: 0.8, focusY: 0.35, portraitFocusX: 0.86, portraitHeight: 0.6 },
   plate: { water: [0, 0.6, 0.72, 1], waterAmp: 0.0011 },
   effects: [
