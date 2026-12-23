@@ -1,10 +1,10 @@
 # Licences and credits
 
-This package combines original project work with CC0 PBR maps, separately licensed reference photographs and software dependencies. The licences below apply to their identified parts; no single blanket licence overrides third-party rights.
+This package combines original project work with Copernicus elevation and satellite data, CC0 rock detail, separately licensed reference photographs and software dependencies. The licences below apply to their identified parts; no single blanket licence overrides third-party rights.
 
-## Original model, texture maps and documentation — CC BY 4.0
+## Original model and documentation — CC BY 4.0
 
-The original Kharpocho reconstruction geometry, original procedural sand/plaster/timber material maps in `public/textures/`, original contributions in exported model assets in `public/assets/`, and original research/documentation text are licensed under the **Creative Commons Attribution 4.0 International licence**. Poly Haven-derived rock and stone maps are excluded from this grant and retain their CC0 provenance as described below.
+The original Kharpocho fort geometry and the original research and documentation text are licensed under the **Creative Commons Attribution 4.0 International licence**. The land data, the rock detail and the photographs below keep their own terms.
 
 [CC BY 4.0 summary](https://creativecommons.org/licenses/by/4.0/) · [Full legal text](https://creativecommons.org/licenses/by/4.0/legalcode)
 
@@ -16,19 +16,20 @@ Suggested credit:
 
 This licence grant does not include the reference photographs listed below, quoted or linked publications, trademarks, or dependencies. The model does not claim a precise measured record of the real monument.
 
-## Rock Face PBR maps — CC0
+## Land data — Copernicus
 
-- **Asset:** [Rock Face, Poly Haven](https://polyhaven.com/a/rock_face).
-- **Processing:** Dario Barresi.
-- **Photography:** Greg Zaal.
-- **Licence:** CC0; [Poly Haven asset licence](https://polyhaven.com/license) and [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-- **Included variants:** `rock-*` and `stone-*` maps in `public/textures/`, with embedded counterparts in exported GLBs.
-- **Specification:** 2K colour, OpenGL normal, roughness, ambient occlusion and height maps.
-- **Adjustments:** Colour desaturated and brightened to form rock and stone variants. These surfaces were not captured at Kharpocho.
+- **Elevation:** Copernicus DEM GLO-30. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under Copernicus by the European Union and ESA; all rights reserved.
+- **Colour:** contains modified Copernicus Sentinel data 2025 (Sentinel-2).
+- **Local files:** `public/land/`.
+- **Changes:** resampled, colour-corrected and sharpened; fine rock relief added around the fort; light and shadow computed from the result.
 
-Suggested provenance credit: “Rock Face,” Poly Haven; Dario Barresi (processing), Greg Zaal (photography); CC0. Colour adjusted for Kharpocho rock/stone variants.
+The organisations in charge of the Copernicus programme accept no liability for this use of the data and do not endorse it.
 
-The underlying CC0 source and its modified map variants are not claimed as original scans or relicensed as project-owned material. Preserve this provenance in texture or asset metadata when redistributing the package. The project's original procedural maps and original geometry retain the separate CC BY 4.0 grant above.
+## Rock Face — CC0
+
+- **Asset:** [Rock Face, Poly Haven](https://polyhaven.com/a/rock_face). Processing by Dario Barresi, photography by Greg Zaal.
+- **Licence:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Use:** close-up detail of the rock and the walls, with colour adjusted. It was not captured at Kharpocho.
 
 ## Original application and generation code — MIT
 
@@ -62,9 +63,9 @@ The MIT grant covers original application, interface and model-generation code, 
 - **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Aerial_view_of_Kharpocho_Fort.jpg).
 - **Licence:** [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Local file:** `public/references/aerial.jpg`.
-- **Changes to supplied source file:** None; the original photograph is supplied separately. Website layout may display it within a cropped frame and apply a reversible display treatment.
+- **Changes:** Resized for the web.
 
-Suggested credit: “Aerial view of Kharpocho Fort,” Hannan Balti, 2018, via Wikimedia Commons, CC BY-SA 4.0. Original source photograph unchanged.
+Suggested credit: “Aerial view of Kharpocho Fort,” Hannan Balti, 2018, via Wikimedia Commons, CC BY-SA 4.0. Resized.
 
 Retain the author, source and licence when redistributing this image. Adaptations of this photograph are subject to its share-alike terms. The image is not licensed under the project's CC BY 4.0 or MIT grants.
 
@@ -74,7 +75,7 @@ Retain the author, source and licence when redistributing this image. Adaptation
 - **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Skardu_Fort_Entrance_2024.jpg).
 - **Status:** [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
 - **Local file:** `public/references/entrance.jpg`.
-- **Changes to supplied source file:** None; the original photograph is supplied separately. Website layout may display it within a cropped frame and apply a reversible display treatment.
+- **Changes:** Resized for the web.
 
 Credit is retained as a provenance record: “Skardu Fort Entrance 2024,” MBurch, 2024, via Wikimedia Commons, CC0 1.0.
 
@@ -82,6 +83,6 @@ Credit is retained as a provenance record: “Skardu Fort Entrance 2024,” MBur
 
 DOAM inventory entries and the Max Klimburg chapter are cited and linked as research references. Their contents are not relicensed by this project. They are not included as project-owned assets.
 
-Three.js, Vite, glTF Transform, Meshoptimizer and other installed packages retain their own licences in their package directories. The web interface requests Cormorant Garamond and Manrope through Google Fonts; those font families retain their own font licences. Preserve applicable notices when redistributing dependencies or self-hosting fonts.
+Three.js, Vite and other installed packages keep their own licences in their package directories. The Archivo typeface in `public/fonts/` is licensed under the SIL Open Font License 1.1.
 
-Photographers, publishers, DOAM, Archnet and Wikimedia Commons have not been represented as endorsing this reconstruction.
+Photographers, publishers, DOAM, Archnet and Wikimedia Commons do not endorse this reconstruction.

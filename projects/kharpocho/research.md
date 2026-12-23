@@ -6,25 +6,25 @@ Research checked on 29 October 2026. This document distinguishes the references 
 
 The project interprets Kharpocho as a fort inseparable from its rocky setting: an irregular, largely barren hill between Skardu and the Indus, carrying an enclosure on an eastern shoulder beneath a higher ridge. The complete landform is included so its defensive position can be understood from base to summit and from different directions.
 
-The model is not a scientific terrain product, archaeological plan or reconstruction of one exact historical year. Published descriptions and photographs establish broad relationships and characteristic architecture. Modelling fills the space between those references. Its internal coordinates, slopes, room sizes, stones and paths are approximate.
+The land around the fort is measured: elevation from Copernicus DEM GLO-30 (one height every 30 metres) and colour from a Sentinel-2 picture taken in June 2025 (one pixel every 10 metres). Relief finer than that, including the cliffs under the walls, is generated and follows the measured slope.
 
-No survey DEM, satellite elevation raster, georeferenced orthophoto, laser scan, measured floor plan or photogrammetric mesh was incorporated. A reference image is not an elevation survey: foreshortening, lens perspective and incomplete visibility prevent exact inference of dimensions and hidden faces. The nominal metre scale supports consistent scene proportions only.
+The fort is not measured. No laser scan, floor plan or photogrammetric mesh was available. Published descriptions and photographs establish its position, its materials and its main parts; room sizes, wall lengths, stones and paths are approximate. The model does not stand for one exact historical year.
 
 ## Evidence register
 
 | Element | Reference support | Treatment in this model | Certainty and limit |
 | --- | --- | --- | --- |
 | Fort on an eastern shoulder | DOAM site 7818 describes the eastern face of Khardong hill and a watchtower above. The aerial view shows enclosure and ridge relationships. | Main fort sits east of the higher rocky crest; a modest watchtower ruin occupies the upper ridge. | Broad relationship supported; offset, ridge height and tower footprint inferred. |
-| Indus to the north; approach on the south | DOAM 7818 describes the hill between Skardu and the river, with southern access. | Northern river channel and sandy banks; narrow southern climbing route. | Orientation supported; present channel geometry and exact path alignment are contextual approximations. |
-| Whole rocky hill | Aerial photography reveals exposed rock, uneven ridges, broken slopes and sparse surface cover. | A continuous asymmetric terrain mesh, fractured outcrops, scree and eroded gullies. | Reference-informed silhouette; hidden surfaces, rock stratification and local relief are generated interpretation. |
+| Indus to the north; approach on the south | DOAM 7818 describes the hill between Skardu and the river, with southern access. Satellite colour shows the channel. |
+| Whole rocky hill | Copernicus elevation gives the shape. Aerial photography shows exposed rock and broken slopes. |
 | Irregular enclosing masonry | Aerial and entrance photographs show nonuniform surviving walls and exposed stone. | Uneven wall heights and damaged courses following the rock. | Architectural character supported; individual wall segments and damage patterns inferred. |
 | Cator-and-cribbage reinforcement | DOAM 8178 identifies thick timber-reinforced walls. Klimburg explains the regional construction system. | Horizontal timber bands, corner reinforcement, stone and earth infill. | Construction principle documented; each visible beam and joint is interpretive. |
 | Upper residential / lower military use | DOAM 8178 describes residential rooms above and barracks below. | Modest upper residential fabric and lower military spaces. | Functions documented; room plan, stair connections, exact placement and completeness inferred. |
 | Courtyard and water storage | DOAM 8178 records a courtyard water pond; 7818 also notes reservoir provision. | Small water-storage feature within the enclosure. | Presence supported; geometry, depth, lining and location inferred. |
 | Fortified entrance | MBurch's 2024 entrance photograph records a timber threshold and stone setting. | Aged gate, timber lintel, irregular masonry and approach steps. | Material and threshold character supported; exact reconstruction of every joint or earlier gate phase is not claimed. |
 | Panjtan mosque | DOAM 8178 identifies the mosque. Klimburg's fig. 139 reproduces a 1914 view and discusses prominent corbelled roof cornices at Skardu fort. | Small mosque with layered timber corbelling and an open, weathered crown. | Mosque and corbelled character documented; open crown, condition, dimensions and present arrangement are a visual interpretation, not a recovered roof design. |
-| Skardu settlement | The geographical context requires a valley settlement south of the hill. | Modest flat-roofed contextual buildings and sparse valley trees. | A visual scale cue; no street, parcel or individual building is represented as surveyed. |
-| Distant ranges and riverbanks | Photographs establish an arid mountain-valley setting. | Full 3D distant ridges, sandy deposits and muted water. | Environment is compositional context; it is not a mapped reconstruction of every surrounding peak. |
+| Skardu settlement | Satellite colour shows fields, trees and built ground. |
+| Distant ranges and riverbanks | Copernicus elevation out to 21 kilometres. |
 
 ## Sources
 
@@ -50,13 +50,13 @@ The chapter explains timber reinforcement, interlocking beams and stone or earth
 
 [Original file and author record on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aerial_view_of_Kharpocho_Fort.jpg)
 
-Photographed 1 April 2018. Used to study enclosure, ridge and landscape relationships. Although titled “aerial,” the author describes photographing from the mountain's top; it should not be treated as an orthographic drone survey. The original source photograph is supplied unchanged as `public/references/aerial.jpg`. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This photograph remains a separate reference work and is not relabelled as an original project asset.
+Photographed 1 April 2018. Used to study enclosure, ridge and landscape relationships. Although titled “aerial,” the author describes photographing from the mountain's top; it should not be treated as an orthographic drone survey. A resized copy is in `public/references/aerial.jpg`. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This photograph remains a separate reference work and is not relabelled as an original project asset.
 
 ### 5. MBurch — Skardu Fort Entrance 2024
 
 [Original file and author record on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skardu_Fort_Entrance_2024.jpg)
 
-Photographed 14 May 2024. Used for the entry threshold, stone and timber relationship, and weathering. The original source photograph is supplied unchanged as `public/references/entrance.jpg`. Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Camera geotags and device elevation are not used as surveyed control points.
+Photographed 14 May 2024. Used for the entry threshold, stone and timber relationship, and weathering. A resized copy is in `public/references/entrance.jpg`. Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Camera geotags and device elevation are not used as surveyed control points.
 
 ## Conflicts and unresolved questions
 
@@ -66,25 +66,23 @@ The resulting scene combines surviving character and restrained completion of mi
 
 The following remain uncertain in the model:
 
-- Exact mountain perimeter, height, cross-sections and hidden cliff geometry.
+- Cliff detail finer than the 30-metre elevation grid.
 - Absolute fort dimensions, orientation of individual rooms and detailed wall thickness changes.
 - Precise positions and extents of residential rooms, barracks, storage, reservoirs and vanished passages.
 - Roof completeness, mosque crown and proportions of missing timber work.
 - The original form and successive changes of the gate and approach.
 - Age, cause and distribution of the damage shown in generated masonry.
-- River position, braiding and water colour for any particular season or historical date.
+- River position and water colour at any date other than June 2025.
 - Historical vegetation, settlement density and building distribution in the valley.
 
-## Material and landscape interpretation
+## Material and landscape
 
-Rock and stone variants use the 2K photogrammetry PBR set [Rock Face, Poly Haven](https://polyhaven.com/a/rock_face), processed by Dario Barresi and photographed by Greg Zaal, under [CC0](https://polyhaven.com/license). The set provides colour, OpenGL normal, roughness, ambient occlusion and height maps. Colour was desaturated and brightened for the reconstruction's rock/stone variants. This is a general rock reference material, not a scan of the actual Kharpocho hill or its masonry.
+Close-up rock and stone use [Rock Face, Poly Haven](https://polyhaven.com/a/rock_face), processed by Dario Barresi and photographed by Greg Zaal, under [CC0](https://polyhaven.com/license). It is a general rock surface, not a scan of the hill or of its masonry.
 
-Other maps—sand, plaster and timber—are original procedural studies. Their surface variation conveys age and scale without claiming a geological or conservation diagnosis. Larger folds, ridges and fractures are modelled geometry. Material provenance metadata should retain the Poly Haven asset title and URL, processing and photography credits, CC0 licence, 2K map specification and recorded colour adjustments separately from the original geometry's CC BY 4.0 attribution.
-
-The palette stays within weathered greys, charcoal, sand and dusty brown. Vegetation is concentrated sparsely on the valley floor; exposed mountain slopes remain predominantly barren. Golden-hour light, haze and a small amount of drifting dust serve presentation. They are not evidence of a historic climate, a specific time of year or measured atmospheric conditions.
+Ground colour comes from the satellite picture. Sun position, haze, clouds and night lighting are set for atmosphere, not measured.
 
 ## Updating the reconstruction responsibly
 
-A future measured survey should replace the terrain and building controls before finer decorative additions are treated as improvements in authenticity. Useful next inputs would include a licensed georeferenced terrain model, photographs covering all hill faces, a conservation plan with dimensions, documented mosque and gate surveys, and dated images that distinguish successive building phases.
+A measured survey of the walls should come before finer decoration. The most useful next inputs would be a conservation plan with dimensions, measured mosque and gate surveys, photographs covering every face of the hill, and dated images that separate the building phases.
 
 When a feature changes, record its source and whether it is observed, described, inferred or contextual. Keep the reference files and licences separate from newly created assets. Preserve this uncertainty statement when sharing renders, models or educational derivatives.
