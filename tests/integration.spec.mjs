@@ -5,6 +5,8 @@ const galleryCards = page => page.locator('#project-grid article.project-card')
 const previewFor = (page, slug) => page.locator(`#project-grid [data-project-slug="${slug}"] .live-preview`)
 const visibleCategory = (page, category) => page.locator(`button[data-category="${category}"]:visible`).first()
 const authoredSlugs = ['aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
+// The gallery shows one collection after another.
+const collectionSlugs = ['raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'grotto', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'snowline', 'cascade', 'crimson-heights', 'thermal', 'cloud-pasture', 'lime-courtyard', 'aki', 'stillwater', 'between-strokes', 'quiet-force', 'skardu', 'pine-tide', 'cinnabar', 'cloudspire', 'long-path', 'ember-ridge', 'last-departure', 'threadwood', 'kharpocho', 'butterly']
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -86,7 +88,7 @@ test('the illustrated homepage and templates gallery keep their own content', as
   await expect(page.locator('#template-title')).toBeVisible()
   await expect(page.locator('aside, #about, #featured, .closing-section, .home-playground, .library-sidebar')).toHaveCount(0)
   await expect(galleryCards(page)).toHaveCount(authoredSlugs.length)
-  expect(await galleryCards(page).evaluateAll(cards => cards.map(card => card.dataset.projectSlug))).toEqual(authoredSlugs)
+  expect(await galleryCards(page).evaluateAll(cards => cards.map(card => card.dataset.projectSlug))).toEqual(collectionSlugs)
   for (const slug of authoredSlugs) await expect(previewFor(page, slug)).toHaveCount(1)
   await expect(page.locator('#project-grid')).not.toContainText(/Forma Studio|Meet Morrow|Quiet Folio|Pebble|Fieldnotes|Mono Portfolio/)
   await decodedImages(page, '#project-grid img')
@@ -541,6 +543,7 @@ test('browsing posters and filtering reuses cards without requesting projects', 
   await page.goto('./templates.html')
   const original = await previewFor(page, 'aki').elementHandle()
   await expect(page.locator('button[data-preview-mode="still"]')).toHaveAttribute('aria-pressed', 'true')
+  await original.scrollIntoViewIfNeeded()
   await expect.poll(() => original.evaluate(el => el.querySelector('img').currentSrc)).toMatch(/aki-480\.webp$/)
   for (const slug of authoredSlugs.slice(0, 13)) {
     await previewFor(page, slug).evaluate(el => el.scrollIntoView({ behavior: 'instant' }))
@@ -585,6 +588,7 @@ test('phone navigation keeps categories accessible and plays a poster from searc
   await expect(galleryCards(page).first().locator('.lp-stage')).toBeInViewport({ ratio: 1 })
   await galleryCards(page).last().scrollIntoViewIfNeeded()
   await expect(page.locator('#search')).toBeInViewport()
+  await page.getByRole('button', { name: 'Everything' }).click()
   await page.locator('#search').fill('woodblock')
   await expect(galleryCards(page)).toHaveCount(1)
   const preview = previewFor(page, 'pine-tide')
