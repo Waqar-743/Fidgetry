@@ -1,0 +1,18 @@
+@font-face { font-family: 'Alfa Slab One'; src: url('/fonts/alfaslab-normal-400.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Figtree'; src: url('/fonts/figtree-normal-300-900.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+:root { --sky: #f7f3ec; --ink: #17171a; --hold: #2446ff; --pause-bg: #17171a; color-scheme: light; }
+body { font: 500 17px/1.45 'Figtree', sans-serif; }
+.hero { cursor: pointer; overflow: hidden; }
+.stage { z-index: 3; background: none; pointer-events: none; will-change: auto; } .paint { display: none; }
+/* Screw holes in the plywood. */
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(circle, #d8d0c2 0 2.4px, transparent 3px) 0 0 / 58px 58px, #f7f3ec; }
+h1 { position: absolute; z-index: 0; inset: clamp(70px, 11vh, 110px) 0 auto; font: 400 min(33vw, 43vh)/.86 'Alfa Slab One', serif; color: var(--hold); text-align: center; letter-spacing: -.015em; }
+.line { display: block; white-space: nowrap; } .letter { display: inline-block; transform-origin: 50% 100%; transition: color .25s; } .letter:hover { color: #ff3f7f; }
+.climber, .shade { position: absolute; z-index: 1; left: 0; top: 0; transform-origin: 81.2% 1.8%; pointer-events: none; opacity: 0; } [data-ready='true'] .climber { opacity: 1; } .shade { filter: brightness(0); } [data-ready='true'] .shade { opacity: .2; }
+.brand { position: absolute; z-index: 4; left: var(--pad); top: clamp(18px, 3.4vh, 32px); display: flex; align-items: center; gap: 11px; font: 400 22px/1 'Alfa Slab One', serif; text-decoration: none; }
+.brand i { width: 34px; height: 34px; background: currentColor; -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.foot { position: absolute; z-index: 4; left: var(--pad); right: calc(var(--pad) + 60px); bottom: clamp(16px, 3.4vh, 30px); display: flex; align-items: center; gap: 34px; pointer-events: none; } .foot p { max-width: 42ch; } .foot .tally { margin-left: auto; text-align: right; max-width: 30ch; } .tally b { display: block; white-space: nowrap; font: 400 20px/1.2 'Alfa Slab One', serif; }
+.go { flex: none; pointer-events: auto; min-height: 58px; padding: 0 32px; background: #ffc21f; font: 400 19px/1 'Alfa Slab One', serif; border-radius: 30px 22px 34px 18px / 24px 34px 20px 30px; box-shadow: 0 6px 0 #c98f00; transition: transform .15s, box-shadow .15s, border-radius .5s var(--glide); } .go:hover { border-radius: 18px 34px 22px 30px / 34px 20px 30px 24px; transform: translateY(-2px); box-shadow: 0 8px 0 #c98f00; } .go:active { transform: translateY(6px); box-shadow: 0 0 0 #c98f00; }
+@media (max-width: 1100px) and (min-aspect-ratio: 1/1) { .foot .tally { display: none; } }
+@media (max-aspect-ratio: 1/1) { h1 { inset: 72px 0 auto; font-size: min(58vw, 24vh); line-height: .8; } .pair { display: block; } .foot { flex-direction: column; align-items: flex-start; gap: 12px; } .foot .tally { margin: 0; text-align: left; order: -1; } .foot p { font-size: 16px; } .foot > p:not(.tally) { display: none; } .foot { flex-direction: row; align-items: center; gap: 18px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { h1 { inset: 46px 0 auto; font-size: min(30vw, 40vh); } .foot p { font-size: 14px; } .go { min-height: 46px; font-size: 16px; } .foot { bottom: 10px; } }
