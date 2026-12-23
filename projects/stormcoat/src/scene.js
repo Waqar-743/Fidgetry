@@ -78,7 +78,7 @@ function play(stage) {
 
 const crow = { depth: 0.8 }
 export default {
-  base: import.meta.env.BASE_URL, rig, play,
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play,
   art: { focusX: 0.78, focusY: 0.2, portraitFocusX: 0.78, portraitHeight: 0.62 },
   layers: {
     'cloak-tail': { depth: 0.6, sway: [0.03, 7, 3.6, 0], anchor: [0.04, 0.3, 1, 0] },
