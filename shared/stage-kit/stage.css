@@ -24,7 +24,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 /* Short screens get the full composition and scroll to it, instead of a squashed one. */
 @media (max-aspect-ratio: 1/1) and (max-height: 679px) { .hero { min-height: 680px; touch-action: pan-y; } }
-@media (max-height: 539px) { .hero { touch-action: pan-y; } }
+@media (max-height: 539px) and (min-aspect-ratio: 1/1) { .hero { min-height: 340px; } }
 
 /* On tall screens the gallery's back button would sit on the logo, so it becomes a tab on the left edge. */
 @media (max-aspect-ratio: 1/1) {
