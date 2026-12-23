@@ -89,7 +89,7 @@ function play(stage) {
 
 const flower = { depth: 0.6, sway: [0.004, 3, 1.4, 0], anchor: [0.5, 1, 0, -1] }
 export default {
-  base: import.meta.env.BASE_URL, rig, play,
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play,
   art: { focusX: 0.85, focusY: 0.35, portraitFocusX: 0.68, portraitHeight: 0.6 },
   plate: { glow: [0.31, 0.2, 0.3, 0.1], glowColor: [1, 0.65, 0.3] },
   layers: { arrow: {}, visor: {}, ...Object.fromEntries([1, 2, 3, 4, 5, 6].map(i => [`flower-${i}`, flower])) },
