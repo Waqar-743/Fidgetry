@@ -55,7 +55,7 @@ function play(stage) {
 }
 
 export default {
-  base: import.meta.env.BASE_URL, rig, play,
+  base: import.meta.env.BASE_URL, film: 'film.mp4', rig, play,
   art: { focusX: 0.62, focusY: 0.9, portraitFocusX: 0.76, portraitHeight: 0.56, portraitLift: 0.13 },
   plate: { water: [-0.1, 0.675, 1.1, 1], waterAmp: 0.0021, glow: [0.689, 0.368, 0.13, 0.2], glowColor: [1, 0.62, 0.2] },
   layers: { boat: {}, reflection: { alpha: 0.42, tint: [0.75, 0.32, 0.2], sway: [0.012, 9, 2.2, 0], anchor: [0.5, 1, 0, -1.2] }, 'pine-front': { depth: 1.4, sway: [0.007, 5, 0.9, 0], anchor: [1, 0.3, -1.1, 0] } },
