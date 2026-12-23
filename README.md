@@ -33,6 +33,8 @@ One of the first places in Fidgetry was a little pixel forest called [SlowPlay](
 
 On the hillside in [AKI](https://slow-play-xi.vercel.app/projects/aki/), turn up the wind and follow the leaves. In [Grotto](https://slow-play-xi.vercel.app/projects/grotto/), put on headphones and mix the sounds of the cave. In [Butterly](https://slow-play-xi.vercel.app/projects/butterly/), give a butter-cookie tin a spin.
 
+Newer scenes move like film. In [Voltcat](https://slow-play-xi.vercel.app/projects/voltcat/), a lightning-blue leopard walks through the rain and catches you sneaking past. In [Windowseat](https://slow-play-xi.vercel.app/projects/windowseat/), you set the speed of a night train. Hold the pedal in [Redline](https://slow-play-xi.vercel.app/projects/redline/), but warn the neighbours first.
+
 Those experiments grew into a collection of illustrated scenes, storefronts and 3D spaces. They share a front door. On the [homepage](https://slow-play-xi.vercel.app/), drag Dot across the playground, click to jump, then change the light.
 
 ## Explore the gallery
@@ -40,7 +42,7 @@ Those experiments grew into a collection of illustrated scenes, storefronts and 
 1. Open the [gallery](https://slow-play-xi.vercel.app/templates.html). Start with the posters. You can browse them without loading a series of interactive scenes.
 2. Press `/` and search for **Pine Tide**. Choose **Play** to watch the pines move above the sea. Switch between **Desktop** and **Mobile** to see how the composition changes.
 3. Clear the search and pick a collection, such as **Shops & fashion**, **Software & games** or **3D design**. Add **Heroes** to narrow it further, then enlarge a scene. Use the arrow keys to move through the filtered collection. Press `Esc` to return to your card.
-4. For a different sense of scale, open [Kharpocho Fort](https://slow-play-xi.vercel.app/projects/kharpocho/) and fly along the ridge.
+4. For a different sense of scale, open [Kharpocho Fort](https://slow-play-xi.vercel.app/projects/kharpocho/) and press **Fly the valley**. The ground is real elevation and satellite data, and the slider moves the sun.
 
 Only one gallery preview runs at a time. Embedded 3D previews start at low quality. The gallery respects reduced motion and lets you choose when to play.
 
