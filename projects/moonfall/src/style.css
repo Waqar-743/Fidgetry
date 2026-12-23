@@ -18,3 +18,4 @@ h1 { font-weight: 800; font-size: clamp(56px, 7.7vw, 148px); line-height: .88; l
 .line { position: absolute; left: var(--pad); bottom: 34px; font-weight: 700; font-size: 20px; pointer-events: none; text-shadow: 0 0 14px #000, 0 0 4px #000; }
 @media (max-aspect-ratio: 1/1) { .copy { top: 76px; right: var(--pad); width: auto; } h1 { font-size: clamp(50px, 15vw, 124px); } .copy p { margin-top: 12px; } .row { margin-top: 16px; } .date { font-size: 14px; max-width: 34vw; text-align: right; line-height: 1.2; top: 22px; } .line { bottom: 26px; } }
 @media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 64px; } h1 { font-size: 54px; } .copy p { margin-top: 8px; font-size: 14.5px; line-height: 1.35; } .row { margin-top: 12px; } .want { min-height: 46px; } .line { bottom: 14px; font-size: 16px; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { h1 { font-size: 40px; } .line { display: none; } }
