@@ -447,7 +447,7 @@ export default function ButterlyShowcase() {
         </button>
 
         {/* Hero Lower Control Strip (z-7, zero collision with 3D tin above) */}
-        <div className="absolute inset-x-0 bottom-0 z-[7] px-4 sm:px-8 md:px-14 pb-5 md:pb-8">
+        <div className="hero-strip absolute inset-x-0 bottom-0 z-[7] px-4 sm:px-8 md:px-14 pb-5 md:pb-8">
           <div className="grid grid-cols-1 md:grid-cols-3 items-end gap-4 md:gap-6">
             {/* Bottom-Left: Interactive View Thumbnails + Attributable Review */}
             <div className="hidden md:flex flex-col gap-3 max-w-[360px]">
@@ -498,7 +498,7 @@ export default function ButterlyShowcase() {
                   />
                 </button>
 
-                <div className="text-xs text-white/80 leading-snug">
+                <div className="view-help text-xs text-white/80 leading-snug">
                   <p className="font-bold text-white">
                     {viewMode === 'tin' ? 'Full Tin View' : 'Cookie Close-Up'}
                   </p>
@@ -602,7 +602,7 @@ export default function ButterlyShowcase() {
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="turn-arrows flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => stageRef.current?.nudgeRotation(-Math.PI / 2)}
