@@ -6,15 +6,15 @@
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
     "note": "Fidgetry is the primary website, evolved from the original Framefolio homepage.",
     "featured": [
+      "voltcat",
+      "windowseat",
+      "redline",
       "unhand",
-      "threadline",
-      "understory",
       "moonfall",
       "slowboat",
       "singular",
       "pine-tide",
-      "butterly",
-      "mehr"
+      "butterly"
     ]
   },
   "incorporatedBranches": [
@@ -79,6 +79,171 @@
     }
   ],
   "projects": [
+    {
+      "slug": "voltcat",
+      "title": "Voltcat",
+      "description": "A lightning-blue cat guards the network and watches your cursor. Try to sneak past it.",
+      "thumbnail": "assets/previews/voltcat.webp",
+      "type": "hero",
+      "collection": "software",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "cat",
+        "lightning",
+        "security",
+        "network",
+        "video",
+        "Threat detection"
+      ],
+      "caption": {
+        "tags": "threat detection · try to sneak past",
+        "text": "A lightning-blue cat guards the network and watches your cursor. Try to sneak past it."
+      },
+      "home": {
+        "alt": "Voltcat: a glowing electric cat in the dark",
+        "title": "Voltcat",
+        "text": "Try to sneak past the cat. It keeps count."
+      }
+    },
+    {
+      "slug": "windowseat",
+      "title": "Windowseat",
+      "description": "A night train under a sky full of stars. Slow it down for the horses, or tap the sky and make a wish.",
+      "thumbnail": "assets/previews/windowseat.webp",
+      "type": "hero",
+      "collection": "travel",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "train",
+        "night",
+        "stars",
+        "horses",
+        "video",
+        "Night trains"
+      ],
+      "caption": {
+        "tags": "night trains · set the speed, make a wish",
+        "text": "A night train under a sky full of stars. Slow it down for the horses, or tap the sky and make a wish."
+      },
+      "home": {
+        "alt": "Windowseat: a night train below a starry sky",
+        "title": "Windowseat",
+        "text": "Slow the train, pull the whistle, wish on a star."
+      }
+    },
+    {
+      "slug": "redline",
+      "title": "Redline",
+      "description": "An angry orange car with the engine running. Hold the pedal, pick a paint and wake the neighbours.",
+      "thumbnail": "assets/previews/redline.webp",
+      "type": "hero",
+      "collection": "shops",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "car",
+        "racing",
+        "engine",
+        "sound",
+        "video",
+        "Hand-built cars"
+      ],
+      "caption": {
+        "tags": "hand-built cars · hold to rev",
+        "text": "An angry orange car with the engine running. Hold the pedal, pick a paint and wake the neighbours."
+      },
+      "home": {
+        "alt": "Redline: an orange sports car with its lights on",
+        "title": "Redline",
+        "text": "Hold the pedal and wake the neighbours."
+      }
+    },
+    {
+      "slug": "jadewater",
+      "title": "Jadewater",
+      "description": "A tea house past the second waterfall. Stay longer and the whole valley steeps with the leaves.",
+      "thumbnail": "assets/previews/jadewater.webp",
+      "type": "hero",
+      "collection": "food",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "tea",
+        "waterfall",
+        "boat",
+        "china",
+        "video",
+        "Mountain tea house"
+      ],
+      "caption": {
+        "tags": "mountain tea house · choose how long to steep",
+        "text": "A tea house past the second waterfall. Stay longer and the whole valley steeps with the leaves."
+      }
+    },
+    {
+      "slug": "badair",
+      "title": "Badair",
+      "description": "A masked traveller in an ash storm and the coat that survives it. Change the shell, then turn up the wind.",
+      "thumbnail": "assets/previews/badair.webp",
+      "type": "hero",
+      "collection": "shops",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "jacket",
+        "storm",
+        "mask",
+        "ash",
+        "outerwear",
+        "video",
+        "Storm clothing"
+      ],
+      "caption": {
+        "tags": "storm clothing · make the weather worse",
+        "text": "A masked traveller in an ash storm and the coat that survives it. Change the shell, then turn up the wind."
+      }
+    },
+    {
+      "slug": "holdfast",
+      "title": "Holdfast",
+      "description": "The headline is the climbing wall. Tap a letter and she goes for it. Miss, and she comes off.",
+      "thumbnail": "assets/previews/holdfast.webp",
+      "type": "hero",
+      "collection": "wellness",
+      "tools": [
+        "React",
+        "Canvas",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "climbing",
+        "sport",
+        "bouldering",
+        "gym",
+        "Climbing gym"
+      ],
+      "caption": {
+        "tags": "climbing gym · pick her next hold",
+        "text": "The headline is the climbing wall. Tap a letter and she goes for it. Miss, and she comes off."
+      }
+    },
     {
       "slug": "unhand",
       "title": "Unhand",
@@ -883,20 +1048,28 @@
       "ref": "kharpocho/immersive-360",
       "sha": "598693e5969f2089d9b2fd5921883e52f6b5557f",
       "sourceDirectory": "kharpocho-explorer",
-      "title": "Kharpocho Explorer",
-      "description": "Explore Kharpocho Fort and its mountain ridge with an interactive 3D viewer and free flight.",
-      "thumbnail": "projects/kharpocho/presentation/01-complete-mountain.png",
+      "title": "Kharpocho",
+      "description": "The fort above Skardu, on real ground. Fly down the Indus and pick the hour of the day.",
+      "thumbnail": "assets/previews/kharpocho.webp",
       "type": "experience",
       "collection": "3d",
       "tools": [
         "Three.js",
-        "3D environment",
+        "Real terrain",
         "Free flight"
       ],
       "caption": {
-        "tags": "3D · exploration",
-        "text": "Orbit the fort, follow the ridge, or take a free flight."
-      }
+        "tags": "3D · fly the valley",
+        "text": "Walk around the walls, move the sun, or take off over the Indus."
+      },
+      "searchTerms": [
+        "fort",
+        "skardu",
+        "indus",
+        "mountains",
+        "explorer",
+        "Pakistan"
+      ]
     },
     {
       "slug": "raah",

@@ -4,9 +4,9 @@ const internalFailures = new WeakMap()
 const galleryCards = page => page.locator('#project-grid article.project-card')
 const previewFor = (page, slug) => page.locator(`#project-grid [data-project-slug="${slug}"] .live-preview`)
 const visibleCategory = (page, category) => page.locator(`button[data-category="${category}"]:visible`).first()
-const authoredSlugs = ['unhand', 'threadline', 'keeplight', 'moonfall', 'understory', 'slowboat', 'kiri', 'stormcoat', 'stillstanding', 'rampart', 'outonalimb', 'singular', 'aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
+const authoredSlugs = ['voltcat', 'windowseat', 'redline', 'jadewater', 'badair', 'holdfast', 'unhand', 'threadline', 'keeplight', 'moonfall', 'understory', 'slowboat', 'kiri', 'stormcoat', 'stillstanding', 'rampart', 'outonalimb', 'singular', 'aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
 // The gallery shows one collection after another.
-const collectionSlugs = ['unhand', 'threadline', 'keeplight', 'moonfall', 'grotto', 'arcade', 'stormcoat', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'singular', 'kharpocho', 'butterly', 'understory', 'aki', 'stillwater', 'between-strokes', 'quiet-force', 'stillstanding', 'rampart', 'slowboat', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'snowline', 'cascade', 'crimson-heights', 'thermal', 'cloud-pasture', 'lime-courtyard', 'kiri', 'skardu', 'pine-tide', 'outonalimb', 'cinnabar', 'cloudspire', 'long-path', 'ember-ridge', 'last-departure', 'threadwood']
+const collectionSlugs = ['voltcat', 'unhand', 'threadline', 'keeplight', 'moonfall', 'grotto', 'arcade', 'redline', 'badair', 'stormcoat', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'singular', 'kharpocho', 'butterly', 'holdfast', 'understory', 'aki', 'stillwater', 'between-strokes', 'quiet-force', 'stillstanding', 'rampart', 'windowseat', 'slowboat', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'snowline', 'cascade', 'crimson-heights', 'thermal', 'cloud-pasture', 'lime-courtyard', 'jadewater', 'kiri', 'skardu', 'pine-tide', 'outonalimb', 'cinnabar', 'cloudspire', 'long-path', 'ember-ridge', 'last-departure', 'threadwood']
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -148,8 +148,8 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'raah', 'mehr', 'try-the-look', 'tarrow'])
   await expect(visibleCategory(page, 'Templates')).toHaveAttribute('aria-pressed', 'true')
   await visibleCategory(page, 'Hero Sections').click()
-  await expect(cards).toHaveCount(36)
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['unhand', 'threadline', 'keeplight', 'moonfall', 'understory', 'slowboat', 'kiri', 'stormcoat', 'stillstanding', 'rampart', 'outonalimb', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'offcut'])
+  await expect(cards).toHaveCount(42)
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['voltcat', 'windowseat', 'redline', 'jadewater', 'badair', 'holdfast', 'unhand', 'threadline', 'keeplight', 'moonfall', 'understory', 'slowboat', 'kiri', 'stormcoat', 'stillstanding', 'rampart', 'outonalimb', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'offcut'])
   await expect(page.locator('button[data-category="Websites"]')).toHaveCount(0)
   await expect(page).toHaveURL(/category=hero-sections/)
   await page.goBack()
@@ -158,8 +158,8 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   await page.locator('#reset-filters').click()
   await expect(cards).toHaveCount(authoredSlugs.length)
   await page.locator('#sort').selectOption('az')
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'between-strokes', 'butterly', 'lime-courtyard', 'cascade', 'cedar-gate', 'cinnabar', 'cloud-pasture', 'cloudspire', 'crimson-heights', 'driftpass', 'ember-ridge', 'goldrift', 'grotto', 'harvest-rail', 'keeplight', 'kharpocho', 'kiri', 'last-departure', 'long-path', 'mehr', 'moonfall', 'offcut', 'outonalimb', 'pine-tide', 'quiet-force', 'raah', 'rampart', 'singular', 'skardu', 'slowboat', 'arcade', 'snowline', 'stillstanding', 'stillwater', 'stormcoat', 'tarrow', 'thermal', 'threadline', 'threadwood', 'try-the-look', 'understory', 'unhand', 'windward'])
-  await expect(page.locator('#result-count')).toContainText('44')
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['aki', 'badair', 'between-strokes', 'butterly', 'lime-courtyard', 'cascade', 'cedar-gate', 'cinnabar', 'cloud-pasture', 'cloudspire', 'crimson-heights', 'driftpass', 'ember-ridge', 'goldrift', 'grotto', 'harvest-rail', 'holdfast', 'jadewater', 'keeplight', 'kharpocho', 'kiri', 'last-departure', 'long-path', 'mehr', 'moonfall', 'offcut', 'outonalimb', 'pine-tide', 'quiet-force', 'raah', 'rampart', 'redline', 'singular', 'skardu', 'slowboat', 'arcade', 'snowline', 'stillstanding', 'stillwater', 'stormcoat', 'tarrow', 'thermal', 'threadline', 'threadwood', 'try-the-look', 'understory', 'unhand', 'voltcat', 'windowseat', 'windward'])
+  await expect(page.locator('#result-count')).toContainText('50')
   await page.reload()
   await expect(page.locator('#sort')).toHaveValue('az')
 })
@@ -174,11 +174,11 @@ test('collections separate the gallery, combine with types and survive Back', as
   await page.getByRole('button', { name: /^Shops & fashion/ }).click()
   await expect(page).toHaveURL(/collection=shops/)
   await expect(headings).toHaveCount(1)
-  await expect(cards).toHaveCount(6)
+  await expect(cards).toHaveCount(8)
   await visibleCategory(page, 'Hero Sections').click()
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['stormcoat', 'offcut'])
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['redline', 'badair', 'stormcoat', 'offcut'])
   await page.goBack()
-  await expect(cards).toHaveCount(6)
+  await expect(cards).toHaveCount(8)
   await page.locator('#reset-filters').click()
   await expect(headings).toHaveCount(8)
   await page.locator('#sort').selectOption('az')
@@ -442,17 +442,16 @@ for (const project of [
       await expect.poll(() => page.evaluate(() => Boolean(window.kharpocho?.state.ready)), { timeout: 60_000 }).toBe(true)
       await expect(page.locator('#loading')).toBeHidden()
       await expect(page.locator('#error')).toBeHidden()
-      await page.getByRole('button', { name: 'Controls', exact: true }).click()
       await page.getByRole('button', { name: 'Free flight', exact: true }).click()
       await expect(page.getByRole('button', { name: 'Free flight', exact: true })).toHaveAttribute('aria-pressed', 'true')
-      await page.getByRole('button', { name: 'Reconstruction & downloads', exact: true }).click()
+      await page.getByRole('button', { name: 'Gate', exact: true }).click()
+      await expect(page.getByRole('button', { name: 'Free flight', exact: true })).toHaveAttribute('aria-pressed', 'false')
+      await expect(page.getByRole('button', { name: 'Gate', exact: true })).toHaveAttribute('aria-pressed', 'true')
+      await page.getByRole('button', { name: 'About the fort', exact: true }).click()
       await expect(page.locator('#about-dialog')).toBeVisible()
       await decodedImages(page, '#about-dialog img')
-      const download = page.getByRole('link', { name: /Complete 3D scene/ })
-      expect(new URL(await download.getAttribute('href'), page.url()).pathname)
-        .toBe(new URL('assets/kharpocho-complete.glb', destination).pathname)
       await page.keyboard.press('Escape')
-      await page.keyboard.press('Escape')
+      await expect(page.locator('#about-dialog')).toBeHidden()
     } else {
       await decodedImages(page)
     }

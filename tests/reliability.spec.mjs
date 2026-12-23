@@ -11,7 +11,7 @@ test('search handles partial slugs, unordered terms, accents and category aliase
     await expect(page.locator('#pine-tide')).toBeVisible()
   }
   await search.fill('heroes')
-  await expect(page.locator('.project-card')).toHaveCount(36)
+  await expect(page.locator('.project-card')).toHaveCount(42)
   await search.fill('mahr')
   await expect(page.locator('#mehr')).toBeVisible()
   await search.fill('p\u00edne')
@@ -22,7 +22,7 @@ test('gallery remains navigable when its data script fails', async ({ page }) =>
   await page.route('**/projects.js', route => route.abort())
   await page.goto('./templates.html')
   const directory = page.locator('.catalog-fallback')
-  await expect(directory.locator('li a')).toHaveCount(44)
+  await expect(directory.locator('li a')).toHaveCount(50)
   await directory.getByText('Pine Tide', { exact: true }).click()
   await expect(page.locator('.hero')).toHaveAttribute('data-ready', 'true')
 })
