@@ -1,0 +1,20 @@
+@font-face { font-family: 'Archivo'; src: url('/fonts/archivo-normal-100-900.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --sky: #2f3337; --ink: #f3f6f7; --signal: #e8ff3a; }
+body { font: 440 17px/1.5 'Archivo', sans-serif; }
+.hero { cursor: crosshair; }
+header { position: absolute; left: var(--pad); right: var(--pad); top: clamp(18px, 3.5vh, 34px); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 850; font-size: 22px; letter-spacing: -.03em; text-decoration: none; }
+.brand i { width: 34px; height: 34px; background: var(--signal); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.bag { font-weight: 600; text-align: right; }
+.copy { position: absolute; left: var(--pad); top: clamp(84px, 14vh, 150px); width: min(820px, 54vw); pointer-events: none; }
+h1 { font-weight: 880; font-size: clamp(62px, 8.9vw, 172px); line-height: .82; letter-spacing: -.065em; text-wrap: balance; }
+.copy p { margin-top: 26px; max-width: 42ch; font-size: clamp(16px, 1.25vw, 19px); }
+.shop { position: absolute; left: var(--pad); bottom: clamp(20px, 5vh, 44px); width: min(500px, 46vw); cursor: auto; }
+.weather { display: flex; gap: 22px; } .weather button { font-weight: 800; font-size: clamp(20px, 1.8vw, 27px); letter-spacing: -.035em; min-height: 44px; opacity: .55; transition: opacity .2s; } .weather button:hover { opacity: 1; } .weather button[aria-pressed='true'] { opacity: 1; color: var(--signal); }
+.verdict { margin: 6px 0 18px; }
+.buy { display: flex; gap: 8px; } .buy div { display: flex; background: #14171a; } .buy div button { width: 48px; min-height: 54px; font-weight: 700; transition: background .2s; } .buy div button:hover { background: #2c3237; } .buy div button[aria-pressed='true'] { background: var(--ink); color: #14171a; }
+.add { flex: 1; padding: 0 20px; background: var(--signal); color: #14171a; font-weight: 800; transition: background .2s; } .add:hover { background: #fff; } .add:active { transform: translateY(2px); }
+.strikes { position: absolute; right: calc(var(--pad) + 56px); bottom: 32px; font-weight: 600; text-align: right; pointer-events: none; text-shadow: 0 0 10px #000; }
+@media (max-aspect-ratio: 1/1) { .copy { top: 74px; right: var(--pad); width: auto; } h1 { font-size: clamp(60px, 18vw, 150px); } .copy p { margin-top: 14px; } .shop { width: auto; right: var(--pad); bottom: 74px; } .strikes { right: auto; left: var(--pad); bottom: 32px; } .verdict { margin: 0 0 10px; } .bag { font-size: 14px; line-height: 1.25; max-width: 40vw; } }
+@media (max-width: 420px) { .buy div button { width: 40px; } .add { padding: 0 8px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 62px; } h1 { font-size: 60px; } .copy p { margin-top: 10px; font-size: 14.5px; line-height: 1.35; } .shop { bottom: 12px; } .verdict { margin: 0 0 8px; font-size: 15px; } .buy div button { min-height: 44px; width: 44px; } .strikes { display: none; } }

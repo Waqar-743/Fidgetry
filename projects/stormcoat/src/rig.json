@@ -1,0 +1,99 @@
+{
+  "width": 2048,
+  "height": 1280,
+  "quiet": "left",
+  "layers": [
+    {
+      "file": "cloak-tail.webp",
+      "x": 0.72265625,
+      "y": 0.1109375,
+      "w": 0.26611328125,
+      "h": 0.2546875,
+      "z": 1,
+      "pivot": [
+        0.06,
+        0.28
+      ],
+      "note": "Attach behind shoulder"
+    },
+    {
+      "file": "figure.webp",
+      "x": 0.6435546875,
+      "y": 0.06171875,
+      "w": 0.166015625,
+      "h": 0.63046875,
+      "z": 2,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "Keep silhouette clear"
+    },
+    {
+      "file": "crow-1.webp",
+      "x": 0.505859375,
+      "y": 0.2078125,
+      "w": 0.03662109375,
+      "h": 0.065625,
+      "z": 3,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "Keep silhouette clear"
+    },
+    {
+      "file": "crow-2.webp",
+      "x": 0.3857421875,
+      "y": 0.29921875,
+      "w": 0.06005859375,
+      "h": 0.0453125,
+      "z": 4,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "Keep silhouette clear"
+    },
+    {
+      "file": "crow-3.webp",
+      "x": 0.5810546875,
+      "y": 0.34765625,
+      "w": 0.04248046875,
+      "h": 0.065625,
+      "z": 5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "Keep silhouette clear"
+    },
+    {
+      "file": "crow-4.webp",
+      "x": 0.8662109375,
+      "y": 0.0609375,
+      "w": 0.02880859375,
+      "h": 0.05078125,
+      "z": 6,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "Keep silhouette clear"
+    }
+  ],
+  "points": {
+    "hatBrimLeft": [
+      0.6474609375,
+      0.1390625
+    ],
+    "hatBrimRight": [
+      0.767578125,
+      0.1125
+    ],
+    "shoulder": [
+      0.73876953125,
+      0.1828125
+    ]
+  }
+}
