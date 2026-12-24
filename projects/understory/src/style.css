@@ -1,0 +1,19 @@
+@font-face { font-family: 'Young Serif'; src: url('/fonts/youngserif-normal-400.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('/fonts/dmsans-normal-100-1000.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+:root { --sky: #0a4a47; --ink: #f0ffe6; --lime: #c4f26a; }
+body { font: 430 18px/1.6 'DM Sans', sans-serif; }
+.hero { cursor: grab; } .hero:active { cursor: grabbing; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70% 90% at 8% 62%, rgb(2 44 42 / .72), transparent 70%); }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 40px); display: flex; align-items: center; gap: 12px; font: 400 23px/1 'Young Serif', serif; text-decoration: none; }
+.brand i { width: 30px; height: 30px; background: var(--lime); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.copy { position: absolute; left: var(--pad); bottom: clamp(28px, 7vh, 76px); width: min(610px, 43vw); }
+h1 { font: 400 clamp(50px, 6.1vw, 112px)/.98 'Young Serif', serif; letter-spacing: -.03em; text-wrap: balance; }
+.copy > p { margin-top: 22px; max-width: 43ch; }
+.loads { margin: 26px 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; } .loads legend { padding: 0; margin-bottom: 12px; font-weight: 650; }
+/* Each load is a leaf. Letting go of it tips it off the branch. */
+.loads button { min-height: 46px; padding: 0 20px; border-radius: 4px 24px 4px 24px; background: var(--lime); color: #0c3320; font-weight: 600; transform-origin: 0 0; transition: transform .7s var(--glide), opacity .6s, border-radius .4s; }
+.loads button:hover { transform: rotate(5deg); border-radius: 24px 4px 24px 4px; } .loads button:disabled { transform: rotate(38deg) translateY(34px); opacity: 0; }
+.copy > .count { margin-top: 18px; font-weight: 600; min-height: 1.6em; } .count button { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+@media (max-aspect-ratio: 1/1) { .hero::after { background: linear-gradient(rgb(5 62 58 / .9) 34%, transparent 58%); } .copy { top: 80px; bottom: auto; right: var(--pad); width: auto; } h1 { font-size: clamp(44px, 12.6vw, 92px); } .copy > p { margin-top: 12px; } .loads { margin-top: 14px; } .loads legend { margin-bottom: 8px; } .copy > .count { margin-top: 10px; } }
+@media (max-width: 520px) { body { font-size: 16px; line-height: 1.45; } .loads { gap: 6px; } .loads button { min-height: 44px; padding: 0 14px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { body { font-size: 14.5px; line-height: 1.4; } .copy { bottom: 14px; width: 52vw; } h1 { font-size: 42px; } .copy > p { margin-top: 8px; } .loads { margin-top: 10px; } .loads legend { margin-bottom: 6px; } .loads button { min-height: 44px; padding: 0 13px; } .copy > .count { margin-top: 6px; } }

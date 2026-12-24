@@ -26,3 +26,20 @@ html {
     scroll-behavior: auto;
   }
 }
+/* Tablets: the thumbnails speak for themselves once the column gets narrow. */
+@media (max-width: 1100px) { .view-help { display: none; } }
+/* Sideways phones: headline beside the tin, price and buttons on one line below. */
+@media (max-height: 500px) and (min-width: 600px) {
+  #hero { min-height: 340px; }
+  #hero header { padding: 12px 24px 0; }
+  #hero h1:first-of-type { display: block; left: 24px; top: 92px; bottom: auto; font-size: clamp(26px, 4.2vw, 38px); transform: none !important; }
+  #hero h1:nth-of-type(2) { display: none; }
+  .hero-strip { padding: 0 24px 14px; }
+  .hero-strip > div { grid-template-columns: auto auto 1fr; align-items: center; gap: 14px; }
+  .hero-strip blockquote, .hero-strip .turn-arrows, .hero-strip [data-testid='hero-price'] + p { display: none; }
+  .hero-strip button[aria-label^='Show full 3D cookie'], .hero-strip button[aria-label^='Zoom into cookies inside'] { width: 48px; height: 48px; border-radius: 12px; border-width: 2px; }
+  .hero-strip [data-testid='hero-price'] { font-size: 38px; }
+  .hero-strip div:has(> [data-testid='hero-price']) { flex-direction: row; gap: 14px; }
+  .hero-strip div:has(> .turn-arrows) { display: none; }
+  .hero-strip div:has(> [aria-pressed]):not(:has(img)) { flex-wrap: nowrap; }
+}

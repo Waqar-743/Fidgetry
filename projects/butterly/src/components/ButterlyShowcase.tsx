@@ -363,10 +363,9 @@ export default function ButterlyShowcase() {
               type="button"
               onClick={() => setCustomizeOpen(true)}
               aria-label="Customize tin brand and finish"
-              className="md:hidden h-10 px-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="md:hidden h-11 w-11 justify-center rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Customize</span>
+              <SlidersHorizontal className="w-4 h-4" />
             </button>
 
             <button
@@ -401,7 +400,7 @@ export default function ButterlyShowcase() {
         </h1>
 
         {/* Mobile Compact Headline (Top-Left below Nav) */}
-        <h1 className="md:hidden absolute z-[7] left-4 top-[74px] max-w-[190px] font-[family-name:var(--font-display)] font-black text-[34px] leading-[0.95] tracking-[-0.01em] text-white text-balance pointer-events-none">
+        <h1 className="md:hidden absolute z-[7] left-4 top-[78px] max-w-[calc(100vw-32px)] font-[family-name:var(--font-display)] font-black text-[min(8.6vw,38px)] leading-[0.95] tracking-[-0.01em] text-white text-balance pointer-events-none">
           Not just butter cookies.
         </h1>
 
@@ -448,7 +447,7 @@ export default function ButterlyShowcase() {
         </button>
 
         {/* Hero Lower Control Strip (z-7, zero collision with 3D tin above) */}
-        <div className="absolute inset-x-0 bottom-0 z-[7] px-4 sm:px-8 md:px-14 pb-5 md:pb-8">
+        <div className="hero-strip absolute inset-x-0 bottom-0 z-[7] px-4 sm:px-8 md:px-14 pb-5 md:pb-8">
           <div className="grid grid-cols-1 md:grid-cols-3 items-end gap-4 md:gap-6">
             {/* Bottom-Left: Interactive View Thumbnails + Attributable Review */}
             <div className="hidden md:flex flex-col gap-3 max-w-[360px]">
@@ -499,7 +498,7 @@ export default function ButterlyShowcase() {
                   />
                 </button>
 
-                <div className="text-xs text-white/80 leading-snug">
+                <div className="view-help text-xs text-white/80 leading-snug">
                   <p className="font-bold text-white">
                     {viewMode === 'tin' ? 'Full Tin View' : 'Cookie Close-Up'}
                   </p>
@@ -603,7 +602,7 @@ export default function ButterlyShowcase() {
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="turn-arrows flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => stageRef.current?.nudgeRotation(-Math.PI / 2)}

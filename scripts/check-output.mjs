@@ -12,11 +12,16 @@ const slugs = projects.map(p => p.slug)
 const workspaces = readdirSync(path.join(root, 'projects')).filter(name =>
   existsSync(path.join(root, 'projects', name, 'package.json')))
 assert.deepEqual([...slugs].sort(), workspaces.sort(), 'Workspace and gallery slugs differ')
-assert.throws(() => catalogFrom({ projects: [manifest.projects[0], manifest.projects[0]] }), /duplicate/)
+assert.throws(() => catalogFrom({ ...manifest, projects: [manifest.projects[0], manifest.projects[0]] }), /duplicate/)
+assert.throws(() => catalogFrom({ ...manifest, projects: [{ ...manifest.projects[0], collection: 'nowhere' }] }), /Unknown collection/)
 assert.throws(() => catalogFrom({ projects: [{ slug: '../bad' }] }), /Invalid/)
 const home = read('dist/index.html')
 const gallery = read('dist/templates.html')
 assert.doesNotMatch(home + gallery, /{{\w+}}/)
+for (const { id } of manifest.collections) {
+  assert.ok(projects.some(p => p.collection === id), 'Empty collection ' + id)
+  assert.ok(home.includes('templates.html?collection=' + id), 'Missing homepage link for ' + id)
+}
 assert.equal((home.match(/class="fx-card"/g) || []).length, manifest.homepage.featured.length)
 const base = process.env.SITE_BASE || '/'
 const host = base === '/Fidgetry/' ? 'https://waqar-743.github.io' : 'https://slow-play-xi.vercel.app'

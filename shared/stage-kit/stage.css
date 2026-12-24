@@ -1,0 +1,28 @@
+/* Only the mechanics shared by layered heroes. Type, colour and layout live in each project. */
+:root { --sky: #111; --ink: #fff; --pad: clamp(20px, 4.6vw, 80px); --snap: cubic-bezier(.2, 1.5, .4, 1); --glide: cubic-bezier(.2, .8, .2, 1); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--sky); }
+body { color: var(--ink); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; } ul, ol { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; } a { color: inherit; }
+:focus-visible { outline: 2.5px solid currentColor; outline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.hero { position: relative; isolation: isolate; height: 100svh; min-height: 540px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage { position: absolute; inset: -20px; z-index: -1; background: var(--sky); will-change: transform; }
+.artbox { position: absolute; } .paint, .flat, .fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.paint { opacity: 0; transition: opacity .5s; } [data-ready='true']:not([data-flat]) .paint { opacity: 1; } .flat { z-index: -1; object-fit: cover; }
+.pause { position: absolute; z-index: 5; right: calc(var(--pad) - 6px); bottom: 22px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--pause-bg, rgb(0 0 0 / .45)); color: var(--pause-ink, #fff); transition: transform .2s var(--snap); }
+.pause:hover { transform: scale(1.1); }
+.scene-error { display: none; }
+[data-ready='error'] .scene-error { display: flex; flex-wrap: wrap; place-content: center; align-items: center; gap: 12px; position: absolute; inset: 0; z-index: 10; background: #151820; color: #fff; } .scene-error button { padding: 12px 18px; border-radius: 12px; background: #fff; color: #151820; }
+
+/* One arrival for the copy: it is there quickly and only happens once. */
+.arrive > * { animation: arrive .8s var(--glide) both; } .arrive > :nth-child(2) { animation-delay: .08s; } .arrive > :nth-child(3) { animation-delay: .16s; } .arrive > :nth-child(n + 4) { animation-delay: .24s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(20px); } }
+@media (max-aspect-ratio: 1/1) { .artbox { -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 calc(100% - var(--foot, 0%)), transparent); mask-image: linear-gradient(transparent, #000 16%, #000 calc(100% - var(--foot, 0%)), transparent); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Short screens get the full composition and scroll to it, instead of a squashed one. */
+@media (max-aspect-ratio: 1/1) and (max-height: 679px) { .hero { min-height: 680px; touch-action: pan-y; } }
+@media (max-height: 539px) and (min-aspect-ratio: 1/1) { .hero { min-height: 340px; } }
+

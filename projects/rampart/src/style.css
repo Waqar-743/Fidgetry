@@ -1,0 +1,18 @@
+@font-face { font-family: 'Cinzel'; src: url('/fonts/cinzel-normal-400-900.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Josefin Sans'; src: url('/fonts/josefin-normal-100-700.woff2') format('woff2'); font-weight: 100 700; font-display: swap; }
+:root { --sky: #7e95a2; --ink: #0b1a22; --banner: #7c1428; }
+body { font: 500 19px/1.4 'Josefin Sans', sans-serif; }
+.hero { cursor: pointer; transition: color .7s .3s; } .hero.night { --ink: #fdf1d8; color: #fdf1d8; background: #10202b; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font: 700 23px/1 'Cinzel', serif; text-decoration: none; color: inherit; }
+.brand i { width: 30px; height: 30px; background: var(--banner); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; transition: background 1.4s; } .night .brand i { background: #ffbf62; }
+.copy { position: absolute; left: var(--pad); top: clamp(82px, 13vh, 140px); width: 39vw; pointer-events: none; }
+h1 { font: 600 clamp(44px, 5.6vw, 108px)/.98 'Cinzel', serif; letter-spacing: -.045em; }
+.copy p { margin-top: 18px; width: 25vw; font-size: clamp(17px, 1.35vw, 21px); }
+.keep { position: absolute; left: var(--pad); bottom: clamp(20px, 4.5vh, 40px); display: flex; align-items: center; gap: 34px; color: #fff; pointer-events: none; }
+.keep dl { display: flex; gap: 30px; } .keep dt { font-size: 17px; } .keep dd { font: 600 26px/1.1 'Cinzel', serif; font-variant-numeric: lining-nums; }
+.keep button { pointer-events: auto; min-height: 56px; padding: 6px 32px 0; background: var(--banner); color: #fff3e4; font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%); transition: background .3s, padding .4s var(--glide); }
+.keep button:hover { background: #a51c37; padding: 6px 42px 0; }
+.how { position: absolute; right: calc(var(--pad) + 56px); bottom: 32px; color: #fff; font-size: 17px; pointer-events: none; }
+@media (max-width: 1100px) and (min-aspect-ratio: 1/1) { .how { display: none; } }
+@media (max-aspect-ratio: 1/1) { .copy { top: 78px; right: var(--pad); width: auto; } h1 { font-size: clamp(42px, 12.2vw, 100px); } .copy p { width: auto; max-width: 36ch; margin-top: 12px; } .keep { right: calc(var(--pad) + 54px); bottom: 18px; flex-wrap: wrap; gap: 8px 26px; } .keep dl { gap: 24px; } .keep dt { font-size: 15px; } .keep dd { font-size: 21px; } .keep button { min-height: 50px; } .how { display: none; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 58px; } h1 { font-size: 34px; } .copy p { margin-top: 8px; font-size: 15px; line-height: 1.25; width: 27vw; } .keep { bottom: 10px; } .keep dt { font-size: 14px; } .keep dd { font-size: 19px; } .keep button { min-height: 44px; } }

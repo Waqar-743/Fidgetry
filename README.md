@@ -33,14 +33,16 @@ One of the first places in Fidgetry was a little pixel forest called [SlowPlay](
 
 On the hillside in [AKI](https://slow-play-xi.vercel.app/projects/aki/), turn up the wind and follow the leaves. In [Grotto](https://slow-play-xi.vercel.app/projects/grotto/), put on headphones and mix the sounds of the cave. In [Butterly](https://slow-play-xi.vercel.app/projects/butterly/), give a butter-cookie tin a spin.
 
+Newer scenes move like film. In [Voltcat](https://slow-play-xi.vercel.app/projects/voltcat/), a lightning-blue leopard walks through the rain and catches you sneaking past. In [Windowseat](https://slow-play-xi.vercel.app/projects/windowseat/), you set the speed of a night train. Hold the pedal in [Redline](https://slow-play-xi.vercel.app/projects/redline/), but warn the neighbours first.
+
 Those experiments grew into a collection of illustrated scenes, storefronts and 3D spaces. They share a front door. On the [homepage](https://slow-play-xi.vercel.app/), drag Dot across the playground, click to jump, then change the light.
 
 ## Explore the gallery
 
 1. Open the [gallery](https://slow-play-xi.vercel.app/templates.html). Start with the posters. You can browse them without loading a series of interactive scenes.
 2. Press `/` and search for **Pine Tide**. Choose **Play** to watch the pines move above the sea. Switch between **Desktop** and **Mobile** to see how the composition changes.
-3. Clear the search, choose **Heroes**, then enlarge a scene. Use the arrow keys to move through the filtered collection. Press `Esc` to return to your card.
-4. For a different sense of scale, open [Kharpocho Fort](https://slow-play-xi.vercel.app/projects/kharpocho/) and fly along the ridge.
+3. Clear the search and pick a collection, such as **Shops & fashion**, **Software & games** or **3D design**. Add **Heroes** to narrow it further, then enlarge a scene. Use the arrow keys to move through the filtered collection. Press `Esc` to return to your card.
+4. For a different sense of scale, open [Kharpocho Fort](https://slow-play-xi.vercel.app/projects/kharpocho/) and press **Fly the valley**. The ground is real elevation and satellite data, and the slider moves the sun.
 
 Only one gallery preview runs at a time. Embedded 3D previews start at low quality. The gallery respects reduced motion and lets you choose when to play.
 
@@ -59,7 +61,7 @@ Open [the homepage](http://127.0.0.1:4173/) or [the gallery](http://127.0.0.1:41
 
 The [project manifest](projects/manifest.json) sets the gallery order, search terms, captions and featured projects. The [homepage and gallery](apps/framefolio/site/) use that data at build time. Each [project](projects/) owns its source, assets and build command.
 
-1. Create `projects/<slug>` with package name `@framefolio/<slug>` and a build script. Register it in the manifest and update the lockfile with `npm install`.
+1. Create `projects/<slug>` with package name `@framefolio/<slug>` and a build script. Register it in the manifest, set its `collection` to one of the ids listed there, and update the lockfile with `npm install`.
 2. To feature it, add its slug to `homepage.featured` and supply the project's `home` fields. The [card template](apps/framefolio/scripts/card.html) controls the markup.
 3. Build and serve the site with `npm run dev`. In another terminal, install Chromium with `npx playwright install chromium`. Set `PREVIEW_SLUGS` to the slug and run `node scripts/capture-previews.mjs`.
 4. Commit the three WebP sizes under [previews](apps/framefolio/site/assets/previews/). Run `npm run build` and `npm run check:output` to validate the generated routes, posters and sitemap.

@@ -1,0 +1,25 @@
+@font-face { font-family: 'Bodoni Moda'; src: url('/fonts/bodoni-normal-400-900.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/manrope-normal-200-800.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root { --sky: #17120f; --ink: #f6e7cb; --gold: #f0b25a; }
+body { font: 450 17px/1.6 'Manrope', sans-serif; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 40px); display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 19px; text-decoration: none; }
+.brand i { width: 26px; height: 26px; background: var(--gold); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.copy { position: absolute; left: var(--pad); top: 50%; translate: 0 -54%; width: min(620px, 44vw); }
+h1 { font: 500 clamp(64px, 9vw, 168px)/.84 'Bodoni Moda', serif; letter-spacing: -.045em; margin-left: -.04em; }
+.copy > p { margin-top: 28px; max-width: 40ch; font-size: clamp(16px, 1.25vw, 19px); }
+.row { display: flex; align-items: center; gap: 22px; margin-top: 30px; }
+/* The button leans back when you reach for it, like the blade does. */
+.blade { flex: none; min-height: 54px; padding: 0 28px; background: linear-gradient(100deg, var(--gold) 45%, #fff3d8 50%, var(--gold) 55%) 100% 0 / 300% 100%; color: #20160a; font-weight: 750; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); transition: transform .35s var(--snap), background-position .7s; }
+.blade:hover { transform: translateX(8px) skewX(-7deg); background-position: 0 0; } .blade:active { transform: translateX(16px) skewX(-12deg); } .blade:focus-visible { outline-offset: -5px; outline-color: #20160a; }
+.tally { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 16px; line-height: 1.3; } .tally b { font: 750 40px/1 'Manrope', sans-serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+.vault { position: absolute; left: var(--pad); bottom: 24px; display: flex; gap: 10px; }
+.vault button { display: grid; gap: 2px; text-align: left; padding: 11px 16px; background: rgb(18 12 8 / .78); border-bottom: 2px solid var(--gold); font-size: 14px; transition: background .2s; } .vault button:hover { background: #2a1c10; }
+.vault code { font: 600 15px/1.3 ui-monospace, Consolas, monospace; color: var(--gold); min-width: 12ch; }
+@media (max-aspect-ratio: 1/1) {
+  .copy { top: 84px; translate: none; right: var(--pad); width: auto; } h1 { font-size: clamp(62px, 19vw, 150px); } .copy > p { margin-top: 18px; } .row { margin-top: 20px; }
+  .vault { right: calc(var(--pad) + 54px); overflow: hidden; } .vault li:nth-child(n + 3) { display: none; }
+}
+@media (max-width: 520px) { .copy > p { font-size: 16px; line-height: 1.45; } .row { gap: 14px; } .blade { padding: 0 24px 0 18px; } .tally { font-size: 14.5px; gap: 10px; } .vault li:nth-child(n + 2) { display: none; } }
+@media (max-height: 620px) and (min-aspect-ratio: 1/1) { .copy { top: 72px; translate: none; } h1 { font-size: 72px; } .copy > p { margin-top: 14px; font-size: 15px; line-height: 1.4; } .row { margin-top: 16px; } .vault { bottom: 18px; } .vault li:nth-child(3) { display: none; } }
+/* Sideways phones: one line of headline leaves room for the button and the vault. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .copy { top: 62px; } h1 { font-size: 46px; } .copy > p { margin-top: 10px; font-size: 14.5px; } .copy > p br { display: none; } .row { margin-top: 12px; } .blade { min-height: 44px; } .vault { bottom: 10px; } }

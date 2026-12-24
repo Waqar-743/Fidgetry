@@ -1,0 +1,21 @@
+@font-face { font-family: 'Syne'; src: url('/fonts/syne-normal-400-800.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+:root { --sky: #0b0909; --ink: #ffedd2; --moon: #ffad3b; }
+body { font: 500 18px/1.5 'Syne', sans-serif; }
+.hero { cursor: grab; } .hero:active { cursor: grabbing; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; text-decoration: none; }
+.brand i { width: 30px; height: 30px; background: var(--moon); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.date { position: absolute; right: var(--pad); top: clamp(24px, 4.5vh, 42px); font-weight: 600; }
+.copy { position: absolute; left: var(--pad); top: clamp(96px, 17vh, 190px); width: 48vw; pointer-events: none; }
+h1 { font-weight: 800; font-size: clamp(56px, 7.7vw, 148px); line-height: .88; letter-spacing: -.055em; }
+.copy p { margin-top: 24px; max-width: 36ch; font-size: clamp(16px, 1.3vw, 20px); }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; pointer-events: auto; }
+.want { position: relative; overflow: hidden; isolation: isolate; min-height: 56px; padding: 0 30px; border-radius: 40px 40px 40px 4px; background: var(--moon); color: #1c0d02; font-weight: 800; }
+/* A moon rises inside the button. */
+.want::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 110%; width: 130%; aspect-ratio: 1; border-radius: 50%; background: #fff1d3; transform: translateX(-50%); transition: top .6s var(--glide); }
+.want:hover::before, .want[aria-pressed='true']::before { top: -60%; } .want:active { transform: scale(.97); }
+.drop { min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--moon); text-decoration-thickness: 2px; text-underline-offset: 6px; } .drop:hover { color: var(--moon); }
+.drop { text-shadow: 0 0 10px #000, 0 0 3px #000, 0 0 3px #000; }
+.line { position: absolute; left: var(--pad); bottom: 34px; font-weight: 700; font-size: 20px; pointer-events: none; text-shadow: 0 0 14px #000, 0 0 4px #000; }
+@media (max-aspect-ratio: 1/1) { .copy { top: 76px; right: var(--pad); width: auto; } h1 { font-size: clamp(50px, 15vw, 124px); } .copy p { margin-top: 12px; } .row { margin-top: 16px; } .date { font-size: 14px; max-width: 34vw; text-align: right; line-height: 1.2; top: 22px; } .line { bottom: 26px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 64px; } h1 { font-size: 54px; } .copy p { margin-top: 8px; font-size: 14.5px; line-height: 1.35; } .row { margin-top: 12px; } .want { min-height: 46px; } .line { bottom: 14px; font-size: 16px; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { h1 { font-size: 40px; } .line { display: none; } }

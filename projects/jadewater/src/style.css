@@ -1,0 +1,19 @@
+@font-face { font-family: 'Gowun Batang'; src: url('/fonts/gowunbatang-normal-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Gowun Batang'; src: url('/fonts/gowunbatang-normal-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --sky: #f4e6cb; --ink: #12382e; --jade: #17705a; --pause-bg: rgb(255 250 236 / .8); --pause-ink: #12382e; color-scheme: light; }
+body { font: 400 18px/1.6 'Gowun Batang', serif; }
+.hero { cursor: pointer; }
+.artbox { -webkit-mask-image: none !important; mask-image: none !important; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 22px; text-decoration: none; }
+.brand i { width: 34px; height: 34px; background: var(--jade); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.copy { position: absolute; left: var(--pad); top: clamp(110px, 20vh, 220px); width: 40vw; pointer-events: none; }
+h1 { font-weight: 700; font-size: clamp(56px, 7.6vw, 152px); line-height: .94; letter-spacing: -.06em; max-width: 4.6em; }
+.copy p { margin-top: 28px; max-width: 34ch; font-size: clamp(16.5px, 1.3vw, 21px); }
+.pot { position: absolute; left: var(--pad); bottom: clamp(20px, 4.5vh, 42px); } .pot fieldset { display: flex; gap: 26px; margin: 0; padding: 0; border: 0; } .pot legend { padding: 0; font-weight: 700; margin-bottom: 10px; } .pot p { margin-top: 8px; }
+.pot label { position: relative; display: grid; justify-items: center; gap: 6px; cursor: pointer; } .pot input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* Three cups, each a little darker than the last. */
+.pot label i { --tea: #dcc56a; position: relative; width: 64px; height: 40px; border-radius: 6px 6px 32px 32px; background: linear-gradient(var(--tea) 0 0) 0 100% / 100% 0 no-repeat, #fffaf0; box-shadow: inset 0 0 0 2.5px var(--jade); transition: background-size .9s var(--glide), transform .4s var(--snap); }
+.pot label:nth-of-type(2) i { --tea: #c98a34; } .pot label:nth-of-type(3) i { --tea: #8c3f1c; }
+.pot label:hover i { background-size: 100% 45%; transform: translateY(-4px); } .pot :checked + i { background-size: 100% 78%; } .pot :checked ~ span { font-weight: 700; } .pot :focus-visible + i { outline: 2.5px solid var(--ink); outline-offset: 4px; }
+@media (max-aspect-ratio: 1/1) { .stage { background: linear-gradient(var(--sky) 60%, #4b9276 88%); } .artbox { -webkit-mask-image: linear-gradient(#000 90%, transparent) !important; mask-image: linear-gradient(#000 90%, transparent) !important; } .copy { top: 80px; right: var(--pad); width: auto; } h1 { font-size: clamp(46px, 13.6vw, 128px); } .copy p { margin-top: 10px; max-width: none; font-size: clamp(15.5px, 2.1vw, 20px); line-height: 1.4; text-shadow: 0 0 8px var(--sky), 0 0 3px var(--sky), 0 0 14px var(--sky); } .pot { left: 12px; right: 12px; max-width: 460px; bottom: 12px; padding: 14px 70px 14px 18px; border-radius: 22px; background: #fbf3e1f0; line-height: 1.3; } .pot fieldset { gap: 22px; }  .pot label span { font-size: 15.5px; } .pot p { font-size: 15.5px; } .pot label i { width: 52px; height: 32px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 60px; width: 44vw; } h1 { font-size: 50px; } .copy p { margin-top: 10px; font-size: 14.5px; line-height: 1.35; } .pot { bottom: 8px; } .pot legend { font-size: 15px; margin-bottom: 4px; } .pot label i { width: 46px; height: 28px; } .pot label span { font-size: 14px; line-height: 1.2; } .pot p { display: none; } }

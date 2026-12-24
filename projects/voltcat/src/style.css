@@ -1,0 +1,23 @@
+@font-face { font-family: 'Anybody'; src: url('/fonts/anybody-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hankengrotesk-normal-100-900.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --sky: #000208; --ink: #e9f4ff; --volt: #4db4ff; --pause-bg: rgb(120 190 255 / .16); }
+body { font: 500 18px/1.5 'Hanken Grotesk', sans-serif; }
+.hero { cursor: crosshair; }
+.artbox { -webkit-mask-image: none !important; mask-image: none !important; }
+/* One dial turns the whole animal: blue, red or green. */
+.stage { transition: filter 1s; } .mood-hunt .stage { filter: hue-rotate(148deg) saturate(1.5); } .mood-play .stage { filter: hue-rotate(-72deg) saturate(1.1); }
+.mood-hunt { --volt: #ff5a4a; } .mood-play { --volt: #43f0a4; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font: 800 21px/1 'Anybody', sans-serif; font-stretch: 120%; text-decoration: none; }
+.brand i { width: 34px; height: 34px; background: var(--volt); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; transition: background .6s; }
+.copy { position: absolute; left: var(--pad); top: 50%; translate: 0 -54%; width: 50vw; pointer-events: none; }
+h1 { font: 900 clamp(60px, 9.2vw, 184px)/.82 'Anybody', sans-serif; font-stretch: 88%; letter-spacing: -.045em; max-width: 5.6em; }
+.copy p { margin-top: 30px; max-width: 37ch; font-size: clamp(16px, 1.3vw, 21px); color: #c5d8ec; }
+.go { position: relative; overflow: hidden; pointer-events: auto; margin-top: 30px; min-height: 58px; padding: 0 32px; font-weight: 700; color: #00101f; background: var(--volt); clip-path: polygon(0 0, 100% 0, 100% 62%, calc(100% - 18px) 100%, 0 100%); transition: background .5s, letter-spacing .3s var(--glide); }
+.go::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #fff 50%, transparent 65%); transform: translateX(-110%); } .go:hover { letter-spacing: .03em; } .go:hover::after { transform: translateX(110%); transition: transform .6s; } .go:active { transform: translateY(2px); }
+.report { position: absolute; left: var(--pad); bottom: 30px; display: flex; gap: 14px; align-items: baseline; color: #d6e5f5; pointer-events: none; text-shadow: 0 0 8px #000, 0 0 3px #000; } .report b { font: 800 22px/1 'Anybody', sans-serif; color: var(--volt); transition: color .6s; white-space: nowrap; }
+.moods { position: absolute; right: calc(var(--pad) + 56px); bottom: 22px; display: flex; border: 0; margin: 0; padding: 0; gap: 4px; }
+.moods label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 14px; font-weight: 600; cursor: pointer; } .moods input { position: absolute; z-index: 1; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.moods span { padding-bottom: 3px; border-bottom: 3px solid transparent; transition: border-color .3s; text-shadow: 0 0 8px #000, 0 0 3px #000; } .moods label:hover span { border-color: rgb(255 255 255 / .35); } .moods :checked + span { border-color: var(--volt); } .moods :focus-visible + span { outline: 2px solid; outline-offset: 5px; }
+@media (max-aspect-ratio: 1/1) { .copy { top: 82px; translate: none; right: var(--pad); width: auto; } h1 { font-size: clamp(58px, 17.6vw, 168px); } .copy p { margin-top: 14px; font-size: clamp(15.5px, 2.3vw, 22px); max-width: 36ch; } .go { margin-top: 16px; min-height: 52px; } .report { bottom: 78px; right: var(--pad); font-size: 16px; isolation: isolate; } .report::before { content: ""; position: absolute; z-index: -1; inset: -70px calc(var(--pad) * -1) -78px; background: linear-gradient(#0000, #000c 46%, #000d); pointer-events: none; } .moods { left: calc(var(--pad) - 14px); right: auto; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 58px; translate: none; } h1 { font-size: 62px; } .copy p { margin-top: 10px; font-size: 15px; line-height: 1.35; } .go { margin-top: 12px; min-height: 46px; } .report { bottom: 14px; font-size: 14px; } .moods { bottom: 8px; } .pause { bottom: 8px; } }
+@media (max-width: 900px) and (min-aspect-ratio: 1/1) { .report { max-width: 40vw; flex-direction: column; gap: 2px; } }

@@ -1,0 +1,16 @@
+@font-face { font-family: 'Manrope'; src: url('/fonts/manrope-normal-200-800.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root { --sky: #020409; --ink: #e6f0ff; --edge: #a9cbff; }
+body { font: 440 17px/1.6 'Manrope', sans-serif; }
+.hero { cursor: grab; } .hero:active { cursor: grabbing; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 40px); display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
+.brand i { width: 28px; height: 28px; background: currentColor; -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.copy { position: absolute; left: var(--pad); bottom: clamp(84px, 13vh, 130px); width: min(600px, 40vw); pointer-events: none; }
+h1 { font-weight: 250; font-size: clamp(54px, 6.6vw, 128px); line-height: .94; letter-spacing: -.065em; text-wrap: balance; }
+.copy p { margin-top: 24px; max-width: 42ch; font-size: clamp(16px, 1.2vw, 18.5px); }
+.row { display: flex; align-items: center; gap: 24px; margin-top: 30px; pointer-events: auto; }
+.feed { min-height: 54px; padding: 0 28px; border-radius: 50px; background: var(--ink); color: #06101f; font-weight: 700; transition: padding .4s var(--glide), background .3s; } .feed:hover { padding: 0 40px; background: #fff; } .feed:active { padding: 0 22px; }
+.mode { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--edge); }
+.meter { position: absolute; right: var(--pad); top: clamp(18px, 4vh, 38px); font-weight: 500; } .meter b { font-weight: 250; font-size: 42px; letter-spacing: -.05em; line-height: 1; margin-right: 6px; vertical-align: -5px; font-variant-numeric: tabular-nums; }
+.how { position: absolute; left: var(--pad); bottom: 32px; font-size: 15px; pointer-events: none; }
+@media (max-aspect-ratio: 1/1) { .artbox { -webkit-mask-image: none; mask-image: none; } .copy { top: 78px; bottom: auto; right: var(--pad); width: auto; } h1 { font-size: clamp(50px, 14.6vw, 116px); } .copy p { margin-top: 14px; } .row { margin-top: 18px; flex-wrap: wrap; gap: 6px 20px; } .how { right: calc(var(--pad) + 56px); bottom: 24px; } .meter { font-size: 14px; } .meter b { font-size: 30px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { bottom: 44px; } h1 { font-size: 50px; } .copy p { margin-top: 10px; font-size: 14.5px; line-height: 1.4; } .row { margin-top: 12px; } .how { bottom: 12px; font-size: 14px; } }

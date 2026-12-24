@@ -1,234 +1,164 @@
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
-import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
-import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {createMaterials,updateTextureQuality} from './materials.js';
-import {createTerrain,heightAt} from './terrain.js';
-import {createFort} from './fort.js';
-import {createEnvironment,createDust} from './environment.js';
-import {FreeExplore} from './free-explore.js';
+import { ACESFilmicToneMapping, CatmullRomCurve3, DirectionalLight, FogExp2, HemisphereLight, PCFSoftShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { createFort } from './fort.js'
+import { FreeExplore } from './free-explore.js'
+import { createLand } from './land.js'
+import { light, setHour } from './light.js'
+import { createSky } from './sky.js'
+import { createValley } from './valley.js'
 
-const $=id=>document.getElementById(id);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile=matchMedia('(max-width: 768px)').matches;
-const lightweight=mobile || window.self!==window.top;
-const state={labels:false,golden:true,quality:lightweight?'low':'high',tour:null,transition:null,ready:false,view:'mountain',navigation:'orbit',capture:false};
-let toastTimer;
-function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500);}
-function progress(f,message){$('load-progress').style.width=`${Math.round(f*100)}%`;$('load-status').textContent=message;}
-for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>button.closest('dialog').close());
-for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-$('notes-open').onclick=()=>$('notes-dialog').showModal();
-$('about-open').onclick=()=>$('about-dialog').showModal();
-function showControls(open){$('controls-panel').hidden=!open;$('controls-toggle').setAttribute('aria-expanded',String(open));if(!open)$('controls-toggle').focus();}
-$('controls-toggle').onclick=()=>showControls($('controls-panel').hidden);
-$('controls-close').onclick=()=>showControls(false);
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('controls-panel').hidden)showControls(false);});
+const $ = id => document.getElementById(id), root = document.documentElement
+const embedded = window.self !== window.top || new URLSearchParams(location.search).has('preview')
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const quality = new URLSearchParams(location.search).get('quality') ?? (embedded || navigator.connection?.saveData || navigator.deviceMemory < 3 ? 'low' : 'high')
+const state = { ready: false, quality, navigation: 'orbit', view: 'fort', hour: 7.1, touring: false, frame: 0 }
+window.kharpocho = { state }
 
-const presets={
-  mountain:{position:[1600,540,1450],target:[-80,155,0],label:'The mountain stronghold',detail:'Khardong hill · the eastern shoulder of Skardu',index:1},
-  fort:{position:[655,252,182],target:[496,158,0],label:'Stone, earth & timber',detail:'The enclosure · a historically informed interpretation',index:2},
-  entrance:{position:[517,166,68],target:[500,158,36],label:'The fortified threshold',detail:'The southern approach · worn stone and carved timber',index:3},
-  river:{position:[1100,310,-1250],target:[115,117,0],label:'Above the Indus',detail:'A rocky spur between the river and Skardu',index:4},
-};
-if(mobile){for(const name of ['mountain','river']){const p=presets[name],target=new THREE.Vector3().fromArray(p.target);p.position=new THREE.Vector3().fromArray(p.position).sub(target).multiplyScalar(1.8).add(target).toArray();}}
+const views = {
+  fort: { at: [212, 256, 302], to: [-70, 180, 62], hour: 7.1 },
+  gate: { at: [-22, 194, 196], to: [-74, 184, 108], hour: 11 },
+  river: { at: [430, 40, -330], to: [-40, 168, 60], hour: 8.4 },
+  ridge: { at: [-318, 398, -96], to: [22, 130, 130], hour: 16.2 },
+}
+const flight = [[2300, 520, 1500], [1100, 330, 1050], [420, 236, 520], [90, 222, 262], [-150, 214, 236], [-420, 262, 210], [-640, 420, -60], [-420, 540, -420], [40, 300, -430], [420, 150, -160], [560, 190, 260], [212, 256, 302]]
+const says = [[0, 'Skardu, 2,200 metres up'], [0.17, 'The Indus comes round the rock'], [0.33, 'One gate, on the town side'], [0.5, 'The ridge above, where the lookouts sat'], [0.72, 'Cliff on the river side, no gate needed']]
 
-try{
-  progress(.02,'Preparing light and atmosphere…');
-  const canvas=$('scene');
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,lightweight?1:1.75));
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9e4d8);scene.fog=new THREE.FogExp2(0xe9e4d8,mobile?.0001:.000145);
-  const camera=new THREE.PerspectiveCamera(mobile?52:39,1,.5,17000);
-  camera.position.fromArray(presets.mountain.position);
-  const controls=new OrbitControls(camera,canvas);
-  controls.target.fromArray(presets.mountain.target);controls.enableDamping=true;controls.dampingFactor=.065;
-  controls.minDistance=3;controls.maxDistance=mobile?5000:4200;controls.maxPolarAngle=Math.PI*.995;
-  controls.minPolarAngle=.005;controls.panSpeed=.7;controls.zoomSpeed=.7;controls.rotateSpeed=.5;controls.autoRotateSpeed=.25;controls.enablePan=true;
-  controls.screenSpacePanning=true;
-  controls.listenToKeyEvents(window);controls.keyPanSpeed=30;
-  controls.addEventListener('start',()=>{endTour(false);state.transition=null;document.body.classList.add('is-exploring');});
-  const flight=new FreeExplore(camera,canvas,{onStart:()=>{endTour(false);state.transition=null;}});
-  const lookDirection=new THREE.Vector3();
-  function setNavigation(mode){
-    endTour(false);state.transition=null;controls.autoRotate=false;$('orbit-toggle').setAttribute('aria-pressed','false');
-    if(mode==='orbit'&&flight.enabled){camera.getWorldDirection(lookDirection);controls.target.copy(camera.position).addScaledVector(lookDirection,80);}
-    flight.setEnabled(mode==='flight');controls.enabled=mode==='orbit';state.navigation=mode;
-    $('orbit-mode').setAttribute('aria-pressed',String(mode==='orbit'));$('flight-mode').setAttribute('aria-pressed',String(mode==='flight'));
-    $('flight-pad').hidden=mode!=='flight';document.body.classList.toggle('is-flight',mode==='flight');
-    $('navigation-help').textContent=mode==='flight'?'Drag to look around. W A S D to move, Q / E down / up, Shift for speed. Scroll moves forward or back. Two fingers slide sideways. Use the movement pad on touch screens.':'Drag to rotate 360°. Scroll or pinch to zoom. Right-drag or use two fingers to pan.';
-    canvas.focus();
+const clockText = hour => { const minutes = Math.round(hour * 12) * 5; return `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}` }
+const mood = hour => (hour < 5.6 || hour > 19.2 ? 'Night' : hour < 8 ? 'Sunrise' : hour < 16 ? 'Day' : 'Sunset')
+const ease = t => t * t * t * (t * (t * 6 - 15) + 10)
+
+function fail(error) { console.error(error); root.dataset.ready = 'error'; $('loading').hidden = true; $('error').hidden = false }
+$('retry').onclick = () => location.reload()
+
+async function start() {
+  const canvas = $('scene'), high = quality === 'high'
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false })
+  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false
+  const scene = new Scene(), camera = new PerspectiveCamera(38, 1, 2, 60000); scene.fog = new FogExp2(0xffffff, 0.00006)
+  const progress = f => { $('load-bar').style.transform = `scaleX(${f})` }
+  progress(0.04)
+  const land = await createLand(import.meta.env.BASE_URL, quality, f => progress(0.04 + f * 0.7)); scene.add(...land.meshes)
+  const fort = await createFort(import.meta.env.BASE_URL, land.heightAt); scene.add(fort.group); progress(0.86)
+  await new Promise(resolve => setTimeout(resolve))
+  scene.add(...createValley(land, high)); scene.add(createSky(high)); progress(0.95)
+
+  const sun = new DirectionalLight(0xffffff, 1), fill = new HemisphereLight(0xffffff, 0xffffff, 1); scene.add(sun, sun.target, fill)
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(high ? 2048 : 1024); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.35; sun.target.position.set(-66, 178, 78)
+  Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 110, bottom: -110, near: 50, far: 1100 }); sun.shadow.camera.updateProjectionMatrix()
+  // How much of the low sun reaches the walls, read from the same baked light as the ground.
+  const reach = [0, 0]; for (const [x, z] of [[-140, 80], [-100, 80], [-60, 80], [-20, 80], [10, 80]]) { const l = land.lightAt(x, z); reach[0] += Math.min(1, l[0] / 0.2) / 5; reach[1] += Math.min(1, l[1] / 0.17) / 5 }
+  let fortNight = 0, quiet = 0
+  function applyHour(hour) {
+    state.hour = hour; quiet = 0; const { morning, evening } = setHour(hour)
+    sun.color.copy(light.sunColor.value); const peak = Math.max(sun.color.r, sun.color.g, sun.color.b, 0.0001); sun.color.multiplyScalar(1 / peak)
+    sun.intensity = peak * Math.PI * (morning * Math.max(0.5, reach[0]) + evening * reach[1] + Math.max(0, 1 - morning - evening))
+    sun.position.copy(sun.target.position).addScaledVector(light.sun.value, 520); if (light.sun.value.y < 0.03) sun.position.y = sun.target.position.y + 16
+    fill.color.copy(light.sky.value); fill.groundColor.copy(light.bounce.value); fill.intensity = Math.PI * 1.05
+    // After dark the moon takes over.
+    if (light.night.value > 0.99) { sun.color.set('#8fb2ff'); sun.intensity = 1.5; sun.position.copy(sun.target.position).addScaledVector(light.moon.value, 520) }
+    scene.fog.color.copy(light.haze.value); scene.fog.density = Math.sqrt(light.density.value) * 0.012
+    fortNight = light.night.value; renderer.shadowMap.needsUpdate = true
+    $('clock').textContent = clockText(hour); $('mood').textContent = mood(hour); $('hour').value = String(hour); $('hour').setAttribute('aria-valuetext', `${clockText(hour)}, ${mood(hour)}`)
+    root.dataset.mood = mood(hour).toLowerCase()
   }
-  $('orbit-mode').onclick=()=>setNavigation('orbit');$('flight-mode').onclick=()=>setNavigation('flight');
-  for(const button of document.querySelectorAll('[data-move]')){
-    button.onpointerdown=event=>{event.preventDefault();button.setPointerCapture(event.pointerId);flight.keys.add(button.dataset.move);};
-    const release=()=>flight.keys.delete(button.dataset.move);
-    button.onpointerup=release;button.onpointercancel=release;button.onlostpointercapture=release;
+
+  const controls = new OrbitControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: 0.06, minDistance: 45, maxDistance: 3800, maxPolarAngle: Math.PI * 0.53, zoomSpeed: 0.7, rotateSpeed: 0.55, panSpeed: 0.6 })
+  controls.touches.ONE = 0
+  const free = new FreeExplore(camera, canvas, { onStart: () => touched() }); free.speed = 90
+  let shift = { x: 0, y: 0 }, wide = { x: 0, y: 0 }
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight, upright = w < h
+    renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = upright ? 52 : 38
+    // Keep the fort clear of the words.
+    wide = upright ? { x: 0, y: -0.13 } : { x: w > 760 ? -0.17 : -0.2, y: 0 }
+    camera.updateProjectionMatrix(); quiet = 0
   }
-  for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',()=>canvas.focus());
-  const hemi=new THREE.HemisphereLight(0xe2e8e4,0x908267,1.15);scene.add(hemi);
-  const sun=new THREE.DirectionalLight(0xffe0ad,4.0);sun.position.set(-700,450,900);sun.castShadow=true;
-  sun.shadow.mapSize.set(lightweight?2048:4096,lightweight?2048:4096);
-  sun.shadow.camera.left=-1400;sun.shadow.camera.right=1400;sun.shadow.camera.top=1100;sun.shadow.camera.bottom=-1100;sun.shadow.camera.near=20;sun.shadow.camera.far=3500;
-  sun.shadow.bias=-.00018;sun.shadow.normalBias=.6;sun.shadow.radius=2.5;sun.target.position.set(0,90,0);scene.add(sun,sun.target);
-  const pmrem=new THREE.PMREMGenerator(renderer);
-  const environment=pmrem.fromScene(new RoomEnvironment(),.04);scene.environment=environment.texture;scene.environmentIntensity=.23;pmrem.dispose();
+  let ratio = Math.min(devicePixelRatio || 1, high ? 1.5 : 0.9), move = null, tour = null, hourMove = null, idle = 0, hovering = true
+  const from = new Vector3(), aim = new Vector3(), look = new Vector3(), next = new Vector3()
 
-  const materials=await createMaterials(f=>progress(.04+f*.49,'Reading stone, earth and timber…'),{quality:state.quality});
-  progress(.57,'Reconstructing the fractured ridge…');
-  await new Promise(resolve=>requestAnimationFrame(resolve));
-  const terrain=createTerrain(materials,{quality:state.quality});scene.add(terrain.group);
-  progress(.72,'Placing the fort within the rock…');
-  await new Promise(resolve=>requestAnimationFrame(resolve));
-  const fort=createFort(materials);scene.add(fort.group);
-  const valley=createEnvironment(materials);scene.add(valley.group);
-  const dust=createDust();scene.add(dust);
-  scene.updateMatrixWorld(true);
-
-  const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
-  const ao=new GTAOPass(scene,camera,600,400,undefined,{radius:5,thickness:8,distanceExponent:1,distanceFallOff:1,scale:1},{radius:4,rings:2,samples:8});
-  ao.blendIntensity=.32;ao.enabled=state.quality==='high';composer.addPass(ao);composer.addPass(new OutputPass());
-
-  function resize(){
-    const box=$('viewer').getBoundingClientRect();renderer.setSize(box.width,box.height,false);camera.aspect=box.width/box.height;
-    camera.clearViewOffset();
-    camera.updateProjectionMatrix();composer.setSize(box.width,box.height);ao.setSize(Math.round(box.width*.7),Math.round(box.height*.7));
+  function touched() { idle = 0; if (tour) endTour(); move = null; hourMove = null; root.classList.add('explored') }
+  function setView(name, seconds = 2.6) {
+    if (state.navigation === 'flight') setNavigation('orbit')
+    if (tour) endTour(false)
+    const view = views[name]; state.view = name; idle = 0
+    for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === name))
+    root.classList.toggle('explored', name !== 'fort')
+    if (calm.matches || !seconds) { camera.position.set(...view.at); controls.target.set(...view.to); applyHour(view.hour); shift = name === 'fort' ? { ...wide } : { x: 0, y: 0 }; return }
+    const a = camera.position.clone(), b = new Vector3(...view.at), high0 = new Vector3().addVectors(a, b).multiplyScalar(0.5); high0.y = Math.max(a.y, b.y, land.heightAt(high0.x, high0.z) + 60) + a.distanceTo(b) * 0.12
+    move = { t: 0, seconds, path: new CatmullRomCurve3([a, high0, b]), look: controls.target.clone(), to: new Vector3(...view.to) }
+    hourMove = { t: 0, seconds, from: state.hour, to: view.hour }
   }
-  new ResizeObserver(resize).observe($('viewer'));resize();controls.update();
+  function setNavigation(mode) {
+    if (tour) endTour(false); move = null; state.navigation = mode; const flying = mode === 'flight'
+    if (!flying && free.enabled) { camera.getWorldDirection(look); controls.target.copy(camera.position).addScaledVector(look, 160) }
+    free.setEnabled(flying); controls.enabled = !flying; $('flight-mode').setAttribute('aria-pressed', String(flying)); $('flight-pad').hidden = !flying
+    root.classList.toggle('flying', flying); if (flying) root.classList.add('explored'); canvas.focus({ preventScroll: true })
+  }
+  const curve = new CatmullRomCurve3(flight.map(p => new Vector3(...p)), false, 'centripetal')
+  function startTour() {
+    if (state.navigation === 'flight') setNavigation('orbit'); move = null; tour = { t: 0 }; state.touring = true; controls.enabled = false
+    root.classList.add('touring', 'explored'); $('tour').textContent = 'Stop the flight'; hourMove = { t: 0, seconds: 40, from: 6.5, to: 9.5 }
+  }
+  function endTour(back = true) { tour = null; hourMove = null; state.touring = false; controls.enabled = true; root.classList.remove('touring'); $('tour').textContent = 'Fly the valley'; $('caption').textContent = ''; if (back) controls.target.copy(aim) }
 
-  const labels=[
-    {id:'fort-landmark',title:'Kharpocho Fort',position:[530,173,0],view:'fort'},
-    {id:'ridge-landmark',title:'Khardong ridge',position:[280,335,-20],view:'mountain'},
-    {id:'river-landmark',title:'Indus River',position:[-260,2,-600],view:'river'},
-    ...(fort.hotspots??[]).map(h=>({...h,view:'fort',close:true})),
-  ];
-  const labelItems=labels.map(label=>{
-    const element=document.createElement('button');element.className='landmark-label';element.type='button';element.textContent=label.title;element.setAttribute('aria-label',`Explore ${label.title}`);
-    element.onclick=()=>{if(label.close){setView('fort');toast(label.description??label.evidence??label.title);}else setView(label.view);};$('labels-layer').append(element);
-    return{...label,element,point:new THREE.Vector3().fromArray(label.position)};
-  });
-  const v=new THREE.Vector3(),sample=new THREE.Vector3();
-  function updateLabels(now){
-    if(now%8!==0)return;
-    const w=canvas.clientWidth,h=canvas.clientHeight,distance=camera.position.distanceTo(controls.target);
-    for(const label of labelItems){
-      const show=state.labels&&(label.close?distance<450:distance>120||label.id==='fort-landmark');
-      v.copy(label.point).project(camera);
-      let visible=show&&v.z>-1&&v.z<1&&Math.abs(v.x)<.94&&Math.abs(v.y)<.8;
-      if(visible){
-        for(let i=1;i<45;i++){sample.lerpVectors(camera.position,label.point,i/48);if(heightAt(sample.x,sample.z)>sample.y+1.4){visible=false;break;}}
+  controls.addEventListener('start', touched)
+  canvas.addEventListener('wheel', () => { idle = 0 }, { passive: true })
+  $('hour').oninput = event => { hourMove = null; applyHour(Number(event.target.value)) }
+  for (const button of document.querySelectorAll('[data-view]')) button.onclick = () => setView(button.dataset.view)
+  $('tour').onclick = () => (tour ? endTour() : startTour()); $('flight-mode').onclick = () => setNavigation(state.navigation === 'flight' ? 'orbit' : 'flight')
+  for (const button of document.querySelectorAll('[data-move]')) {
+    button.onpointerdown = event => { event.preventDefault(); button.setPointerCapture(event.pointerId); free.keys.add(button.dataset.move) }
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = () => free.keys.delete(button.dataset.move)
+  }
+  $('about-open').onclick = () => { free.clearInput(); $('about-dialog').showModal() }
+  $('about-close').onclick = () => $('about-dialog').close(); $('about-dialog').onclick = event => { if (event.target === $('about-dialog')) $('about-dialog').close() }
+
+  let last = 0, slow = 0, id = 0
+  function step(now) {
+    id = requestAnimationFrame(step)
+    const gap = last ? now - last : 16, dt = Math.min(0.05, gap / 1000); last = now
+    // Drop resolution before dropping frames.
+    slow = gap > 34 && gap < 400 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 40 && ratio > 0.62) { ratio = Math.max(0.6, ratio * 0.82); slow = 0; resize() }
+    frame(dt)
+  }
+  function frame(dt) {
+    state.frame++; if (!calm.matches) light.time.value += dt; idle += dt
+    if (hourMove) { hourMove.t = Math.min(1, hourMove.t + dt / hourMove.seconds); applyHour(hourMove.from + (hourMove.to - hourMove.from) * hourMove.t); if (hourMove.t === 1) hourMove = null }
+    const goal = state.view === 'fort' && !root.classList.contains('explored') ? wide : { x: 0, y: 0 }, k = 1 - Math.exp(-dt * 2.4)
+    shift.x += (goal.x - shift.x) * k; shift.y += (goal.y - shift.y) * k
+    camera.setViewOffset(canvas.clientWidth, canvas.clientHeight, shift.x * canvas.clientWidth, shift.y * canvas.clientHeight, canvas.clientWidth, canvas.clientHeight)
+    if (tour) {
+      tour.t += dt / 44; if (tour.t >= 1) { camera.position.set(...views.fort.at); aim.set(...views.fort.to); endTour() } else {
+        const t = tour.t; curve.getPointAt(t, camera.position); curve.getPointAt(Math.min(1, t + 0.05), next)
+        look.set(-66, 178, 74); const mix = Math.min(1, Math.max(0, camera.position.distanceTo(look) < 900 ? 0.82 : 0.6)); next.lerp(look, mix); if (tour.t < 0.02) aim.copy(next); aim.lerp(next, 1 - Math.exp(-dt * 1.4)); camera.lookAt(aim)
+        const line = says.findLast(([at]) => t >= at)[1]; if ($('caption').textContent !== line) $('caption').textContent = line
       }
-      label.element.hidden=!visible;
-      if(visible){label.element.style.left=`${(v.x*.5+.5)*w}px`;label.element.style.top=`${(-v.y*.5+.5)*h}px`;}
+    } else if (state.navigation === 'flight') {
+      free.update(dt); const floor = land.heightAt(camera.position.x, camera.position.z) + 6; if (camera.position.y < floor) camera.position.y = floor
+      camera.position.clampLength(0, 15000)
+    } else {
+      if (move) { move.t = Math.min(1, move.t + dt / move.seconds); const e = ease(move.t); move.path.getPoint(e, camera.position); controls.target.lerpVectors(move.look, move.to, e); if (move.t === 1) move = null }
+      else if (!calm.matches && idle > 1) { from.subVectors(camera.position, controls.target).applyAxisAngle(camera.up, dt * 0.012 * Math.sin(light.time.value * 0.11)); camera.position.copy(controls.target).add(from) }
+      if (controls.update()) quiet = 0
+      const floor = land.heightAt(camera.position.x, camera.position.z) + 8; if (camera.position.y < floor) camera.position.y = floor
     }
+    // With reduced motion nothing moves on its own, so a picture that has not changed is not drawn again.
+    if (move || tour || state.navigation === 'flight' || Math.abs(shift.x - goal.x) > 0.001) quiet = 0
+    if (calm.matches && quiet++ > 4) return
+    fort.setNight(fortNight); renderer.render(scene, camera)
   }
-  function activateView(name){
-    state.view=name;
-    document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('is-active',b.dataset.view===name);b.setAttribute('aria-pressed',String(b.dataset.view===name));});
-    document.body.classList.toggle('is-close-view',name==='fort'||name==='entrance');
-  }
-  function setView(name,duration=2200){
-    setNavigation('orbit');activateView(name);controls.autoRotate=false;$('orbit-toggle').setAttribute('aria-pressed','false');
-    state.transition={start:performance.now(),duration:reduced?1:duration,from:camera.position.clone(),fromTarget:controls.target.clone(),to:new THREE.Vector3().fromArray(presets[name].position),toTarget:new THREE.Vector3().fromArray(presets[name].target)};
-  }
-  function endTour(notify=true){
-    if(!state.tour)return;state.tour=null;$('tour-caption').hidden=true;$('tour-stop').hidden=true;controls.enabled=!flight.enabled;
-    if(notify)toast('The landscape is yours to explore.');
-  }
-  const tourFrames=[
-    {p:presets.mountain.position,t:presets.mountain.target,time:0,text:'An island of ancient rock in the Skardu valley.',view:'mountain'},
-    {p:mobile?presets.river.position:[950,600,-1450],t:[-70,120,0],time:9,text:'The Indus follows the northern foot of Khardong hill.',view:'river'},
-    {p:[680,490,-390],t:[200,230,0],time:17,text:'A higher ridge watches over the fort’s eastern shoulder.',view:'mountain'},
-    {p:[665,254,185],t:[496,158,0],time:25,text:'Stone, earth and timber bind the walls to the mountain.',view:'fort'},
-    {p:[517,166,68],t:[500,158,36],time:34,text:'The southern path reaches a low, fortified threshold.',view:'entrance'},
-    {p:[640,220,160],t:[500,158,0],time:40,text:'Explore freely. Every view reveals another relationship.',view:'fort'},
-  ];
-  function beginTour(){
-    setNavigation('orbit');showControls(false);
-    if(reduced){setView('fort');toast('Reduced motion is enabled. Use the four views to explore.');return;}
-    state.transition=null;controls.autoRotate=false;$('orbit-toggle').setAttribute('aria-pressed','false');
-    state.tour={start:performance.now(),frames:tourFrames};controls.enabled=false;$('tour-caption').hidden=false;$('tour-stop').hidden=false;
-    document.body.classList.add('is-exploring');
-  }
-  document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>setView(button.dataset.view));
-  $('tour-play').onclick=beginTour;$('tour-stop').onclick=()=>endTour();
-  $('reset').onclick=()=>{document.body.classList.remove('is-exploring');setView('mountain');};
-  $('orbit-toggle').onclick=()=>{const rotate=!controls.autoRotate;if(flight.enabled)setNavigation('orbit');endTour(false);state.transition=null;controls.autoRotate=rotate;$('orbit-toggle').setAttribute('aria-pressed',String(controls.autoRotate));};
-  $('labels-toggle').onclick=()=>{state.labels=!state.labels;$('labels-toggle').setAttribute('aria-pressed',String(state.labels));};
-  $('light-toggle').onclick=()=>{
-    state.golden=!state.golden;sun.color.setHex(state.golden?0xffe0ad:0xfff4df);sun.position.set(state.golden?-700:-350,state.golden?450:1200,state.golden?900:500);sun.intensity=state.golden?4.0:3.5;
-    hemi.intensity=state.golden?1.15:1.8;scene.fog.color.setHex(state.golden?0xe9e4d8:0xe3e7e4);scene.background.copy(scene.fog.color);toast(state.golden?'Golden-hour light':'Clear daylight');
-  };
-  $('quality').value=state.quality;
-  $('quality').onchange=async()=>{
-    state.quality=$('quality').value;ao.enabled=state.quality==='high';renderer.setPixelRatio(Math.min(devicePixelRatio,state.quality==='high'?1.75:1));composer.setPixelRatio(renderer.getPixelRatio());
-    terrain.group.traverse(o=>{if(o.isLOD){o.autoUpdate=state.quality==='high';if(o.levels[1])o.levels[1].distance=state.quality==='high'?3200:850;if(!o.autoUpdate){o.levels.forEach((l,i)=>l.object.visible=i===Math.min(1,o.levels.length-1));}}});resize();toast(state.quality==='high'?'Refining the surfaces…':'Preparing a lighter landscape…');
-    $('quality').disabled=true;
-    try{await updateTextureQuality(scene,state.quality);toast(state.quality==='high'?'High detail · ambient occlusion enabled':'Adaptive detail · lighter rendering');}catch{toast('Surface detail could not update. The landscape remains available.');}finally{$('quality').disabled=false;}
-  };
-  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('viewer').requestFullscreen();}catch{toast('Fullscreen is unavailable in this browser panel.');}};
-  $('capture').onclick=()=>state.capture=true;
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('Rendering paused. Reload the page to restore the landscape.');});
-  window.addEventListener('keydown',e=>{if(e.target.closest('dialog,select,input'))return;if(e.key==='Escape')endTour();if(e.key==='Home'){e.preventDefault();setView('mountain');}if(/^[1-4]$/.test(e.key))setView(Object.keys(presets)[+e.key-1]);if(e.key==='+'||e.key==='=')camera.position.lerp(controls.target,.1);if(e.key==='-')camera.position.sub(controls.target).multiplyScalar(1.1).add(controls.target);});
+  const run = () => { cancelAnimationFrame(id); last = 0; if (hovering && !document.hidden) id = requestAnimationFrame(step) }
+  document.addEventListener('visibilitychange', run); new IntersectionObserver(([entry]) => { hovering = entry.isIntersecting; run() }).observe(canvas)
+  new ResizeObserver(resize).observe(canvas); resize()
+  canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); fail(new Error('The graphics context was lost')) })
 
-  // Baked material AO and GTAO complement actual cast shadows. Close views use a tighter shadow frustum.
-  function focusShadows(){
-    const close=camera.position.distanceTo(new THREE.Vector3(500,155,0))<500;
-    const span=close?270:1400;sun.shadow.camera.left=-span;sun.shadow.camera.right=span;sun.shadow.camera.top=span;sun.shadow.camera.bottom=-span;
-    sun.target.position.set(close?500:0,close?150:90,0);sun.position.set((state.golden?-700:-350)+(close?500:0),state.golden?450:1200,state.golden?900:500);sun.shadow.camera.updateProjectionMatrix();
-  }
-  const previousCamera=camera.position.clone();
-  function avoidMasonry(){
-    if(camera.position.distanceToSquared(new THREE.Vector3(500,155,0))>220*220)return;
-    for(const wall of fort.collisionWalls??[]){
-      if(camera.position.y<wall.bottom-1||camera.position.y>wall.top+1)continue;
-      const dx=wall.b[0]-wall.a[0],dz=wall.b[1]-wall.a[1],length=Math.hypot(dx,dz),ux=dx/length,uz=dz/length,nx=-uz,nz=ux;
-      const x=camera.position.x-wall.a[0],z=camera.position.z-wall.a[1],along=x*ux+z*uz;
-      if(along<-.6||along>length+.6)continue;
-      if(wall.gate&&Math.abs(along-length*.5)<1.65&&camera.position.y<159.2)continue;
-      const dist=x*nx+z*nz,old=(previousCamera.x-wall.a[0])*nx+(previousCamera.z-wall.a[1])*nz,radius=wall.thickness*.5+1.1;
-      if(Math.abs(dist)<radius||old*dist<0){const side=old>=0?1:-1;camera.position.x+=nx*(side*radius-dist);camera.position.z+=nz*(side*radius-dist);}
-    }
-  }
-  let frame=0,last=performance.now(),fpsTime=0,fpsFrames=0;
-  function animate(time){
-    requestAnimationFrame(animate);const dt=Math.min((time-last)/1000,.05);last=time;frame++;
-    if(state.tour){
-      const elapsed=(time-state.tour.start)/1000;let i=0;while(i<tourFrames.length-2&&elapsed>tourFrames[i+1].time)i++;
-      const a=tourFrames[i],b=tourFrames[i+1],u=THREE.MathUtils.clamp((elapsed-a.time)/(b.time-a.time),0,1),ease=u*u*(3-2*u);
-      camera.position.lerpVectors(new THREE.Vector3().fromArray(a.p),new THREE.Vector3().fromArray(b.p),ease);controls.target.lerpVectors(new THREE.Vector3().fromArray(a.t),new THREE.Vector3().fromArray(b.t),ease);
-      $('tour-caption').textContent=a.text;if(state.view!==a.view)activateView(a.view);
-      if(elapsed>=40){activateView('fort');endTour();}
-    }else if(state.transition){
-      const a=state.transition,u=Math.min((time-a.start)/a.duration,1),ease=u*u*(3-2*u);
-      camera.position.lerpVectors(a.from,a.to,ease);controls.target.lerpVectors(a.fromTarget,a.toTarget,ease);if(u>=1)state.transition=null;
-    }
-    previousCamera.copy(camera.position);
-    if(flight.enabled&&!document.querySelector('dialog[open]'))flight.update(dt);else if(!flight.enabled)controls.update(dt);
-    if(!state.tour&&!state.transition)avoidMasonry();
-    const nearFort=Math.hypot(camera.position.x-500,camera.position.z)<135;
-    const floor=heightAt(camera.position.x,camera.position.z)+(nearFort?1.75:6);
-    if(camera.position.y<floor)camera.position.y=floor;
-    if(frame%30===0)focusShadows();
-    if(!reduced){dust.position.x=Math.sin(time*.000035)*50;dust.position.z=Math.sin(time*.00002)*10;}
-    if(flight.enabled){camera.getWorldDirection(lookDirection);controls.target.copy(camera.position).addScaledVector(lookDirection,80);}
-    updateLabels(frame);composer.render();
-    if(state.capture){state.capture=false;const link=document.createElement('a');link.download=`kharpocho-${state.view}.png`;link.href=canvas.toDataURL('image/png');link.click();toast('View saved as a PNG photograph.');}
-    fpsTime+=dt;fpsFrames++;if(fpsTime>3){const fps=fpsFrames/fpsTime;$('model-stats').textContent=`FULL 3D LANDSCAPE · ${state.quality==='high'?'HIGH DETAIL':'ADAPTIVE DETAIL'} · ${Math.round(fps)} FPS`;fpsTime=0;fpsFrames=0;}
-  }
-  progress(.94,'Opening the mountain…');
-  composer.render();
-  state.ready=true;
-  document.documentElement.dataset.ready='true';
-  $('loading').classList.add('is-complete');setTimeout(()=>$('loading').hidden=true,800);
-  setTimeout(()=>$('interaction-hint').classList.add('is-dismissed'),6500);
-  // Read-only diagnostics make delivered geometry and loading status inspectable.
-  window.kharpocho={scene,camera,renderer,terrain,fort,state,flight,controls,version:'1.1.0',presets};
-  requestAnimationFrame(animate);
-}catch(error){document.documentElement.dataset.ready='error';console.error(error);$('loading').hidden=true;$('error').hidden=false;$('error').querySelector('p').textContent=`The 3D landscape could not load. ${error.message}. Reload this page or download the reusable model below.`;}
+  setView('fort', 0); shift = { ...wide }
+  // Build every shader side by side, off the main thread, so the page never freezes on the first picture.
+  await renderer.compileAsync(scene, camera)
+  frame(0.016)
+  if (!calm.matches && !embedded) { camera.position.set(1500, 900, 1700); applyHour(5.7); setView('fort', 5.2) }
+  state.triangles = renderer.info.render.triangles
+  progress(1); state.ready = true; root.dataset.ready = 'true'; $('loading').hidden = true; run()
+}
+start().catch(fail)

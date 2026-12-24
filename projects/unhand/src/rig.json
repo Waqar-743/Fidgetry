@@ -1,0 +1,60 @@
+{
+  "width": 2048,
+  "height": 1280,
+  "quiet": "left",
+  "layers": [
+    {
+      "file": "sword-arm.webp",
+      "x": 0.439453125,
+      "y": 0.38984375,
+      "w": 0.2412109375,
+      "h": 0.28515625,
+      "z": 1,
+      "pivot": [
+        0.94,
+        0.038
+      ],
+      "note": "Elbow behind sleeve, rotate +/-25 degrees"
+    },
+    {
+      "file": "figure.webp",
+      "x": 0.62158203125,
+      "y": 0.10390625,
+      "w": 0.224609375,
+      "h": 0.8828125,
+      "z": 2,
+      "pivot": [
+        0.5,
+        0.99
+      ],
+      "note": "Keep cuff above arm"
+    },
+    {
+      "file": "grass-front.webp",
+      "x": 0,
+      "y": 0.7421875,
+      "w": 1,
+      "h": 0.2578125,
+      "z": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "note": "Anchor roots"
+    }
+  ],
+  "points": {
+    "moon": [
+      0.73828125,
+      0.2546875
+    ],
+    "hand": [
+      0.625,
+      0.47265625
+    ],
+    "bladeTip": [
+      0.4404296875,
+      0.66171875
+    ]
+  }
+}

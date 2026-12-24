@@ -6,15 +6,547 @@
     "sha": "a52748010cffeac6131e28fb914cc851cbfe06d5",
     "note": "Fidgetry is the primary website, evolved from the original Framefolio homepage.",
     "featured": [
+      "voltcat",
+      "windowseat",
+      "redline",
+      "unhand",
+      "moonfall",
+      "slowboat",
+      "singular",
       "pine-tide",
-      "aki",
-      "butterly",
-      "grotto",
-      "mehr",
-      "snowline"
+      "butterly"
     ]
   },
+  "incorporatedBranches": [
+    {
+      "ref": "fix/scenery-return-focus",
+      "sha": "75d62d6d1fda4184b0e599ca0e9c37a7feb35892",
+      "project": "aki",
+      "note": "Already merged; identical tree to main."
+    },
+    {
+      "ref": "codex/island-drift-arcade",
+      "sha": "cc16fc8e9cc754fdb821f57411eb93a8122cdea9",
+      "project": "arcade"
+    },
+    {
+      "ref": "codex/island-drift-close-camera",
+      "sha": "ffe705961a2a0c266d5c9ab3919f3f4c2ec0d349",
+      "project": "arcade",
+      "note": "Both arcade branches are incorporated in the retained later arcade snapshot."
+    }
+  ],
+  "collections": [
+    {
+      "id": "software",
+      "name": "Software & games",
+      "text": "Security, developer tools, data and play."
+    },
+    {
+      "id": "shops",
+      "name": "Shops & fashion",
+      "text": "Clothing labels and online shops."
+    },
+    {
+      "id": "3d",
+      "name": "3D design",
+      "text": "Models you can turn, open and fly around."
+    },
+    {
+      "id": "wellness",
+      "name": "Health & sport",
+      "text": "Calm spaces, training and practice."
+    },
+    {
+      "id": "money",
+      "name": "Finance",
+      "text": "Banking, savings and insurance."
+    },
+    {
+      "id": "travel",
+      "name": "Travel & stays",
+      "text": "Trips, trains, trails and places to sleep."
+    },
+    {
+      "id": "food",
+      "name": "Food & drink",
+      "text": "Teahouses, spring water and other good things."
+    },
+    {
+      "id": "stories",
+      "name": "Art & stories",
+      "text": "Illustrated worlds for books, games, film and exhibitions."
+    }
+  ],
   "projects": [
+    {
+      "slug": "voltcat",
+      "title": "Voltcat",
+      "description": "A lightning-blue cat guards the network and watches your cursor. Try to sneak past it.",
+      "thumbnail": "assets/previews/voltcat.webp",
+      "type": "hero",
+      "collection": "software",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "cat",
+        "lightning",
+        "security",
+        "network",
+        "video",
+        "Threat detection"
+      ],
+      "caption": {
+        "tags": "threat detection · try to sneak past",
+        "text": "A lightning-blue cat guards the network and watches your cursor. Try to sneak past it."
+      },
+      "home": {
+        "alt": "Voltcat: a glowing electric cat in the dark",
+        "title": "Voltcat",
+        "text": "Try to sneak past the cat. It keeps count."
+      }
+    },
+    {
+      "slug": "windowseat",
+      "title": "Windowseat",
+      "description": "A night train under a sky full of stars. Slow it down for the horses, or tap the sky and make a wish.",
+      "thumbnail": "assets/previews/windowseat.webp",
+      "type": "hero",
+      "collection": "travel",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "train",
+        "night",
+        "stars",
+        "horses",
+        "video",
+        "Night trains"
+      ],
+      "caption": {
+        "tags": "night trains · set the speed, make a wish",
+        "text": "A night train under a sky full of stars. Slow it down for the horses, or tap the sky and make a wish."
+      },
+      "home": {
+        "alt": "Windowseat: a night train below a starry sky",
+        "title": "Windowseat",
+        "text": "Slow the train, pull the whistle, wish on a star."
+      }
+    },
+    {
+      "slug": "redline",
+      "title": "Redline",
+      "description": "An angry orange car with the engine running. Hold the pedal, pick a paint and wake the neighbours.",
+      "thumbnail": "assets/previews/redline.webp",
+      "type": "hero",
+      "collection": "shops",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "car",
+        "racing",
+        "engine",
+        "sound",
+        "video",
+        "Hand-built cars"
+      ],
+      "caption": {
+        "tags": "hand-built cars · hold to rev",
+        "text": "An angry orange car with the engine running. Hold the pedal, pick a paint and wake the neighbours."
+      },
+      "home": {
+        "alt": "Redline: an orange sports car with its lights on",
+        "title": "Redline",
+        "text": "Hold the pedal and wake the neighbours."
+      }
+    },
+    {
+      "slug": "jadewater",
+      "title": "Jadewater",
+      "description": "A tea house past the second waterfall. Stay longer and the whole valley steeps with the leaves.",
+      "thumbnail": "assets/previews/jadewater.webp",
+      "type": "hero",
+      "collection": "food",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "tea",
+        "waterfall",
+        "boat",
+        "china",
+        "video",
+        "Mountain tea house"
+      ],
+      "caption": {
+        "tags": "mountain tea house · choose how long to steep",
+        "text": "A tea house past the second waterfall. Stay longer and the whole valley steeps with the leaves."
+      }
+    },
+    {
+      "slug": "badair",
+      "title": "Badair",
+      "description": "A masked traveller in an ash storm and the coat that survives it. Change the shell, then turn up the wind.",
+      "thumbnail": "assets/previews/badair.webp",
+      "type": "hero",
+      "collection": "shops",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "jacket",
+        "storm",
+        "mask",
+        "ash",
+        "outerwear",
+        "video",
+        "Storm clothing"
+      ],
+      "caption": {
+        "tags": "storm clothing · make the weather worse",
+        "text": "A masked traveller in an ash storm and the coat that survives it. Change the shell, then turn up the wind."
+      }
+    },
+    {
+      "slug": "holdfast",
+      "title": "Holdfast",
+      "description": "The headline is the climbing wall. Tap a letter and she goes for it. Miss, and she comes off.",
+      "thumbnail": "assets/previews/holdfast.webp",
+      "type": "hero",
+      "collection": "wellness",
+      "tools": [
+        "React",
+        "Canvas",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "climbing",
+        "sport",
+        "bouldering",
+        "gym",
+        "Climbing gym"
+      ],
+      "caption": {
+        "tags": "climbing gym · pick her next hold",
+        "text": "The headline is the climbing wall. Tap a letter and she goes for it. Miss, and she comes off."
+      }
+    },
+    {
+      "slug": "unhand",
+      "title": "Unhand",
+      "description": "A faceless guard keeps your secrets on the end of a blade. Reach for it and he pulls it away.",
+      "thumbnail": "assets/previews/unhand.webp",
+      "type": "hero",
+      "collection": "software",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "sword",
+        "samurai",
+        "password",
+        "cybersecurity",
+        "Password security"
+      ],
+      "caption": {
+        "tags": "password security · try to grab the sword",
+        "text": "A faceless guard keeps your secrets on the end of a blade. Reach for it and he pulls it away."
+      },
+      "home": {
+        "alt": "Unhand: a guard with a drawn sword under a pale moon",
+        "title": "Unhand",
+        "text": "Reach for the sword. He will not let you have it."
+      }
+    },
+    {
+      "slug": "threadline",
+      "title": "Threadline",
+      "description": "A masked courier hangs from one silk line, watches your cursor and ties your apps together.",
+      "thumbnail": "assets/previews/threadline.webp",
+      "type": "hero",
+      "collection": "software",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "api",
+        "climber",
+        "mask",
+        "Developer integrations"
+      ],
+      "caption": {
+        "tags": "developer integrations · click to shoot a thread",
+        "text": "A masked courier hangs from one silk line, watches your cursor and ties your apps together."
+      },
+      "home": {
+        "alt": "Threadline: a masked courier hanging upside down from a silk cord",
+        "title": "Threadline",
+        "text": "A hanging courier who watches your cursor and throws a thread."
+      }
+    },
+    {
+      "slug": "keeplight",
+      "title": "Keeplight",
+      "description": "Point the lamp across a black sea and find the outages before your customers do.",
+      "thumbnail": "assets/previews/keeplight.webp",
+      "type": "hero",
+      "collection": "software",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "status",
+        "uptime",
+        "monitoring",
+        "Uptime monitoring"
+      ],
+      "caption": {
+        "tags": "uptime monitoring · aim the lighthouse beam",
+        "text": "Point the lamp across a black sea and find the outages before your customers do."
+      }
+    },
+    {
+      "slug": "moonfall",
+      "title": "Moonfall",
+      "description": "Pull a giant amber moon through the sky and the whole mountain changes its mind.",
+      "thumbnail": "assets/previews/moonfall.webp",
+      "type": "hero",
+      "collection": "software",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "game",
+        "night",
+        "Game studio"
+      ],
+      "caption": {
+        "tags": "game studio · drag the moon",
+        "text": "Pull a giant amber moon through the sky and the whole mountain changes its mind."
+      },
+      "home": {
+        "alt": "Moonfall: a samurai on a crag before a huge amber moon",
+        "title": "Moonfall",
+        "text": "Drag the moon down behind the mountains."
+      }
+    },
+    {
+      "slug": "understory",
+      "title": "Understory",
+      "description": "Click the great green tree and let something go. Every leaf that falls is one less to carry.",
+      "thumbnail": "assets/previews/understory.webp",
+      "type": "hero",
+      "collection": "wellness",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "mental health",
+        "leaves",
+        "Online therapy"
+      ],
+      "caption": {
+        "tags": "online therapy · shake the tree",
+        "text": "Click the great green tree and let something go. Every leaf that falls is one less to carry."
+      },
+      "home": {
+        "alt": "Understory: a giant glowing green tree",
+        "title": "Understory",
+        "text": "Click the tree and the leaves come down."
+      }
+    },
+    {
+      "slug": "slowboat",
+      "title": "Slowboat",
+      "description": "Click the water and the boatman rows to you, lantern lit, in no particular hurry.",
+      "thumbnail": "assets/previews/slowboat.webp",
+      "type": "hero",
+      "collection": "travel",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "boat",
+        "river",
+        "Slow travel"
+      ],
+      "caption": {
+        "tags": "slow travel · call the boat over",
+        "text": "Click the water and the boatman rows to you, lantern lit, in no particular hurry."
+      },
+      "home": {
+        "alt": "Slowboat: a lantern boat on a red sunset lake",
+        "title": "Slowboat",
+        "text": "Click the water and he rows over."
+      }
+    },
+    {
+      "slug": "kiri",
+      "title": "Kiri",
+      "description": "Drag to cut a ribbon of cold water across the evening. Every slice is counted.",
+      "thumbnail": "assets/previews/kiri.webp",
+      "type": "hero",
+      "collection": "food",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "drink",
+        "can",
+        "water",
+        "Sparkling yuzu water"
+      ],
+      "caption": {
+        "tags": "sparkling yuzu water · slash the air",
+        "text": "Drag to cut a ribbon of cold water across the evening. Every slice is counted."
+      }
+    },
+    {
+      "slug": "stormcoat",
+      "title": "Stormcoat",
+      "description": "A coat shown in the weather it was made for. Your cursor is the umbrella.",
+      "thumbnail": "assets/previews/stormcoat.webp",
+      "type": "hero",
+      "collection": "shops",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "raincoat",
+        "jacket",
+        "crow",
+        "Technical rainwear"
+      ],
+      "caption": {
+        "tags": "technical rainwear · move the rain, call the lightning",
+        "text": "A coat shown in the weather it was made for. Your cursor is the umbrella."
+      }
+    },
+    {
+      "slug": "stillstanding",
+      "title": "Stillstanding",
+      "description": "A knight who has already had a day. Pull the arrow, tap the visor, watch the meadow recover.",
+      "thumbnail": "assets/previews/stillstanding.webp",
+      "type": "hero",
+      "collection": "money",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "armour",
+        "cover",
+        "Insurance"
+      ],
+      "caption": {
+        "tags": "insurance · pull out the arrow",
+        "text": "A knight who has already had a day. Pull the arrow, tap the visor, watch the meadow recover."
+      }
+    },
+    {
+      "slug": "rampart",
+      "title": "Rampart",
+      "description": "A sea fortress for money that sleeps well. Light it up window by window.",
+      "thumbnail": "assets/previews/rampart.webp",
+      "type": "hero",
+      "collection": "money",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "castle",
+        "bank",
+        "vault",
+        "Private banking"
+      ],
+      "caption": {
+        "tags": "private banking · light the windows",
+        "text": "A sea fortress for money that sleeps well. Light it up window by window."
+      }
+    },
+    {
+      "slug": "outonalimb",
+      "title": "Out on a Limb",
+      "description": "A traveller balances on a branch over a red forest. Press down and see who falls first.",
+      "thumbnail": "assets/previews/outonalimb.webp",
+      "type": "hero",
+      "collection": "stories",
+      "tools": [
+        "React",
+        "WebGL",
+        "Layered scene"
+      ],
+      "searchTerms": [
+        "music",
+        "label",
+        "studio",
+        "Independent record label"
+      ],
+      "caption": {
+        "tags": "independent record label · bend the branch",
+        "text": "A traveller balances on a branch over a red forest. Press down and see who falls first."
+      }
+    },
+    {
+      "slug": "singular",
+      "title": "Singular",
+      "description": "A ray-traced black hole you can drag around, feeding on whatever data you throw at it.",
+      "thumbnail": "assets/previews/singular.webp",
+      "type": "experience",
+      "collection": "3d",
+      "tools": [
+        "React",
+        "WebGL",
+        "Ray tracing"
+      ],
+      "searchTerms": [
+        "data",
+        "space",
+        "webgl",
+        "Data platform"
+      ],
+      "caption": {
+        "tags": "data platform · orbit a black hole",
+        "text": "A ray-traced black hole you can drag around, feeding on whatever data you throw at it."
+      },
+      "home": {
+        "alt": "Singular: a ray-traced black hole",
+        "title": "Singular",
+        "text": "Orbit a black hole, then throw something in."
+      }
+    },
     {
       "slug": "aki",
       "ref": "main",
@@ -23,6 +555,7 @@
       "description": "A living autumn landscape with daylight and dusk, adjustable wind, and a quiet scenery view.",
       "thumbnail": "projects/aki/art/daylight.webp",
       "type": "template",
+      "collection": "wellness",
       "tools": [
         "React",
         "Canvas",
@@ -46,6 +579,7 @@
       "description": "A secluded grotto with flowing water, ambient soundscapes, and room to focus.",
       "thumbnail": "projects/grotto/art/grotto.webp",
       "type": "hero",
+      "collection": "software",
       "tools": [
         "React",
         "Canvas",
@@ -69,6 +603,7 @@
       "description": "A rose-tinted mountain landscape with layered scenery and interactive atmosphere controls.",
       "thumbnail": "projects/skardu/hero/rose-landscape.webp",
       "type": "hero",
+      "collection": "food",
       "tools": [
         "React",
         "Canvas",
@@ -88,6 +623,7 @@
       "description": "A forest-green pixel hero with an animated backdrop and atmosphere controls.",
       "thumbnail": "assets/previews/arcade.webp",
       "type": "hero",
+      "collection": "software",
       "tools": [
         "React",
         "CSS",
@@ -106,6 +642,7 @@
       "description": "A slow local train crosses golden rice fields beneath a snow-capped mountain, with wind-rippled grain and drifting seeds.",
       "thumbnail": "assets/previews/harvest-rail.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -124,6 +661,7 @@
       "description": "A forest walk up moss-covered steps to a weathered timber gate, with sunbeams, rustling maples and lanterns.",
       "thumbnail": "assets/previews/cedar-gate.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -142,6 +680,7 @@
       "description": "An off-road adventure above a mist-filled alpine valley, with rolling cloud, a windblown scarf and wildflowers.",
       "thumbnail": "assets/previews/driftpass.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -160,6 +699,7 @@
       "description": "A sunrise over a sea of clouds, with swaying grass, a breathing sun and drifting embers of light.",
       "thumbnail": "assets/previews/goldrift.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -178,6 +718,7 @@
       "description": "A lone tree catches the summer wind above a glittering sea, with swaying grass and drifting seeds.",
       "thumbnail": "assets/previews/windward.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -196,6 +737,7 @@
       "description": "A crimson valley at dusk, with a shimmering silver river, rolling mist, a swaying cliff pine and rising embers.",
       "thumbnail": "assets/previews/cinnabar.webp",
       "type": "hero",
+      "collection": "stories",
       "tools": [
         "React",
         "WebGL",
@@ -214,6 +756,7 @@
       "description": "A vermilion teahouse on a pine cliff above a turquoise sea, with rippling water, swaying pines and a coral sun.",
       "thumbnail": "assets/previews/pine-tide.webp",
       "type": "hero",
+      "collection": "food",
       "tools": [
         "React",
         "WebGL",
@@ -237,6 +780,7 @@
       "description": "Glowing spires ride a slow ocean of cloud at twilight, with flickering windows and shooting stars.",
       "thumbnail": "assets/previews/cloudspire.webp",
       "type": "hero",
+      "collection": "stories",
       "tools": [
         "React",
         "WebGL",
@@ -255,6 +799,7 @@
       "description": "An ink-wash traveller crosses a stone arch over a misty gorge, with drifting mist, ink motes and crows.",
       "thumbnail": "assets/previews/long-path.webp",
       "type": "hero",
+      "collection": "stories",
       "tools": [
         "React",
         "WebGL",
@@ -273,6 +818,7 @@
       "description": "A fire watchtower against a huge red sun over crimson hills, with silver grass and rising embers.",
       "thumbnail": "assets/previews/ember-ridge.webp",
       "type": "hero",
+      "collection": "stories",
       "tools": [
         "React",
         "WebGL",
@@ -291,6 +837,7 @@
       "description": "A snowy rural station at night, with falling snow that parts around the cursor and flickering platform lamps.",
       "thumbnail": "assets/previews/snowline.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -314,6 +861,7 @@
       "description": "A red scooter beside a moonlit jungle waterfall, with streaming falls, a rippling pool and fireflies.",
       "thumbnail": "assets/previews/cascade.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -332,6 +880,7 @@
       "description": "A wooden bench under a great tree overlooking a violet valley at dusk, with fireflies and shooting stars.",
       "thumbnail": "assets/previews/stillwater.webp",
       "type": "hero",
+      "collection": "wellness",
       "tools": [
         "React",
         "WebGL",
@@ -350,6 +899,7 @@
       "description": "A sandstone hill fort glows above a rolling sea of red cloud, with a breathing sunset and passing birds.",
       "thumbnail": "assets/previews/crimson-heights.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -368,6 +918,7 @@
       "description": "Gas lamps over a rainy canal and iron bridge, with drifting mill smoke, rain rings and flickering lamps.",
       "thumbnail": "assets/previews/last-departure.webp",
       "type": "hero",
+      "collection": "stories",
       "tools": [
         "React",
         "WebGL",
@@ -386,6 +937,7 @@
       "description": "A rower rests on a dock against a red poster sky, the reflection rippling wherever the cursor touches.",
       "thumbnail": "assets/previews/between-strokes.webp",
       "type": "hero",
+      "collection": "wellness",
       "tools": [
         "React",
         "WebGL",
@@ -404,6 +956,7 @@
       "description": "An ink-brush swordswoman mid-strike in a sweep of red ink, with moving hair, robes and ink splatter.",
       "thumbnail": "assets/previews/quiet-force.webp",
       "type": "hero",
+      "collection": "wellness",
       "tools": [
         "React",
         "WebGL",
@@ -422,6 +975,7 @@
       "description": "An eagle banks on warm air across a sunburst high above snowy ridges, with wind lines and drifting light.",
       "thumbnail": "assets/previews/thermal.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -440,6 +994,7 @@
       "description": "Roots and branches of light arch over a glowing stream, with spores that follow the cursor.",
       "thumbnail": "assets/previews/threadwood.webp",
       "type": "hero",
+      "collection": "stories",
       "tools": [
         "React",
         "WebGL",
@@ -458,6 +1013,7 @@
       "description": "Poplars sway beside a stone viaduct on a golden summer hillside, with drifting clouds and butterflies.",
       "thumbnail": "assets/previews/cloud-pasture.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -476,6 +1032,7 @@
       "description": "A fig tree over whitewashed steps and a green door, with leaf shadows moving across the sunlit wall.",
       "thumbnail": "assets/previews/lime-courtyard.webp",
       "type": "hero",
+      "collection": "travel",
       "tools": [
         "React",
         "WebGL",
@@ -491,19 +1048,28 @@
       "ref": "kharpocho/immersive-360",
       "sha": "598693e5969f2089d9b2fd5921883e52f6b5557f",
       "sourceDirectory": "kharpocho-explorer",
-      "title": "Kharpocho Explorer",
-      "description": "Explore Kharpocho Fort and its mountain ridge with an interactive 3D viewer and free flight.",
-      "thumbnail": "projects/kharpocho/presentation/01-complete-mountain.png",
+      "title": "Kharpocho",
+      "description": "The fort above Skardu, on real ground. Fly down the Indus and pick the hour of the day.",
+      "thumbnail": "assets/previews/kharpocho.webp",
       "type": "experience",
+      "collection": "3d",
       "tools": [
         "Three.js",
-        "3D environment",
+        "Real terrain",
         "Free flight"
       ],
       "caption": {
-        "tags": "3D · exploration",
-        "text": "Orbit the fort, follow the ridge, or take a free flight."
-      }
+        "tags": "3D · fly the valley",
+        "text": "Walk around the walls, move the sun, or take off over the Indus."
+      },
+      "searchTerms": [
+        "fort",
+        "skardu",
+        "indus",
+        "mountains",
+        "explorer",
+        "Pakistan"
+      ]
     },
     {
       "slug": "raah",
@@ -515,6 +1081,7 @@
       "description": "A single-screen Pakistani menswear hero with a spatial garment arc, model scan transitions and a glass sidebar.",
       "thumbnail": "projects/raah/assets/preview.jpg",
       "type": "template",
+      "collection": "shops",
       "tools": [
         "HTML",
         "CSS",
@@ -535,6 +1102,7 @@
       "description": "A Pakistani fashion runway hero with six receding looks and a synchronized shoppable product sidebar.",
       "thumbnail": "projects/mehr/preview.jpg",
       "type": "template",
+      "collection": "shops",
       "tools": [
         "HTML",
         "CSS",
@@ -565,6 +1133,7 @@
       "description": "A dark streetwear clothing-rail hero with ten CSS 3D edge-on garments, hover spreading, and a lifted detail view.",
       "thumbnail": "assets/previews/offcut.webp",
       "type": "hero",
+      "collection": "shops",
       "tools": [
         "HTML",
         "CSS 3D",
@@ -585,6 +1154,7 @@
       "description": "An editorial runway showcase with synchronized shoppable look panels, zoomable hotspots, and a styling bag shortlist.",
       "thumbnail": "assets/previews/try-the-look.webp",
       "type": "template",
+      "collection": "shops",
       "tools": [
         "HTML",
         "CSS",
@@ -605,6 +1175,7 @@
       "description": "A menswear canvas workwear lookbook with six depth-layered looks, synchronized piece panels, and bag interactions.",
       "thumbnail": "assets/previews/tarrow.webp",
       "type": "template",
+      "collection": "shops",
       "tools": [
         "React",
         "CSS",
@@ -625,6 +1196,7 @@
       "description": "An interactive 3D spinning butter-cookie tin showcase with live tin customization, turntable controls, and express ordering.",
       "thumbnail": "assets/previews/butterly.webp",
       "type": "experience",
+      "collection": "3d",
       "tools": [
         "Three.js",
         "React",
@@ -639,25 +1211,6 @@
         "title": "Butterly",
         "text": "A spinning 3D cookie tin you can customize live."
       }
-    }
-  ],
-  "incorporatedBranches": [
-    {
-      "ref": "fix/scenery-return-focus",
-      "sha": "75d62d6d1fda4184b0e599ca0e9c37a7feb35892",
-      "project": "aki",
-      "note": "Already merged; identical tree to main."
-    },
-    {
-      "ref": "codex/island-drift-arcade",
-      "sha": "cc16fc8e9cc754fdb821f57411eb93a8122cdea9",
-      "project": "arcade"
-    },
-    {
-      "ref": "codex/island-drift-close-camera",
-      "sha": "ffe705961a2a0c266d5c9ab3919f3f4c2ec0d349",
-      "project": "arcade",
-      "note": "Both arcade branches are incorporated in the retained later arcade snapshot."
     }
   ]
 }

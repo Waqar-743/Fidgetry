@@ -1,0 +1,19 @@
+@font-face { font-family: 'Gloock'; src: url('/fonts/gloock-normal-400.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrumentsans-normal-400-700.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+:root { --sky: #d39a57; --ink: #fff5e0; --iron: #33241a; --honey: #ffc661; }
+body { font: 460 18px/1.5 'Instrument Sans', sans-serif; }
+.hero { cursor: grab; } .hero:active { cursor: grabbing; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(64% 90% at 4% 40%, rgb(60 32 14 / .74), rgb(60 32 14 / .3) 60%, transparent 82%); }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font: 400 25px/1 'Gloock', serif; text-decoration: none; }
+.brand i { width: 28px; height: 28px; background: var(--honey); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; }
+.copy { position: absolute; left: var(--pad); top: clamp(84px, 14vh, 150px); width: min(610px, 40vw); pointer-events: none; }
+h1 { font: 400 clamp(46px, 5.7vw, 106px)/.98 'Gloock', serif; letter-spacing: -.025em; text-wrap: balance; }
+.copy p { margin-top: 20px; max-width: 38ch; font-size: clamp(16px, 1.25vw, 19px); }
+.claim { position: absolute; left: var(--pad); bottom: clamp(18px, 5vh, 44px); width: min(430px, 40vw); padding: 20px 22px 22px; background: var(--iron); border: 2px solid #8b6a47; border-radius: 4px; cursor: auto; }
+/* Rivets, because it is a breastplate. */
+.claim::before { content: ''; position: absolute; inset: 7px; pointer-events: none; background: radial-gradient(circle, #c69a67 2.5px, transparent 3px) 0 0/calc(100% - 6px) calc(100% - 6px); background-position: -50% -50%; opacity: 0; }
+.says { font: 400 22px/1.2 'Gloock', serif; color: var(--honey); min-height: 1.2em; }
+.claim dl { display: flex; gap: 34px; margin: 14px 0 18px; } .claim dt { font-size: 15px; } .claim dd { font: 400 34px/1.1 'Gloock', serif; font-variant-numeric: tabular-nums; }
+.claim button { width: 100%; min-height: 52px; background: var(--honey); color: #33200c; font-weight: 700; border-radius: 3px; transition: background .2s, transform .2s; } .claim button:hover { background: #ffe0a3; } .claim button:active { transform: scale(.98); }
+@media (max-aspect-ratio: 1/1) { .hero::after { background: linear-gradient(rgb(70 38 16 / .9) 30%, transparent 58%); } .copy { top: 76px; right: var(--pad); width: auto; } h1 { font-size: clamp(42px, 11.6vw, 92px); } .copy p { margin-top: 12px; max-width: 44ch; } .claim { width: auto; right: calc(var(--pad) + 54px); bottom: 16px; padding: 12px 14px 14px; } .claim dl { margin: 6px 0 10px; gap: 24px; } .claim dt { font-size: 14px; } .claim dd { font-size: 26px; } .says { font-size: 19px; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 60px; } h1 { font-size: 38px; } .copy p { margin-top: 8px; font-size: 14.5px; line-height: 1.35; } .claim { bottom: 10px; padding: 9px 14px 11px; } .claim dl { margin: 3px 0 6px; } .claim dt { font-size: 13px; } .claim dd { font-size: 21px; } .says { font-size: 17px; } .claim button { min-height: 44px; } }

@@ -1,0 +1,22 @@
+@font-face { font-family: 'Barlow Condensed'; src: url('/fonts/barlowcondensed-italic-800.woff2') format('woff2'); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/fonts/barlowcondensed-normal-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+:root { --sky: #150501; --ink: #fff0e2; --hot: #ff6a1f; --pause-bg: rgb(0 0 0 / .5); }
+body { font: 600 21px/1.35 'Barlow Condensed', sans-serif; }
+.hero { cursor: pointer; --rpm: 0; } .paint-1 { --hot: #a9e021; } .paint-2 { --hot: #a683ff; } .paint-3 { --hot: #efe6d6; }
+.artbox { -webkit-mask-image: none !important; mask-image: none !important; }
+.brand { position: absolute; left: var(--pad); top: clamp(20px, 4vh, 38px); display: flex; align-items: center; gap: 12px; font: italic 800 29px/1 'Barlow Condensed', sans-serif; text-decoration: none; }
+.brand i { width: 38px; height: 38px; background: var(--hot); -webkit-mask: url('/brand.svg') center/contain no-repeat; mask: url('/brand.svg') center/contain no-repeat; transition: background .5s; }
+.copy { position: absolute; left: var(--pad); top: clamp(90px, 14vh, 160px); pointer-events: none; }
+/* The headline leans harder as the needle climbs. */
+h1 { font: italic 800 clamp(92px, 16.4vw, 330px)/.74 'Barlow Condensed', sans-serif; letter-spacing: -.045em; transform: skewX(calc(var(--rpm) * -9deg)) translateX(calc(var(--rpm) * 10px)); transform-origin: 0 100%; max-width: 100vw; }
+.copy p { margin-top: clamp(22px, 4vh, 44px); max-width: 30ch; font-size: clamp(19px, 1.7vw, 28px); line-height: 1.2; }
+.pedal { position: absolute; left: calc(var(--pad) - 8px); bottom: clamp(18px, 3.5vh, 34px); display: flex; align-items: center; gap: 20px; }
+.dial { width: clamp(120px, 12vw, 190px); overflow: visible; } .dial line { stroke: currentColor; stroke-width: 2.4; } .dial text { fill: currentColor; font-size: 11px; text-anchor: middle; } .dial .hot line { stroke: #ff3414; stroke-width: 4; } .dial .hot text { fill: #ff7a5c; } .dial circle { fill: #fff0e2; }
+.needle { fill: var(--hot); transform-origin: 60px 60px; transform: rotate(calc(-120deg + var(--rpm) * 240deg)); }
+.rev { min-height: 66px; padding: 0 38px; font: italic 800 30px/1 'Barlow Condensed', sans-serif; color: #180500; background: var(--hot); transform: skewX(-12deg) scale(calc(1 + var(--rpm) * .06)); transform-origin: 0 50%; transition: background .4s; touch-action: none; box-shadow: 0 0 calc(var(--rpm) * 70px) var(--hot); } .rev:hover { background: #fff0e2; } .rev:active { transform: skewX(-12deg) translateY(5px); }
+.pedal p { margin-top: 10px; text-shadow: 0 0 8px #000; }
+.paints { position: absolute; right: calc(var(--pad) + 54px); bottom: 21px; display: flex; align-items: center; margin: 0; padding: 0; border: 0; } .paints legend { float: left; width: 86px; text-align: right; margin-right: 8px; font-size: 21px; text-shadow: 0 0 8px #000; }
+.paints label { position: relative; width: 44px; height: 46px; display: grid; place-items: center; cursor: pointer; } .paints input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.paints i { width: 30px; height: 26px; background: var(--c); transform: skewX(-12deg); transition: height .3s var(--snap); } .paints label:hover i { height: 34px; } .paints :checked + i { height: 40px; box-shadow: 0 0 0 2px #150501, 0 0 0 4px var(--c); } .paints :focus-visible + i { outline: 2.5px solid #fff; outline-offset: 5px; }
+@media (max-aspect-ratio: 1/1) { .copy { top: 84px; right: var(--pad); } h1 { font-size: clamp(88px, 27vw, 280px); } .copy p { margin-top: clamp(30px, 6vw, 62px); font-size: clamp(19px, 3vw, 28px); } .pedal { bottom: 84px; } .dial { width: 112px; } .rev { min-height: 58px; padding: 0 28px; font-size: 27px; } .pedal p { font-size: 18px; } .paints { left: calc(var(--pad) - 7px); right: auto; flex-direction: row-reverse; } .paints legend { text-align: left; margin: 0 0 0 10px; float: right; } }
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .copy { top: 66px; } h1 { font-size: min(120px, 15vw); } .copy p { margin-top: 16px; font-size: 17px; max-width: 26ch; } .pedal { bottom: 6px; gap: 12px; } .dial { width: 92px; } .rev { min-height: 46px; font-size: 22px; padding: 0 22px; } .pedal p { display: none; } .paints { bottom: 6px; } .pause { bottom: 8px; } }
