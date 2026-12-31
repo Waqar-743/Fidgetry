@@ -98,6 +98,7 @@
     let timer = null, at = 0;
     const paint = () => [...frame.children].forEach((image, i) => { image.style.visibility = i === at ? 'visible' : 'hidden'; });
     const show = async () => {
+      const active = timer;
       const next = (at + 1) % pages.length;
       let picture = frame.children[next];
       if (!picture) {
@@ -107,8 +108,12 @@
         picture.src = `assets/previews/${pages[next]}-${devicePixelRatio > 1 ? 768 : 480}.webp`;
         frame.append(picture);
       }
-      await picture.decode().catch(() => {});
-      if (timer === null) return;
+      try { await picture.decode(); } catch {
+        if (timer === active) stop();
+        return;
+      }
+      if (timer !== active) return;
+      if (paused()) return stop();
       at = next; paint();
       timer = setTimeout(show, 550);
     };

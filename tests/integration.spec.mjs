@@ -164,6 +164,19 @@ test('search, categories, sorting, reset and browser Back preserve browsing stat
   await expect(page.locator('#sort')).toHaveValue('az')
 })
 
+test('homepage category pictures cover the gallery and link to the matching group', async ({ page }) => {
+  await page.goto('./')
+  const tiles = page.locator('.category-tile')
+  await expect(tiles).toHaveCount(10)
+  expect(await tiles.evaluateAll(items => items.flatMap(tile => tile.dataset.pages.split(' ')))).toEqual(collectionSlugs)
+  const cars = tiles.filter({ hasText: 'Cars & road trips' })
+  await expect(cars.locator('small')).toHaveText('3 pages')
+  await cars.click()
+  await expect(page).toHaveURL(/collection=cars/)
+  await expect(galleryCards(page)).toHaveCount(3)
+  expect(await galleryCards(page).evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['redline', 'driftpass', 'cascade'])
+})
+
 test('collections separate the gallery, combine with types and survive Back', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./templates.html')
