@@ -15,6 +15,10 @@ assert.deepEqual([...slugs].sort(), workspaces.sort(), 'Workspace and gallery sl
 assert.throws(() => catalogFrom({ ...manifest, projects: [manifest.projects[0], manifest.projects[0]] }), /duplicate/)
 assert.throws(() => catalogFrom({ ...manifest, projects: [{ ...manifest.projects[0], collection: 'nowhere' }] }), /Unknown collection/)
 assert.throws(() => catalogFrom({ projects: [{ slug: '../bad' }] }), /Invalid/)
+assert.throws(() => catalogFrom({ ...manifest, projects: [] }), /Empty collection/)
+const firstCollection = manifest.collections[0]
+assert.throws(() => catalogFrom({ ...manifest, collections: [...manifest.collections, firstCollection] }), /Duplicate collection id/)
+assert.throws(() => catalogFrom({ ...manifest, collections: [{ ...firstCollection, id: 'cars&sort=az' }] }), /Invalid collection id/)
 const home = read('dist/index.html')
 const gallery = read('dist/templates.html')
 assert.doesNotMatch(home + gallery, /{{\w+}}/)

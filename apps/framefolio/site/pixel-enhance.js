@@ -91,6 +91,39 @@
     });
   });
 
+  /* Flick through a category while the pointer or keyboard rests on it */
+  if (!reduced) $$('.category-tile').forEach(tile => {
+    const frame = $('.category-pictures', tile);
+    const pages = tile.dataset.pages.split(' ');
+    let timer = null, at = 0;
+    const paint = () => [...frame.children].forEach((image, i) => { image.style.visibility = i === at ? 'visible' : 'hidden'; });
+    const show = async () => {
+      const active = timer;
+      const next = (at + 1) % pages.length;
+      let picture = frame.children[next];
+      if (!picture) {
+        picture = new Image(480, 300);
+        picture.alt = '';
+        picture.style.visibility = 'hidden';
+        picture.src = `assets/previews/${pages[next]}-${devicePixelRatio > 1 ? 768 : 480}.webp`;
+        frame.append(picture);
+      }
+      try { await picture.decode(); } catch {
+        if (timer === active) stop();
+        return;
+      }
+      if (timer !== active) return;
+      if (paused()) return stop();
+      at = next; paint();
+      timer = setTimeout(show, 550);
+    };
+    const start = () => { if (timer === null && !paused()) timer = setTimeout(show, 200); };
+    const stop = () => { clearTimeout(timer); timer = null; at = 0; paint(); };
+    if (fine) { tile.addEventListener('pointerenter', start); tile.addEventListener('pointerleave', stop); }
+    tile.addEventListener('focus', () => { if (tile.matches(':focus-visible')) start(); });
+    tile.addEventListener('blur', stop);
+  });
+
   /* Tilt on hover (cached bounds + rAF throttled) */
   if (fine && !reduced) $$('[data-tilt]').forEach(el => {
     let rect = null, raf = null, px = 0, py = 0;

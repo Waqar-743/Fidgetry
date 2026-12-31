@@ -47,7 +47,7 @@ function play(stage) {
       stage.film?.setRate(0.8 + rpm * 1.6)
       plate.lift = pointer.active ? [pointer.u, pointer.v, 0.3, 0.45 + rpm * 0.5] : [points.lights[1][0], points.lights[1][1], 0.4, 0.15 + rpm * 0.6]
       plate.dim = 0.92 + rpm * 0.2
-      if (Math.random() < dt * (3 + rpm * 60) && smoke.length < 70) { const wheel = points.wheels[Math.random() < 0.6 ? 1 : 0]; smoke.push({ u: wheel[0] + (Math.random() - 0.5) * 0.05, v: wheel[1], du: (Math.random() - 0.35) * (0.05 + rpm * 0.35), dv: -0.01 - Math.random() * 0.03 - rpm * 0.05, size: 0.06, age: 0, life: 2 + Math.random() * 2, power: 0.16 + rpm * 0.5 }) }
+      if (Math.random() < dt * (3 + rpm * 60) && smoke.length < 70) { const wheel = points.wheels[Math.random() < 0.6 ? 1 : 0]; smoke.push({ u: wheel[0] + (Math.random() - 0.5) * 0.05, v: wheel[1] + 0.03, du: (Math.random() - 0.35) * (0.05 + rpm * 0.45), dv: -0.004 - Math.random() * 0.02 - rpm * 0.018, size: 0.05, age: 0, life: 2 + Math.random() * 2, power: 0.1 + rpm * 0.16 }) }
       for (const s of smoke) { s.age += dt; s.u += s.du * dt; s.v += s.dv * dt; s.du *= Math.exp(-dt * 0.9); s.size += dt * (0.05 + rpm * 0.09) }
       for (let i = smoke.length; i--;) if (smoke[i].age > smoke[i].life) smoke.splice(i, 1)
       for (const s of sparks) { s.age += dt; s.dv += dt * 1.4; s.u += s.du * dt / stage.aspect; s.v += s.dv * dt; if (s.v > points.floor && s.dv > 0) s.dv *= -0.4 }
@@ -55,7 +55,7 @@ function play(stage) {
     },
     draw(c) {
       const k = stage.unit()
-      for (const s of smoke) { c.globalAlpha = Math.sin(Math.PI * s.age / s.life) * s.power; const r = s.size * k; c.drawImage(puff, stage.x(s.u) - r, stage.y(s.v) - r * 0.6, r * 2, r * 1.2) }
+      for (const s of smoke) { c.globalAlpha = Math.sin(Math.PI * s.age / s.life) * s.power; const r = s.size * k; c.drawImage(puff, stage.x(s.u) - r, stage.y(s.v) - r * 0.42, r * 2, r * 0.84) }
       c.globalAlpha = 1; c.globalCompositeOperation = 'lighter'
       const flash = 0.12 + rpm * 0.75 + (rpm > 0.93 ? Math.sin(clock * 60) * 0.12 : 0)
       for (const [u, v] of points.lights) {
