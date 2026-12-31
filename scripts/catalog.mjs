@@ -9,7 +9,9 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').rep
 export function catalogFrom(manifest) {
   const collections = (manifest.collections ?? []).map(({ id, name, text }) => {
     if (![id, name, text].every(v => typeof v === 'string' && v.trim())) throw new Error('Incomplete collection: ' + id)
-    return { id, name, text, count: manifest.projects.filter(project => project.collection === id).length }
+    const pages = manifest.projects.filter(project => project.collection === id).map(project => project.slug)
+    if (!pages.length) throw new Error('Empty collection: ' + id)
+    return { id, name, text, count: pages.length, pages }
   })
   const seen = new Set()
   const projects = manifest.projects.map(({ slug, title, description, thumbnail, type, collection, tools, searchTerms, caption }) => {
@@ -54,8 +56,11 @@ export function writeCatalog(output, manifest) {
     total: catalog.projects.length, collections: catalog.collections.length,
     featured: twoDigits(featured.length),
   }
-  const collectionLinks = catalog.collections.map(({ id, name, count }) =>
-    '<a href="templates.html?collection=' + id + '">' + escape(name) + ' <span>' + twoDigits(count) + '</span></a>')
+  const tile = readFileSync(new URL('../apps/framefolio/scripts/category.html', import.meta.url), 'utf8').trim()
+  const collectionLinks = catalog.collections.map(({ id, name, count, pages }) => {
+    const values = { id, name, count: count + ' pages', cover: pages[0], pages: pages.join(' ') }
+    return tile.replace(/{{(\w+)}}/g, (_, key) => escape(values[key]))
+  })
   for (const file of ['index.html', 'templates.html']) {
     const target = path.join(output, file)
     const html = readFileSync(target, 'utf8').replace(/{{(\w+)}}/g, (_, key) => {

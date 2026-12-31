@@ -577,7 +577,7 @@ test('phone navigation keeps categories accessible and plays a poster from searc
   await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('./')
   expect(await page.locator('.pixel-nav').evaluate(nav => nav.scrollWidth <= nav.clientWidth)).toBe(true)
-  await page.locator('.collection-filters a[href$="collection=stories"]').click()
+  await page.locator('.category-tile[href$="collection=stories"]').click()
   await expect(galleryCards(page)).toHaveCount(7)
   await expect(page.locator('#collections [aria-pressed=true]')).toBeInViewport({ ratio: 1 })
   expect(await page.locator('#filters').evaluate(row => row.scrollWidth <= row.clientWidth)).toBe(true)
