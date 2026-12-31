@@ -243,15 +243,19 @@ html:has(#gallery-viewer[open]){overflow:hidden}
 /* ---------- collections ---------- */
 .template-toolbar{flex-wrap:wrap}
 .template-collections{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;min-width:0;padding-top:10px;border-top:1.5px solid var(--line)}
-.template-collections .template-filter{padding:0 10px;gap:6px}
+.template-collections .template-filter{padding:0 11px;gap:7px}
+.template-collections .template-filter:has(img){padding-left:5px}
+.template-collections img{width:40px;height:26px;object-fit:cover;border-radius:999px;background:var(--paper-3)}
 .collection-heading{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
 .collection-heading:not(:first-child){margin-top:40px}
 .collection-heading h2{margin:0;font:650 clamp(22px,2.6vw,34px)/1.1 var(--f-display);letter-spacing:-.04em}
 .collection-heading p{margin:0;font-size:16px;color:var(--muted)}
+.collection-heading span{margin-left:auto;font-size:16px;font-weight:650}
 @media(max-width:900px){
   .template-collections{grid-column:1/-1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-8px;padding:8px 8px 3px}
   .template-collections .template-filter{flex:none;padding:0 13px}
   .collection-heading{padding-bottom:10px}
   .collection-heading:not(:first-child){margin-top:20px}
-  .collection-heading p{font-size:14px}
+  .collection-heading p{order:1;flex-basis:100%;font-size:14px}
+  .collection-heading span{font-size:14px}
 }

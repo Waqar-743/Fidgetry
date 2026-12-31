@@ -36,18 +36,18 @@
     document.querySelector('#filters').append(button);
   });
 
-  [{ id: '', name: 'Everything' }, ...collections].forEach(({ id, name, count }) => {
+  [{ id: '', name: 'Everything' }, ...collections].forEach(({ id, name, count, pages }) => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'template-filter'; button.dataset.collection = id;
-    button.innerHTML = escape(name) + (count ? `<span>${String(count).padStart(2, '0')}</span>` : '');
+    button.innerHTML = (pages ? `<img src="assets/previews/${escape(pages[0])}-480.webp" alt="" loading="lazy" width="40" height="26">` : '') + escape(name) + (count ? `<span>${String(count).padStart(2, '0')}</span>` : '');
     document.querySelector('#collections').append(button);
   });
 
-  function collectionHeading({ id, name, text }) {
+  function collectionHeading({ id, name, text, count }) {
     if (!headings.has(id)) {
       const header = document.createElement('header');
       header.className = 'collection-heading'; header.dataset.heading = id;
-      header.innerHTML = `<h2>${escape(name)}</h2><p>${escape(text)}</p>`;
+      header.innerHTML = `<h2>${escape(name)}</h2><p>${escape(text)}</p><span>${count} pages</span>`;
       headings.set(id, header);
     }
     return headings.get(id);
