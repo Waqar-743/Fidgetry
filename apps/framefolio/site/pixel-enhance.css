@@ -137,7 +137,8 @@
 .category-tile:hover,.category-tile:focus-visible{transform:translateY(-5px);box-shadow:6px 8px 0 var(--accent),6px 8px 0 2px var(--ink)}
 .category-pictures{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--paper-3)}
 .category-pictures img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.category-name{display:flex;flex:1;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;padding:12px 14px 14px;font-size:16px;font-weight:700;line-height:1.25}
+@media(hover:none){.hover-hint{display:none}}
+.category-name{display:grid;align-content:start;flex:1;gap:3px;padding:12px 14px 14px;font-size:16px;font-weight:700;line-height:1.25}
 .category-name small{color:var(--muted);font-size:13px;font-weight:500}
 
 /* ================= COLLECTION ================= */
