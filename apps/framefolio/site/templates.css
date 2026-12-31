@@ -123,7 +123,7 @@
   .template-sort select{min-height:44px;font-size:13px;padding:0 10px}
   .template-filter{font-size:13px;min-height:36px;padding:0 12px}
   .template-results{font-size:12px}
-  .template-gallery{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:16px}
+  .template-gallery{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:12px}
   .template-gallery .lp-toolbar{flex-wrap:nowrap;min-height:50px;padding:7px 8px;gap:4px}
   .template-gallery .live-preview{border-radius:14px}
   .template-gallery .live-preview:hover,.template-gallery .live-preview:focus-within{transform:none;box-shadow:5px 6px 0 var(--accent),5px 6px 0 2px var(--ink)}
