@@ -4,22 +4,27 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const categories = { hero: 'Hero Sections', template: 'Templates', experience: '3D Experiences' }
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 
 export function catalogFrom(manifest) {
+  const collectionIds = new Set()
   const collections = (manifest.collections ?? []).map(({ id, name, text }) => {
     if (![id, name, text].every(v => typeof v === 'string' && v.trim())) throw new Error('Incomplete collection: ' + id)
+    if (!slugPattern.test(id)) throw new Error('Invalid collection id: ' + id)
+    if (collectionIds.has(id)) throw new Error('Duplicate collection id: ' + id)
+    collectionIds.add(id)
     const pages = manifest.projects.filter(project => project.collection === id).map(project => project.slug)
     return { id, name, text, count: pages.length, pages }
   })
   const seen = new Set()
   const projects = manifest.projects.map(({ slug, title, description, thumbnail, type, collection, tools, searchTerms, caption }) => {
-    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || seen.has(slug)) throw new Error('Invalid or duplicate slug: ' + slug)
+    if (typeof slug !== 'string' || !slugPattern.test(slug) || seen.has(slug)) throw new Error('Invalid or duplicate slug: ' + slug)
     seen.add(slug)
     if (!Object.hasOwn(categories, type) || ![title, description, thumbnail, caption?.text, caption?.tags].every(v => typeof v === 'string' && v.trim()) ||
         !Array.isArray(tools) || !tools.length || !tools.every(value => typeof value === 'string') ||
         (searchTerms !== undefined && (!Array.isArray(searchTerms) || !searchTerms.every(term => typeof term === 'string')))) throw new Error('Incomplete gallery entry: ' + slug)
-    if (!collections.some(({ id }) => id === collection)) throw new Error('Unknown collection for ' + slug + ': ' + collection)
+    if (!collectionIds.has(collection)) throw new Error('Unknown collection for ' + slug + ': ' + collection)
     const pkg = JSON.parse(readFileSync(path.join(root, 'projects', slug, 'package.json'), 'utf8'))
     if (pkg.name !== '@framefolio/' + slug || !pkg.scripts?.build) throw new Error('Invalid workspace: ' + slug)
     return {
