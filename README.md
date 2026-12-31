@@ -41,10 +41,27 @@ Those experiments grew into a collection of illustrated scenes, storefronts and 
 
 1. Open the [gallery](https://slow-play-xi.vercel.app/templates.html). Start with the posters. You can browse them without loading a series of interactive scenes.
 2. Press `/` and search for **Pine Tide**. Choose **Play** to watch the pines move above the sea. Switch between **Desktop** and **Mobile** to see how the composition changes.
-3. Clear the search and pick a category, such as **Cars & road trips**, **Nature & outdoors** or **3D design**. Add **Heroes** to narrow it further, then enlarge a scene. Use the arrow keys to move through that category. Press `Esc` to return to your card.
+3. Clear the search and pick **Shops & fashion**. Choose **Heroes** to narrow the seven designs to three, then enlarge a scene. Use the arrow keys to move through those three designs. Press `Esc` to return to your card.
 4. For a different sense of scale, open [Kharpocho Fort](https://slow-play-xi.vercel.app/projects/kharpocho/) and press **Fly the valley**. The ground is real elevation and satellite data, and the slider moves the sun.
 
 Only one gallery preview runs at a time. Embedded 3D previews start at low quality. The gallery respects reduced motion and lets you choose when to play.
+
+### Try one page from each category
+
+Each link opens a scene directly. For a quick tour, start with the moon and finish by slicing water.
+
+| Category | Scene | Try this |
+| --- | --- | --- |
+| Games & stories | [Moonfall](https://slow-play-xi.vercel.app/projects/moonfall/) | Drag the moon down behind the mountain. |
+| Software & security | [Voltcat](https://slow-play-xi.vercel.app/projects/voltcat/) | Move the cursor slowly past the leopard. |
+| Shops & fashion | [Badair](https://slow-play-xi.vercel.app/projects/badair/) | Change the coat, then turn up the wind. |
+| Cars & road trips | [Redline](https://slow-play-xi.vercel.app/projects/redline/) | Pick a paint colour and hold the pedal down. |
+| 3D design | [Butterly](https://slow-play-xi.vercel.app/projects/butterly/) | Drag the cookie tin to spin it. |
+| Health & sport | [Holdfast](https://slow-play-xi.vercel.app/projects/holdfast/) | Tap a letter to give the climber her next handhold. |
+| Finance | [Rampart](https://slow-play-xi.vercel.app/projects/rampart/) | Light the fortress one window at a time. |
+| Travel & stays | [Windowseat](https://slow-play-xi.vercel.app/projects/windowseat/) | Slow the train down to watch the horses. |
+| Nature & outdoors | [Skardu](https://slow-play-xi.vercel.app/projects/skardu/) | Change the light over the peaks. |
+| Food & drink | [Kiri](https://slow-play-xi.vercel.app/projects/kiri/) | Drag across the water and watch the slice counter. |
 
 ## Run it locally
 
