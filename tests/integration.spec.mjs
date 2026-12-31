@@ -6,7 +6,7 @@ const previewFor = (page, slug) => page.locator(`#project-grid [data-project-slu
 const visibleCategory = (page, category) => page.locator(`button[data-category="${category}"]:visible`).first()
 const authoredSlugs = ['voltcat', 'windowseat', 'redline', 'jadewater', 'badair', 'holdfast', 'unhand', 'threadline', 'keeplight', 'moonfall', 'understory', 'slowboat', 'kiri', 'stormcoat', 'stillstanding', 'rampart', 'outonalimb', 'singular', 'aki', 'grotto', 'skardu', 'arcade', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'cinnabar', 'pine-tide', 'cloudspire', 'long-path', 'ember-ridge', 'snowline', 'cascade', 'stillwater', 'crimson-heights', 'last-departure', 'between-strokes', 'quiet-force', 'thermal', 'threadwood', 'cloud-pasture', 'lime-courtyard', 'kharpocho', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'butterly']
 // The gallery shows one collection after another.
-const collectionSlugs = ['voltcat', 'unhand', 'threadline', 'keeplight', 'moonfall', 'grotto', 'arcade', 'redline', 'badair', 'stormcoat', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'singular', 'kharpocho', 'butterly', 'holdfast', 'understory', 'aki', 'stillwater', 'between-strokes', 'quiet-force', 'stillstanding', 'rampart', 'windowseat', 'slowboat', 'harvest-rail', 'cedar-gate', 'driftpass', 'goldrift', 'windward', 'snowline', 'cascade', 'crimson-heights', 'thermal', 'cloud-pasture', 'lime-courtyard', 'jadewater', 'kiri', 'skardu', 'pine-tide', 'outonalimb', 'cinnabar', 'cloudspire', 'long-path', 'ember-ridge', 'last-departure', 'threadwood']
+const collectionSlugs = ['voltcat', 'unhand', 'threadline', 'keeplight', 'moonfall', 'outonalimb', 'arcade', 'cloudspire', 'long-path', 'ember-ridge', 'last-departure', 'badair', 'stormcoat', 'raah', 'mehr', 'offcut', 'try-the-look', 'tarrow', 'redline', 'driftpass', 'cascade', 'singular', 'kharpocho', 'butterly', 'holdfast', 'understory', 'aki', 'grotto', 'stillwater', 'between-strokes', 'quiet-force', 'stillstanding', 'rampart', 'windowseat', 'slowboat', 'harvest-rail', 'snowline', 'crimson-heights', 'lime-courtyard', 'skardu', 'cedar-gate', 'goldrift', 'windward', 'cinnabar', 'thermal', 'threadwood', 'cloud-pasture', 'jadewater', 'kiri', 'pine-tide']
 
 test.beforeEach(async ({ page, baseURL }) => {
   const failures = []
@@ -169,18 +169,18 @@ test('collections separate the gallery, combine with types and survive Back', as
   await page.goto('./templates.html')
   const cards = galleryCards(page)
   const headings = page.locator('.collection-heading')
-  await expect(headings).toHaveCount(8)
+  await expect(headings).toHaveCount(10)
   await expect(cards).toHaveCount(authoredSlugs.length)
   await page.getByRole('button', { name: /^Shops & fashion/ }).click()
   await expect(page).toHaveURL(/collection=shops/)
   await expect(headings).toHaveCount(1)
-  await expect(cards).toHaveCount(8)
+  await expect(cards).toHaveCount(7)
   await visibleCategory(page, 'Hero Sections').click()
-  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['redline', 'badair', 'stormcoat', 'offcut'])
+  expect(await cards.evaluateAll(items => items.map(item => item.dataset.projectSlug))).toEqual(['badair', 'stormcoat', 'offcut'])
   await page.goBack()
-  await expect(cards).toHaveCount(8)
+  await expect(cards).toHaveCount(7)
   await page.locator('#reset-filters').click()
-  await expect(headings).toHaveCount(8)
+  await expect(headings).toHaveCount(10)
   await page.locator('#sort').selectOption('az')
   await expect(headings).toHaveCount(0)
   await page.goto('./templates.html?collection=nowhere')

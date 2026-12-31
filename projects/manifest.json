@@ -39,13 +39,23 @@
   "collections": [
     {
       "id": "software",
-      "name": "Software & games",
-      "text": "Security, developer tools, data and play."
+      "name": "Software & security",
+      "text": "Guards, couriers and lighthouses for the things you run."
+    },
+    {
+      "id": "stories",
+      "name": "Games & stories",
+      "text": "Illustrated worlds for games, music, books and film."
     },
     {
       "id": "shops",
       "name": "Shops & fashion",
-      "text": "Clothing labels and online shops."
+      "text": "Clothing labels, lookbooks and runways."
+    },
+    {
+      "id": "cars",
+      "name": "Cars & road trips",
+      "text": "Things with engines, and where they take you."
     },
     {
       "id": "3d",
@@ -65,17 +75,17 @@
     {
       "id": "travel",
       "name": "Travel & stays",
-      "text": "Trips, trains, trails and places to sleep."
+      "text": "Trains, slow boats and places to sleep."
+    },
+    {
+      "id": "nature",
+      "name": "Nature & outdoors",
+      "text": "Weather, wide views and a long way from the road."
     },
     {
       "id": "food",
       "name": "Food & drink",
       "text": "Teahouses, spring water and other good things."
-    },
-    {
-      "id": "stories",
-      "name": "Art & stories",
-      "text": "Illustrated worlds for books, games, film and exhibitions."
     }
   ],
   "projects": [
@@ -145,7 +155,7 @@
       "description": "An angry orange car with the engine running. Hold the pedal, pick a paint and wake the neighbours.",
       "thumbnail": "assets/previews/redline.webp",
       "type": "hero",
-      "collection": "shops",
+      "collection": "cars",
       "tools": [
         "React",
         "WebGL",
@@ -330,7 +340,7 @@
       "description": "Pull a giant amber moon through the sky and the whole mountain changes its mind.",
       "thumbnail": "assets/previews/moonfall.webp",
       "type": "hero",
-      "collection": "software",
+      "collection": "stories",
       "tools": [
         "React",
         "WebGL",
@@ -579,7 +589,7 @@
       "description": "A secluded grotto with flowing water, ambient soundscapes, and room to focus.",
       "thumbnail": "projects/grotto/art/grotto.webp",
       "type": "hero",
-      "collection": "software",
+      "collection": "wellness",
       "tools": [
         "React",
         "Canvas",
@@ -603,7 +613,7 @@
       "description": "A rose-tinted mountain landscape with layered scenery and interactive atmosphere controls.",
       "thumbnail": "projects/skardu/hero/rose-landscape.webp",
       "type": "hero",
-      "collection": "food",
+      "collection": "nature",
       "tools": [
         "React",
         "Canvas",
@@ -623,7 +633,7 @@
       "description": "A forest-green pixel hero with an animated backdrop and atmosphere controls.",
       "thumbnail": "assets/previews/arcade.webp",
       "type": "hero",
-      "collection": "software",
+      "collection": "stories",
       "tools": [
         "React",
         "CSS",
@@ -661,7 +671,7 @@
       "description": "A forest walk up moss-covered steps to a weathered timber gate, with sunbeams, rustling maples and lanterns.",
       "thumbnail": "assets/previews/cedar-gate.webp",
       "type": "hero",
-      "collection": "travel",
+      "collection": "nature",
       "tools": [
         "React",
         "WebGL",
@@ -680,7 +690,7 @@
       "description": "An off-road adventure above a mist-filled alpine valley, with rolling cloud, a windblown scarf and wildflowers.",
       "thumbnail": "assets/previews/driftpass.webp",
       "type": "hero",
-      "collection": "travel",
+      "collection": "cars",
       "tools": [
         "React",
         "WebGL",
@@ -699,7 +709,7 @@
       "description": "A sunrise over a sea of clouds, with swaying grass, a breathing sun and drifting embers of light.",
       "thumbnail": "assets/previews/goldrift.webp",
       "type": "hero",
-      "collection": "travel",
+      "collection": "nature",
       "tools": [
         "React",
         "WebGL",
@@ -718,7 +728,7 @@
       "description": "A lone tree catches the summer wind above a glittering sea, with swaying grass and drifting seeds.",
       "thumbnail": "assets/previews/windward.webp",
       "type": "hero",
-      "collection": "travel",
+      "collection": "nature",
       "tools": [
         "React",
         "WebGL",
@@ -737,7 +747,7 @@
       "description": "A crimson valley at dusk, with a shimmering silver river, rolling mist, a swaying cliff pine and rising embers.",
       "thumbnail": "assets/previews/cinnabar.webp",
       "type": "hero",
-      "collection": "stories",
+      "collection": "nature",
       "tools": [
         "React",
         "WebGL",
@@ -861,7 +871,7 @@
       "description": "A red scooter beside a moonlit jungle waterfall, with streaming falls, a rippling pool and fireflies.",
       "thumbnail": "assets/previews/cascade.webp",
       "type": "hero",
-      "collection": "travel",
+      "collection": "cars",
       "tools": [
         "React",
         "WebGL",
@@ -975,7 +985,7 @@
       "description": "An eagle banks on warm air across a sunburst high above snowy ridges, with wind lines and drifting light.",
       "thumbnail": "assets/previews/thermal.webp",
       "type": "hero",
-      "collection": "travel",
+      "collection": "nature",
       "tools": [
         "React",
         "WebGL",
@@ -994,7 +1004,7 @@
       "description": "Roots and branches of light arch over a glowing stream, with spores that follow the cursor.",
       "thumbnail": "assets/previews/threadwood.webp",
       "type": "hero",
-      "collection": "stories",
+      "collection": "nature",
       "tools": [
         "React",
         "WebGL",
@@ -1013,7 +1023,7 @@
       "description": "Poplars sway beside a stone viaduct on a golden summer hillside, with drifting clouds and butterflies.",
       "thumbnail": "assets/previews/cloud-pasture.webp",
       "type": "hero",
-      "collection": "travel",
+      "collection": "nature",
       "tools": [
         "React",
         "WebGL",
