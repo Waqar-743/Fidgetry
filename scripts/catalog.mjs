@@ -10,7 +10,6 @@ export function catalogFrom(manifest) {
   const collections = (manifest.collections ?? []).map(({ id, name, text }) => {
     if (![id, name, text].every(v => typeof v === 'string' && v.trim())) throw new Error('Incomplete collection: ' + id)
     const pages = manifest.projects.filter(project => project.collection === id).map(project => project.slug)
-    if (!pages.length) throw new Error('Empty collection: ' + id)
     return { id, name, text, count: pages.length, pages }
   })
   const seen = new Set()
@@ -28,6 +27,9 @@ export function catalogFrom(manifest) {
       featured: true, concept: false, destinationUrl: 'projects/' + slug + '/', searchTerms, caption,
     }
   })
+  for (const { id, pages } of collections) {
+    if (!pages.length) throw new Error('Empty collection: ' + id)
+  }
   return { title: 'Fidgetry', sampleCollection: false, collections, projects }
 }
 
